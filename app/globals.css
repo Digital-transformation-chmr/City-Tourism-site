@@ -13,8 +13,31 @@
 @theme {
   --font-sans: var(--font-main);
 }
+
+/* Додайте в globals.css. Префікс --tour- не перетинається з вашими --primary, --accent, --border, --muted тощо */
 :root {
-  --bg-gradient: #eee9dd;
+  --tour-text: #243142;
+  --tour-text-body: #354357;
+  --tour-text-muted: #526071;
+  --tour-text-subtle: #8794a3;
+
+  --tour-primary: #499b45;
+  --tour-primary-dark: #388d43;
+  --tour-primary-soft: #edf5e9;
+  --tour-primary-border: #dde5da;
+
+  --tour-accent: #ff981c;
+  --tour-accent-hover: #ed8610;
+  --tour-accent-soft: #fcf6eb;
+
+  --tour-surface-muted: #f0f1f2;
+  --tour-surface-muted-hover: #e4e6e8;
+  --tour-border: #e5e9ed;
+  --tour-placeholder: #e4e9e7;
+}
+
+:root {
+  --bg-gradient: #f7f6f2;
   --ink: #1c170f; 
   --paper-l: #ede8dc;
   --paper-r: #f7f3eb;

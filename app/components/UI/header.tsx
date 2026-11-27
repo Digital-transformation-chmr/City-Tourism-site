@@ -10,6 +10,10 @@ import { useGSAP } from "@gsap/react";
 
 const BREAKPOINT_PX = 1100;
 
+// Нормалізація пробілів у className для уникнення hydration mismatch
+const normalizeClassName = (value: string) =>
+  value.replace(/\s+/g, " ").trim();
+
 const navItems = [
   { href: "/Attractions", label: "Куди піти?" },
   { href: "/WhereToEat", label: "Де поїсти?" },
@@ -37,15 +41,21 @@ const Header = () => {
   // BREAKPOINT TRACKING
   // -----------------------------
   useEffect(() => {
-    const mediaQuery = window.matchMedia(`(max-width: ${BREAKPOINT_PX - 1}px)`);
-    
+    const mediaQuery = window.matchMedia(
+      `(max-width: ${BREAKPOINT_PX - 1}px)`
+    );
+
     const handleResize = (e: MediaQueryListEvent | MediaQueryList) => {
       setIsMobile(e.matches);
     };
 
     handleResize(mediaQuery);
+
     mediaQuery.addEventListener("change", handleResize);
-    return () => mediaQuery.removeEventListener("change", handleResize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleResize);
+    };
   }, []);
 
   // -----------------------------
@@ -57,8 +67,14 @@ const Header = () => {
     };
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   // -----------------------------
@@ -67,6 +83,7 @@ const Header = () => {
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const isDark = savedTheme === "dark";
+
     document.documentElement.classList.toggle("dark", isDark);
   }, []);
 
@@ -75,7 +92,6 @@ const Header = () => {
   // -----------------------------
   useGSAP(
     () => {
-      // Створюємо таймлайн тільки якщо це мобільний режим і DOM-елемент меню вже є
       if (!isMobile || !menuRef.current) return;
 
       tl.current = gsap.timeline({ paused: true });
@@ -141,7 +157,89 @@ const Header = () => {
     },
     {
       scope: headerRef,
-      dependencies: [isMobile], // <-- КЛЮЧОВЕ ВИПРАВЛЕННЯ: оновлюємо GSAP після монтування мобільної версії
+      dependencies: [isMobile],
+    }
+  );
+
+  // -----------------------------
+  // GSAP DESKTOP HEADER — анімація при переході на нову сторінку
+  // -----------------------------
+  useGSAP(
+    () => {
+      if (isMobile) return;
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (reduceMotion) return;
+
+      const links = gsap.utils.toArray<HTMLElement>(".desktop-link");
+      const underline = headerRef.current?.querySelector(
+        ".nav-underline-active"
+      );
+      const logo = headerRef.current?.querySelector(".header-logo");
+      const houses = headerRef.current?.querySelector(".header-houses");
+
+      const timeline = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
+
+      if (logo) {
+        timeline.fromTo(
+          logo,
+          { opacity: 0 },
+          { opacity: 1, duration: 0.5, clearProps: "opacity" },
+          0
+        );
+      }
+
+      if (links.length) {
+        timeline.fromTo(
+          links,
+          { y: -14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.08,
+            clearProps: "transform,opacity",
+          },
+          0.05
+        );
+      }
+
+      if (underline) {
+        timeline.fromTo(
+          underline,
+          { scaleX: 0, opacity: 0, transformOrigin: "50% 50%" },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.45,
+            ease: "back.out(2)",
+            clearProps: "transform,opacity",
+          },
+          0.35
+        );
+      }
+
+      if (houses) {
+        timeline.fromTo(
+          houses,
+          { x: 20, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.5,
+            clearProps: "transform,opacity",
+          },
+          0.2
+        );
+      }
+    },
+    {
+      scope: headerRef,
+      dependencies: [pathname, isMobile],
     }
   );
 
@@ -168,40 +266,39 @@ const Header = () => {
   return (
     <header
       ref={headerRef}
-      className={`
+      className={normalizeClassName(`
         fixed z-[100]
         left-0 right-0
         transition-all duration-300 ease-out
-
         ${
           scrolled
             ? "top-3 mx-3 rounded-2xl"
             : "top-0"
         }
-
         bg-black/45
         backdrop-blur-xl
         border border-white/10
         shadow-[0_8px_30px_rgba(0,0,0,0.25)]
-      `}
+      `)}
     >
       <div
-        className="
+        className={normalizeClassName(`
           h-[50px] md:h-[60px]
           px-5 sm:px-6 md:px-8 lg:px-10
           flex items-center justify-between
           transition-all duration-300
-        "
+        `)}
       >
         {/* LOGO */}
         <Link
           href="/"
-          className="
+          className={normalizeClassName(`
+            header-logo
             flex items-center
             shrink-0
             transition-transform duration-300
             hover:scale-[1.03]
-          "
+          `)}
         >
           <Identity />
         </Link>
@@ -209,13 +306,13 @@ const Header = () => {
         {/* DESKTOP NAVIGATION */}
         {!isMobile && (
           <nav
-            className="
+            className={normalizeClassName(`
               flex
               ml-auto
               items-center
               gap-2 lg:gap-3
               font-heading
-            "
+            `)}
           >
             {navItems.map((item) => {
               const isActive = pathname === "/site" + item.href;
@@ -224,7 +321,8 @@ const Header = () => {
                 <Link
                   key={item.href}
                   href={"/site" + item.href}
-                  className={`
+                  className={normalizeClassName(`
+                    desktop-link
                     relative
                     px-4 lg:px-5
                     py-2.5
@@ -232,8 +330,7 @@ const Header = () => {
                     text-sm lg:text-base
                     font-semibold
                     whitespace-nowrap
-                    transition-all duration-300
-
+                    transition-colors duration-300
                     ${
                       isActive
                         ? `
@@ -247,12 +344,13 @@ const Header = () => {
                           hover:bg-white/8
                         `
                     }
-                  `}
+                  `)}
                 >
                   {item.label}
 
                   <span
-                    className={`
+                    className={normalizeClassName(`
+                      ${isActive ? "nav-underline-active" : ""}
                       absolute
                       left-1/2
                       -translate-x-1/2
@@ -260,14 +358,12 @@ const Header = () => {
                       h-[3px]
                       rounded-full
                       bg-[var(--accent)]
-                      transition-all duration-300
-
                       ${
                         isActive
                           ? "w-8 opacity-100"
                           : "w-0 opacity-0"
                       }
-                    `}
+                    `)}
                   />
                 </Link>
               );
@@ -276,7 +372,11 @@ const Header = () => {
         )}
 
         {/* HOUSES */}
-        {!isMobile && <Houses />}
+        {!isMobile && (
+          <div className="header-houses flex items-center">
+            <Houses />
+          </div>
+        )}
 
         {/* MOBILE BURGER BUTTON */}
         {isMobile && (
@@ -285,7 +385,7 @@ const Header = () => {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Закрити меню" : "Відкрити меню"}
             aria-expanded={menuOpen}
-            className="
+            className={normalizeClassName(`
               flex
               ml-auto
               relative
@@ -298,16 +398,18 @@ const Header = () => {
               transition-all duration-300
               hover:bg-white/10
               active:scale-95
-            "
+            `)}
           >
             <span
               ref={line1Ref}
               className="block w-6 h-[2px] bg-white rounded-full will-change-transform"
             />
+
             <span
               ref={line2Ref}
               className="block w-6 h-[2px] bg-white rounded-full my-[6px] will-change-transform"
             />
+
             <span
               ref={line3Ref}
               className="block w-6 h-[2px] bg-white rounded-full will-change-transform"
@@ -320,13 +422,13 @@ const Header = () => {
       {isMobile && (
         <div
           ref={menuRef}
-          className="
+          className={normalizeClassName(`
             overflow-hidden
             h-0
             opacity-0
             border-t
             border-white/10
-          "
+          `)}
         >
           <nav className="px-5 py-5 flex flex-col gap-2">
             {navItems.map((item) => {
@@ -337,7 +439,7 @@ const Header = () => {
                   key={item.href}
                   href={"/site" + item.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`
+                  className={normalizeClassName(`
                     mobile-link
                     block
                     px-4
@@ -347,7 +449,6 @@ const Header = () => {
                     font-semibold
                     will-change-transform
                     transition-all duration-300
-
                     ${
                       isActive
                         ? `
@@ -361,20 +462,20 @@ const Header = () => {
                           hover:bg-white/8
                         `
                     }
-                  `}
+                  `)}
                 >
                   <div className="flex items-center justify-between">
                     <span>{item.label}</span>
 
                     {isActive && (
                       <span
-                        className="
+                        className={normalizeClassName(`
                           w-2
                           h-2
                           rounded-full
                           bg-[var(--accent)]
                           shadow-[0_0_10px_var(--accent)]
-                        "
+                        `)}
                       />
                     )}
                   </div>

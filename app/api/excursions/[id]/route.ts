@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
 
@@ -5,7 +6,39 @@ type Context = {
   params: Promise<{ id: string }>;
 };
 
-// GET — отримання однієї екскурсії
+/* =========================================
+   VALIDATION
+========================================= */
+
+function isValidRoute(path: any): boolean {
+  if (!path || typeof path !== "object") return false;
+
+  if (path.type !== "Feature") return false;
+
+  if (path.geometry?.type !== "LineString") return false;
+
+  if (
+    !Array.isArray(path.geometry.coordinates) ||
+    path.geometry.coordinates.length < 2
+  ) {
+    return false;
+  }
+
+  return path.geometry.coordinates.every(
+    (coordinate: unknown) =>
+      Array.isArray(coordinate) &&
+      coordinate.length >= 2 &&
+      typeof coordinate[0] === "number" &&
+      typeof coordinate[1] === "number" &&
+      Number.isFinite(coordinate[0]) &&
+      Number.isFinite(coordinate[1])
+  );
+}
+
+/* =========================================
+   GET — отримання однієї екскурсії
+========================================= */
+
 export async function GET(
   _request: NextRequest,
   { params }: Context
@@ -43,7 +76,10 @@ export async function GET(
   }
 }
 
-// PATCH — оновлення екскурсії
+/* =========================================
+   PATCH — оновлення екскурсії
+========================================= */
+
 export async function PATCH(
   request: NextRequest,
   { params }: Context
@@ -70,29 +106,36 @@ export async function PATCH(
       duration,
       placeIds,
       status,
+      path,
+      isLoop,
     } = body;
 
-    if (title !== undefined && (
-      typeof title !== "string" || !title.trim()
-    )) {
+    /* BASIC VALIDATION */
+
+    if (
+      title !== undefined &&
+      (typeof title !== "string" || !title.trim())
+    ) {
       return NextResponse.json(
         { error: "Назва не може бути порожньою" },
         { status: 400 }
       );
     }
 
-    if (slug !== undefined && (
-      typeof slug !== "string" || !slug.trim()
-    )) {
+    if (
+      slug !== undefined &&
+      (typeof slug !== "string" || !slug.trim())
+    ) {
       return NextResponse.json(
         { error: "Slug не може бути порожнім" },
         { status: 400 }
       );
     }
 
-    if (description !== undefined && (
-      typeof description !== "string" || !description.trim()
-    )) {
+    if (
+      description !== undefined &&
+      (typeof description !== "string" || !description.trim())
+    ) {
       return NextResponse.json(
         { error: "Опис не може бути порожнім" },
         { status: 400 }
@@ -113,7 +156,8 @@ export async function PATCH(
       placeIds !== undefined &&
       (!Array.isArray(placeIds) ||
         !placeIds.every(
-          (id: unknown) => Number.isInteger(id) && Number(id) > 0
+          (id: unknown) =>
+            Number.isInteger(id) && Number(id) > 0
         ))
     ) {
       return NextResponse.json(
@@ -122,16 +166,66 @@ export async function PATCH(
       );
     }
 
-    const data: Record<string, unknown> = {};
+    if (isLoop !== undefined && typeof isLoop !== "boolean") {
+      return NextResponse.json(
+        { error: "Некоректне значення isLoop" },
+        { status: 400 }
+      );
+    }
+
+    if (path !== undefined && path !== null && !isValidRoute(path)) {
+      return NextResponse.json(
+        { error: "Некоректна геометрія маршруту" },
+        { status: 400 }
+      );
+    }
+
+    /* BUILD UPDATE DATA */
+
+    const data: Record<string, any> = {};
 
     if (title !== undefined) data.title = title.trim();
+
     if (slug !== undefined) data.slug = slug.trim();
-    if (subtitle !== undefined) data.subtitle = subtitle || null;
-    if (description !== undefined) data.description = description.trim();
-    if (coverImage !== undefined) data.coverImage = coverImage || null;
-    if (duration !== undefined) data.duration = duration;
-    if (placeIds !== undefined) data.placeIds = placeIds;
-    if (status !== undefined) data.status = status;
+
+    if (subtitle !== undefined) {
+      data.subtitle = subtitle || null;
+    }
+
+    if (description !== undefined) {
+      data.description = description.trim();
+    }
+
+    if (coverImage !== undefined) {
+      data.coverImage = coverImage || null;
+    }
+
+    if (duration !== undefined) {
+      data.duration = duration;
+    }
+
+    if (placeIds !== undefined) {
+      data.placeIds = placeIds;
+    }
+
+    if (status !== undefined) {
+      data.status = status;
+    }
+
+    /* =====================================
+       SAVE ROUTE
+    ===================================== */
+
+    if (path !== undefined && path !== null) {
+      data.path = path;
+      data.routeUpdatedAt = new Date();
+    }
+
+    if (isLoop !== undefined) {
+      data.isLoop = isLoop;
+    }
+
+    /* UPDATE */
 
     const excursion = await prisma.excursion.update({
       where: { id },
@@ -163,7 +257,10 @@ export async function PATCH(
   }
 }
 
-// DELETE — видалення екскурсії
+/* =========================================
+   DELETE — видалення екскурсії
+========================================= */
+
 export async function DELETE(
   _request: NextRequest,
   { params }: Context

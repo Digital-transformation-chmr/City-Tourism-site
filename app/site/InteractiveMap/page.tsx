@@ -65,35 +65,59 @@ export default function MapPage() {
   // 🔍 search UI
   const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState('')
+  
+  const searchParams = useSearchParams();
+  const placeId = searchParams.get("id");
 
-  useEffect(() => {
-    import('leaflet').then(L => setLeaflet(L))
+useEffect(() => {
+  import('leaflet').then(L => setLeaflet(L));
 
-    const load = async () => {
-      const resPlaces = await fetch('/api/places')
-    const dataPlaces = await resPlaces.json();
+  const load = async () => {
+    try {
+      // Завантажуємо місця
+      const resPlaces = await fetch('/api/places');
 
-    setPlaces(dataPlaces);
-
-    if (placeId) {
-      const place = dataPlaces.find((p: Place) => String(p.id) === placeId);
-
-      if (place) {
-        setSelected(place);
+      if (!resPlaces.ok) {
+        throw new Error('Не вдалося завантажити місця');
       }
-    }
 
-      try {
-        const resRoutes = await fetch('/data/routes.json')
-        const dataRoutes = await resRoutes.json()
-        setRoutes(dataRoutes)
-      } catch (error) {
-        console.error("Помилка завантаження маршрутів:", error)
+      const dataPlaces = await resPlaces.json();
+      setPlaces(dataPlaces);
+
+      // Якщо переданий ID місця в URL — відкриваємо його
+      if (placeId) {
+        const place = dataPlaces.find(
+          (p: Place) => String(p.id) === placeId
+        );
+
+        if (place) {
+          setSelected(place);
+        }
       }
-    }
 
-    load()
-  }, [])
+      // Завантажуємо маршрути з PostgreSQL через API
+      const resRoutes = await fetch('/api/transport-routes');
+
+      if (!resRoutes.ok) {
+        throw new Error('Не вдалося завантажити транспортні маршрути');
+      }
+
+      const dataRoutes = await resRoutes.json();
+
+      // Відображаємо тільки активні маршрути
+      setRoutes(
+        dataRoutes.filter((route: TransportRoute & { isActive?: boolean }) =>
+          route.isActive !== false
+        )
+      );
+
+    } catch (error) {
+      console.error('Помилка завантаження карти:', error);
+    }
+  };
+
+  load();
+}, [placeId]);
 
   const toggleRoute = (id: string) => {
     setSelectedRouteIds(prev => 
@@ -133,8 +157,6 @@ export default function MapPage() {
 
   const buses = useMemo(() => routes.filter(r => r.transportType === 'bus'), [routes])
   const trolleybuses = useMemo(() => routes.filter(r => r.transportType === 'trolleybus'), [routes])
-  const searchParams = useSearchParams();
-  const placeId = searchParams.get("id");
 
   const activeRoutesOnMap = useMemo(() => {
     return routes.filter(route => selectedRouteIds.includes(route.id))

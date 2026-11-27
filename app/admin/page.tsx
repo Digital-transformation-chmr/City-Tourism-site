@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   Users,
   KeyRound,
+  Bus,
 } from "lucide-react";
 
 export default function AdminHome() {
@@ -45,6 +46,7 @@ export default function AdminHome() {
   return (
     <div className="min-h-screen bg-[var(--paper-l)] text-[var(--ink)]">
       <div className="mx-auto max-w-7xl px-6 py-10 md:px-8 md:py-14">
+
         {/* Header */}
         <header className="mb-12">
           <div className="flex items-end justify-between gap-6">
@@ -73,6 +75,7 @@ export default function AdminHome() {
         {/* Main actions */}
         <section className="mb-12">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
             {/* Екскурсії */}
             <Link
               href="/admin/tableexc"
@@ -214,6 +217,32 @@ export default function AdminHome() {
                 Змінити власний пароль адміністратора
               </p>
             </Link>
+
+            {/* Транспорт */}
+            <Link
+              href="/admin/transport"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/70 hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700">
+                  <Bus size={24} />
+                </div>
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-amber-700"
+                />
+              </div>
+
+              <h2 className="mt-6 text-xl font-semibold">
+                Транспорт
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
+                Керування автобусними та тролейбусними маршрутами на інтерактивній карті
+              </p>
+            </Link>
+
           </div>
         </section>
 
@@ -225,6 +254,7 @@ export default function AdminHome() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+
             {/* Places */}
             <div className="rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6">
               <div className="flex items-center justify-between">
@@ -310,6 +340,7 @@ export default function AdminHome() {
                 </div>
               </div>
             </div>
+
           </div>
         </section>
 
@@ -319,6 +350,7 @@ export default function AdminHome() {
             Панель керування туристичним порталом Черкас
           </p>
         </div>
+
       </div>
     </div>
   );

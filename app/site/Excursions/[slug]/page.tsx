@@ -15,12 +15,30 @@ import {
   Compass,
   Lightbulb,
   X,
-  ChevronLeft,
-  ChevronRight,
   Bookmark,
+  Route,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Map from "../../../components/UI/map";
+
+/* =========================================
+   TYPES
+========================================= */
+
+type RouteFeature = {
+  type: "Feature";
+  geometry: {
+    type: "LineString";
+    coordinates: [number, number][];
+  };
+  properties: {
+    distance: number;
+    duration: number;
+    profile: string;
+    placeIds: number[];
+    generatedAt: string;
+  };
+};
 
 type Excursion = {
   id: number;
@@ -32,6 +50,9 @@ type Excursion = {
   placeIds: number[];
   coverImage: string | null;
   status: string;
+  path: RouteFeature | null;
+  isLoop: boolean;
+  routeUpdatedAt: string | null;
 };
 
 type Place = {
@@ -51,6 +72,10 @@ type Place = {
   tags: string[];
 };
 
+/* =========================================
+   HELPERS
+========================================= */
+
 function formatDuration(minutes: number) {
   if (!minutes) return "Не вказано";
 
@@ -62,6 +87,33 @@ function formatDuration(minutes: number) {
 
   return `${hours} год ${remaining} хв`;
 }
+
+function formatDistance(meters: number) {
+  if (!Number.isFinite(meters)) return "—";
+
+  if (meters >= 1000) {
+    return `${(meters / 1000).toFixed(2)} км`;
+  }
+
+  return `${Math.round(meters)} м`;
+}
+
+function isValidRoute(value: unknown): value is RouteFeature {
+  if (!value || typeof value !== "object") return false;
+
+  const route = value as RouteFeature;
+
+  return (
+    route.type === "Feature" &&
+    route.geometry?.type === "LineString" &&
+    Array.isArray(route.geometry.coordinates) &&
+    route.geometry.coordinates.length >= 2
+  );
+}
+
+/* =========================================
+   PAGE
+========================================= */
 
 export default function Page() {
   const params = useParams<{ slug: string }>();
@@ -78,7 +130,10 @@ export default function Page() {
     setMounted(true);
   }, []);
 
-  // Завантаження екскурсії та локацій
+  /* =========================================
+     LOAD EXCURSION + PLACES
+  ========================================= */
+
   useEffect(() => {
     if (!slug) return;
 
@@ -115,10 +170,22 @@ export default function Page() {
           return;
         }
 
-        setExcursion(found);
+        const normalizedExcursion: Excursion = {
+          ...found,
+          placeIds: Array.isArray(found.placeIds)
+            ? found.placeIds.map(Number)
+            : [],
+          path: isValidRoute(found.path) ? found.path : null,
+          isLoop: Boolean(found.isLoop),
+          routeUpdatedAt: found.routeUpdatedAt ?? null,
+        };
+
+        setExcursion(normalizedExcursion);
+
+        /* Завантажуємо місця в порядку placeIds */
 
         const loadedPlaces = await Promise.all(
-          (found.placeIds || []).map(async (id: number) => {
+          normalizedExcursion.placeIds.map(async (id: number) => {
             const placeResponse = await fetch(
               `/api/places/${id}`,
               {
@@ -135,6 +202,8 @@ export default function Page() {
           })
         );
 
+        if (controller.signal.aborted) return;
+
         setPlaces(
           loadedPlaces.filter(
             (place): place is Place => Boolean(place)
@@ -148,10 +217,7 @@ export default function Page() {
           return;
         }
 
-        console.error(
-          "Помилка завантаження екскурсії:",
-          error
-        );
+        console.error("Помилка завантаження екскурсії:", error);
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -164,18 +230,18 @@ export default function Page() {
     return () => controller.abort();
   }, [slug]);
 
-  // Блокування прокручування для Lightbox
+  /* =========================================
+     LIGHTBOX
+  ========================================= */
+
   useEffect(() => {
-    document.body.style.overflow = isImageOpen
-      ? "hidden"
-      : "";
+    document.body.style.overflow = isImageOpen ? "hidden" : "";
 
     return () => {
       document.body.style.overflow = "";
     };
   }, [isImageOpen]);
 
-  // Клавіатура для Lightbox
   useEffect(() => {
     if (!isImageOpen) return;
 
@@ -192,6 +258,10 @@ export default function Page() {
     };
   }, [isImageOpen]);
 
+  /* =========================================
+     LOADING / NOT FOUND
+  ========================================= */
+
   if (loading) {
     return <LoadingSkeleton />;
   }
@@ -200,25 +270,71 @@ export default function Page() {
     notFound();
   }
 
+  /* =========================================
+     SAVED ROUTE
+  ========================================= */
+
+  // Беремо вже збережену геометрію з бази даних.
+  // Ніяких запитів до OSRM тут немає.
+
+  const savedRoute = isValidRoute(excursion.path)
+    ? excursion.path
+    : null;
+
+  // GeoJSON зберігає координати у форматі [lng, lat].
+  // Саме цей формат передаємо компоненту карти.
+
+  const routeCoordinates =
+    savedRoute?.geometry.coordinates ?? [];
+
+  // Маркери окремих локацій.
+
   const routePoints = places
     .filter(
-      (place) => place.lat != null && place.lng != null
+      (place) =>
+        place.lat != null &&
+        place.lng != null &&
+        Number.isFinite(Number(place.lat)) &&
+        Number.isFinite(Number(place.lng))
     )
     .map((place) => ({
       id: place.id,
-      lat: place.lat!,
-      lng: place.lng!,
+      lat: Number(place.lat),
+      lng: Number(place.lng),
       title: place.title,
     }));
 
+  // Перевіряємо, чи геометрія відповідає поточному порядку місць.
+
+  const savedPlaceIds = savedRoute?.properties.placeIds ?? [];
+
+  const isRouteOutdated =
+    savedRoute !== null &&
+    (
+      savedPlaceIds.length !== excursion.placeIds.length ||
+      savedPlaceIds.some(
+        (id, index) => id !== excursion.placeIds[index]
+      )
+    );
+
+  const routeDistance = savedRoute
+    ? formatDistance(savedRoute.properties.distance)
+    : null;
+
+  const routeDuration = savedRoute
+    ? formatDuration(
+        Math.round(savedRoute.properties.duration / 60)
+      )
+    : null;
+
   return (
-    <main className="min-h-screen bg-white text-[#243142]">
+    <main className="min-h-screen bg-white text-[color:var(--tour-text)]">
 
       {/* =========================================
           HERO
       ========================================= */}
 
-      <section className="relative pt-10 isolate h-[560px] min-h-[560px] w-full overflow-hidden sm:h-[400px] sm:min-h-[400px] lg:h-[540px] lg:min-h-[540px]">
+      <section className="relative isolate h-[560px] min-h-[560px] w-full overflow-hidden pt-10 sm:h-[400px] sm:min-h-[400px] lg:h-[540px] lg:min-h-[540px]">
 
         {excursion.coverImage ? (
           <Image
@@ -227,35 +343,29 @@ export default function Page() {
             fill
             priority
             sizes="100vw"
-            className="object-cover cursor-zoom-in"
+            className="cursor-zoom-in object-cover"
             onClick={() => setIsImageOpen(true)}
           />
         ) : (
-          <div className="absolute inset-0 bg-[#dce5e9]" />
+          <div className="absolute inset-0 bg-[color:var(--tour-placeholder)]" />
         )}
 
-        {/* Затемнення */}
-        
-
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
-
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
         <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:px-12 lg:py-8">
-
-          {/* Ліва частина */}
 
           <div className="flex max-w-[760px] flex-col items-start">
 
             <Link
               href="/site/Excursions"
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/90 px-4 py-2 text-sm font-semibold text-[#388d43] shadow-sm backdrop-blur-md transition hover:bg-white"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/90 px-4 py-2 text-sm font-semibold text-[color:var(--tour-primary-dark)] shadow-sm backdrop-blur-md transition hover:bg-white"
             >
               <ArrowLeft size={17} />
               Усі екскурсії
             </Link>
 
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#edf6e9] px-4 py-2 text-sm font-semibold text-[#398f43]">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[color:var(--tour-primary-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--tour-primary-dark)]">
               <Compass size={17} />
               Екскурсійний маршрут
             </div>
@@ -269,8 +379,6 @@ export default function Page() {
                 {excursion.subtitle}
               </p>
             )}
-
-            {/* Коротка статистика */}
 
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium text-white">
 
@@ -292,75 +400,89 @@ export default function Page() {
             </div>
           </div>
 
-          {/* Права картка */}
+          {/* RIGHT CARD */}
 
-          <div className="hidden lg:block mt-5 w-full max-w-[330px] self-end rounded-2xl bg-white p-5 shadow-xl lg:mt-0 lg:self-center">
+          <div className="mt-5 hidden w-full max-w-[330px] self-end rounded-2xl bg-white p-5 shadow-xl lg:block lg:mt-0 lg:self-center">
 
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#243142]">
+              <h2 className="text-lg font-bold text-[color:var(--tour-text)]">
                 Маршрут у цифрах
               </h2>
 
-              <Bookmark size={21} className="text-[#64748b]" />
+              <Bookmark size={21} className="text-[color:var(--tour-text-muted)]" />
             </div>
 
             <div className="space-y-4">
 
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-sm text-[#526071]">
-                  <Clock3
-                    size={20}
-                    className="text-[#429b4b]"
-                  />
+                <div className="flex items-center gap-3 text-sm text-[color:var(--tour-text-muted)]">
+                  <Clock3 size={20} className="text-[color:var(--tour-primary)]" />
                   Тривалість
                 </div>
 
-                <span className="text-sm font-bold text-[#243142]">
+                <span className="text-sm font-bold text-[color:var(--tour-text)]">
                   {formatDuration(excursion.duration)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-sm text-[#526071]">
-                  <MapPin
-                    size={20}
-                    className="text-[#429b4b]"
-                  />
+                <div className="flex items-center gap-3 text-sm text-[color:var(--tour-text-muted)]">
+                  <MapPin size={20} className="text-[color:var(--tour-primary)]" />
                   Локації
                 </div>
 
-                <span className="text-sm font-bold text-[#243142]">
+                <span className="text-sm font-bold text-[color:var(--tour-text)]">
                   {places.length}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 text-sm text-[#526071]">
-                  <Camera
-                    size={20}
-                    className="text-[#429b4b]"
-                  />
+                <div className="flex items-center gap-3 text-sm text-[color:var(--tour-text-muted)]">
+                  <Camera size={20} className="text-[color:var(--tour-primary)]" />
                   Фотолокації
                 </div>
 
-                <span className="text-sm font-bold text-[#243142]">
+                <span className="text-sm font-bold text-[color:var(--tour-text)]">
                   {places.filter((p) => p.images?.length > 0).length}
                 </span>
               </div>
+
+              {savedRoute && (
+                <>
+                  <div className="border-t border-gray-100 pt-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 text-sm text-[color:var(--tour-text-muted)]">
+                      <Route size={20} className="text-[color:var(--tour-primary)]" />
+                      Відстань
+                    </div>
+
+                    <span className="text-sm font-bold text-[color:var(--tour-text)]">
+                      {routeDistance}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-[color:var(--tour-text-muted)]">
+                      Час пішки
+                    </span>
+
+                    <span className="text-sm font-bold text-[color:var(--tour-text)]">
+                      {routeDuration}
+                    </span>
+                  </div>
+                </>
+              )}
 
             </div>
 
             {routePoints.length > 0 && (
               <button
                 onClick={() => {
-                  document
-                    .getElementById("route-map")
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "center",
-                    });
+                  document.getElementById("route-map")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
                 }}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#ff981c] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#ed8610]"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--tour-accent)] px-5 py-3 text-sm font-bold text-white transition hover:bg-[color:var(--tour-accent-hover)]"
               >
                 <Compass size={18} />
                 Переглянути маршрут
@@ -376,12 +498,10 @@ export default function Page() {
                     url: window.location.href,
                   }).catch(() => {});
                 } else {
-                  navigator.clipboard.writeText(
-                    window.location.href
-                  );
+                  navigator.clipboard.writeText(window.location.href);
                 }
               }}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#f0f1f2] px-5 py-3 text-sm font-semibold text-[#243142] transition hover:bg-[#e4e6e8]"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--tour-surface-muted)] px-5 py-3 text-sm font-semibold text-[color:var(--tour-text)] transition hover:bg-[color:var(--tour-surface-muted-hover)]"
             >
               <ArrowUpRight size={18} />
               Поділитися
@@ -397,54 +517,35 @@ export default function Page() {
 
       <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-9 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:px-12">
 
-        {/* Про маршрут */}
-
         <div className="flex flex-col">
 
-          <h2 className="text-2xl font-bold tracking-tight text-[#243142] sm:text-3xl">
+          <h2 className="text-2xl font-bold tracking-tight text-[color:var(--tour-text)] sm:text-3xl">
             Про маршрут
           </h2>
 
-          <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.65] text-[#354357] sm:text-base">
+          <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.65] text-[color:var(--tour-text-body)] sm:text-base">
             {excursion.description}
           </p>
 
-          {excursion.subtitle && (
-            <p className="mt-3 text-[15px] leading-[1.65] text-[#354357]">
-              {excursion.subtitle}
-            </p>
-          )}
-
-          {/* Переваги */}
-
-          <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-[#edf5e9] p-4 sm:p-5">
+          <div className="mt-6 grid grid-cols-3 gap-3 rounded-2xl bg-[color:var(--tour-primary-soft)] p-4 sm:p-5">
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <MapPin
-                size={25}
-                className="shrink-0 text-[#499b45]"
-              />
-              <span className="text-xs font-medium leading-5 text-[#344456] sm:text-sm">
+              <MapPin size={25} className="shrink-0 text-[color:var(--tour-primary)]" />
+              <span className="text-xs font-medium leading-5 text-[color:var(--tour-text-body)] sm:text-sm">
                 Цікаві локації
               </span>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <Compass
-                size={25}
-                className="shrink-0 text-[#499b45]"
-              />
-              <span className="text-xs font-medium leading-5 text-[#344456] sm:text-sm">
+              <Compass size={25} className="shrink-0 text-[color:var(--tour-primary)]" />
+              <span className="text-xs font-medium leading-5 text-[color:var(--tour-text-body)] sm:text-sm">
                 Нові враження
               </span>
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <Camera
-                size={25}
-                className="shrink-0 text-[#499b45]"
-              />
-              <span className="text-xs font-medium leading-5 text-[#344456] sm:text-sm">
+              <Camera size={25} className="shrink-0 text-[color:var(--tour-primary)]" />
+              <span className="text-xs font-medium leading-5 text-[color:var(--tour-text-body)] sm:text-sm">
                 Фотолокації
               </span>
             </div>
@@ -452,25 +553,45 @@ export default function Page() {
           </div>
         </div>
 
-        {/* Карта */}
+        {/* MAP */}
 
         {routePoints.length > 0 && (
           <div
             id="route-map"
-            className="relative h-[300px] overflow-hidden rounded-2xl border border-[#e5e9ed] bg-[#edf1ed] shadow-sm sm:h-[340px] lg:h-[265px]"
+            className="relative h-[300px] overflow-hidden rounded-2xl border border-[color:var(--tour-border)] bg-[color:var(--tour-placeholder)] shadow-sm sm:h-[340px] lg:h-[350px]"
           >
 
             <Map
               id={`map-excursion-${excursion.id}`}
               points={routePoints}
+              routeCoordinates={routeCoordinates}
+              isLoop={excursion.isLoop}
             />
 
-            <div className="absolute right-3 top-3 z-[500] rounded-lg bg-white/95 px-4 py-2 text-sm font-semibold text-[#243142] shadow-md backdrop-blur-sm">
+            <div className="absolute right-3 top-3 z-[500] rounded-lg bg-white/95 px-4 py-2 text-sm font-semibold text-[color:var(--tour-text)] shadow-md backdrop-blur-sm">
               <span className="flex items-center gap-2">
-                <MapPin size={16} className="text-[#419849]" />
+                <MapPin size={16} className="text-[color:var(--tour-primary)]" />
                 {routePoints.length} точок на карті
               </span>
             </div>
+
+            {savedRoute && (
+              <div className="absolute bottom-3 left-3 z-[500] flex flex-wrap gap-2">
+                <span className="rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-gray-800 shadow">
+                  {routeDistance}
+                </span>
+
+                <span className="rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-gray-800 shadow">
+                  {routeDuration}
+                </span>
+
+                {excursion.isLoop && (
+                  <span className="rounded-lg bg-white/95 px-3 py-2 text-xs font-semibold text-gray-800 shadow">
+                    Кільцевий маршрут
+                  </span>
+                )}
+              </div>
+            )}
 
           </div>
         )}
@@ -484,43 +605,30 @@ export default function Page() {
       {places.length > 0 && (
         <section className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-9 px-5 pb-16 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12 lg:px-12">
 
-          {/* Локації */}
-
           <div>
 
             <div className="mb-7">
-              <h2 className="text-2xl font-bold tracking-tight text-[#243142] sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-[color:var(--tour-text)] sm:text-3xl">
                 Маршрут у деталях
               </h2>
 
-              <p className="mt-2 text-sm text-[#657184] sm:text-base">
+              <p className="mt-2 text-sm text-[color:var(--tour-text-muted)] sm:text-base">
                 Місця, які варто відвідати під час подорожі
               </p>
             </div>
 
             <div className="relative">
 
-              {/* Вертикальна лінія */}
-
-              <div className="absolute bottom-8 left-[15px] top-5 w-[3px] rounded-full bg-[#e8ecea]" />
+              <div className="absolute bottom-8 left-[15px] top-5 w-[3px] rounded-full bg-[color:var(--tour-border)]" />
 
               <div className="space-y-7">
 
                 {places.map((place, index) => (
                   <motion.div
                     key={place.id}
-                    initial={{
-                      opacity: 0,
-                      y: 20,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                      amount: 0.1,
-                    }}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
                     transition={{
                       duration: 0.4,
                       delay: index * 0.05,
@@ -528,11 +636,9 @@ export default function Page() {
                     className="relative grid grid-cols-1 gap-4 pl-12 sm:grid-cols-[1fr_0.9fr] sm:gap-5"
                   >
 
-                    {/* Номер і текст */}
-
                     <div className="relative">
 
-                      <div className="absolute -left-12 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border-[3px] border-white bg-[#499b45] text-sm font-bold text-white shadow-sm">
+                      <div className="absolute -left-12 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border-[3px] border-white bg-[color:var(--tour-primary)] text-sm font-bold text-white shadow-sm">
                         {index + 1}
                       </div>
 
@@ -540,17 +646,17 @@ export default function Page() {
                         href={`/site/PlacePage/${place.id}`}
                         className="group inline-block"
                       >
-                        <h3 className="text-base font-bold text-[#243142] transition-colors group-hover:text-[#499b45] sm:text-lg">
+                        <h3 className="text-base font-bold text-[color:var(--tour-text)] transition-colors group-hover:text-[color:var(--tour-primary)] sm:text-lg">
                           {place.title}
                         </h3>
 
                         {place.subtitle && (
-                          <p className="mt-2 text-sm leading-6 text-[#536174]">
+                          <p className="mt-2 text-sm leading-6 text-[color:var(--tour-text-muted)]">
                             {place.subtitle}
                           </p>
                         )}
 
-                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#499b45] transition-all group-hover:gap-2">
+                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--tour-primary)] transition-all group-hover:gap-2">
                           Детальніше
                           <ArrowUpRight size={15} />
                         </span>
@@ -558,13 +664,10 @@ export default function Page() {
 
                     </div>
 
-                    {/* Фото */}
-
                     <Link
                       href={`/site/PlacePage/${place.id}`}
-                      className="group relative block aspect-[16/9] overflow-hidden rounded-xl bg-[#edf0ef] sm:aspect-[16/9]"
+                      className="group relative block aspect-[16/9] overflow-hidden rounded-xl bg-[color:var(--tour-placeholder)]"
                     >
-
                       {place.images?.[0] ? (
                         <Image
                           src={place.images[0]}
@@ -574,11 +677,10 @@ export default function Page() {
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-sm text-[#89939f]">
+                        <div className="flex h-full items-center justify-center text-sm text-[color:var(--tour-text-subtle)]">
                           Фото відсутнє
                         </div>
                       )}
-
                     </Link>
 
                   </motion.div>
@@ -588,66 +690,94 @@ export default function Page() {
             </div>
           </div>
 
-          {/* Права інформаційна колонка */}
+          {/* TIPS */}
 
-          <aside className="hidden lg:block space-y-5 lg:pt-0">
+          <aside className="hidden space-y-5 lg:block">
 
-            {/* Корисно знати */}
-
-            <div className="rounded-2xl bg-[#fcf6eb] p-5 sm:p-6">
+            <div className="rounded-2xl bg-[color:var(--tour-accent-soft)] p-5 sm:p-6">
 
               <div className="mb-5 flex items-center gap-3">
-                <Lightbulb
-                  size={27}
-                  className="text-[#f39a22]"
-                />
+                <Lightbulb size={27} className="text-[color:var(--tour-accent)]" />
 
-                <h3 className="text-xl font-bold text-[#243142]">
+                <h3 className="text-xl font-bold text-[color:var(--tour-text)]">
                   Корисно знати
                 </h3>
               </div>
 
-              <div className="space-y-4 text-sm leading-6 text-[#354357]">
+              <div className="space-y-4 text-sm leading-6 text-[color:var(--tour-text-body)]">
 
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 font-bold text-[#499b45]">
-                    ✓
-                  </span>
-                  <p>
-                    Заздалегідь ознайомтеся з усіма локаціями маршруту
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 font-bold text-[#499b45]">
-                    ✓
-                  </span>
-                  <p>
-                    Обирайте зручне взуття для прогулянки
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 font-bold text-[#499b45]">
-                    ✓
-                  </span>
-                  <p>
-                    Візьміть із собою воду та фотоапарат
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="mt-1 font-bold text-[#499b45]">
-                    ✓
-                  </span>
-                  <p>
-                    Перевірте графік роботи окремих локацій перед відвідуванням
-                  </p>
-                </div>
+                {[
+                  "Заздалегідь ознайомтеся з усіма локаціями маршруту",
+                  "Обирайте зручне взуття для прогулянки",
+                  "Візьміть із собою воду та фотоапарат",
+                  "Перевірте графік роботи окремих локацій перед відвідуванням",
+                ].map((tip, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <span className="mt-1 font-bold text-[color:var(--tour-primary)]">
+                      ✓
+                    </span>
+                    <p>{tip}</p>
+                  </div>
+                ))}
 
               </div>
             </div>
 
+            {savedRoute && (
+              <div className="rounded-2xl border border-[color:var(--tour-border)] bg-white p-5">
+                <h3 className="text-lg font-bold text-[color:var(--tour-text)]">
+                  Інформація про маршрут
+                </h3>
+
+                <div className="mt-4 space-y-3 text-sm">
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[color:var(--tour-text-muted)]">
+                      Відстань
+                    </span>
+                    <strong>{routeDistance}</strong>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[color:var(--tour-text-muted)]">
+                      Час пішки
+                    </span>
+                    <strong>{routeDuration}</strong>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[color:var(--tour-text-muted)]">
+                      Точок геометрії
+                    </span>
+                    <strong>{routeCoordinates.length}</strong>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-[color:var(--tour-text-muted)]">
+                      Тип
+                    </span>
+                    <strong>
+                      {excursion.isLoop ? "Кільцевий" : "Лінійний"}
+                    </strong>
+                  </div>
+
+                </div>
+
+                {excursion.routeUpdatedAt && (
+                  <p className="mt-4 border-t border-gray-100 pt-3 text-xs text-gray-400">
+                    Побудовано:{" "}
+                    {new Date(excursion.routeUpdatedAt).toLocaleString("uk-UA")}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {isRouteOutdated && savedRoute && (
+              <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
+                Увага: збережена геометрія маршруту не відповідає поточному
+                порядку локацій.
+              </p>
+            )}
 
           </aside>
         </section>
@@ -672,21 +802,10 @@ export default function Page() {
 
                 <motion.div
                   className="relative h-[90vh] w-[95vw]"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.95,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    scale: 0.95,
-                  }}
-                  transition={{
-                    duration: 0.25,
-                  }}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Image
@@ -716,15 +835,15 @@ export default function Page() {
   );
 }
 
-// =========================================
-// LOADING SKELETON
-// =========================================
+/* =========================================
+   LOADING SKELETON
+========================================= */
 
 function LoadingSkeleton() {
   return (
     <main className="min-h-screen bg-white">
 
-      <div className="h-[340px] animate-pulse bg-[#e4e9e7]" />
+      <div className="h-[340px] animate-pulse bg-[color:var(--tour-placeholder)]" />
 
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-10 lg:grid-cols-2 lg:px-12">
 

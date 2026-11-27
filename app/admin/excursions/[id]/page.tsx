@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,17 +11,29 @@ export default function EditExcursionById() {
 
   const [excursion, setExcursion] = useState<Excursion | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
+    if (!id) return;
+
+    let cancelled = false;
+
     async function loadExcursion() {
       try {
-        const res = await fetch(`/api/excursions/${id}`);
+        setLoading(true);
+        setError("");
+
+        const res = await fetch(`/api/excursions/${id}`, {
+          cache: "no-store",
+        });
 
         if (!res.ok) {
-          throw new Error("Excursion not found");
+          throw new Error("Не вдалося завантажити екскурсію");
         }
 
         const data = await res.json();
+
+        if (cancelled) return;
 
         setExcursion({
           ...data,
@@ -28,23 +41,56 @@ export default function EditExcursionById() {
           placeIds: Array.isArray(data.placeIds)
             ? data.placeIds.map(Number)
             : [],
+          path: data.path ?? null,
+          isLoop: Boolean(data.isLoop),
+          routeUpdatedAt: data.routeUpdatedAt ?? null,
         });
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        console.error(err);
+
+        if (!cancelled) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Сталася помилка завантаження"
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
 
     loadExcursion();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   if (loading) {
-    return <div className="p-10">Loading...</div>;
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center text-white/60">
+        Завантаження екскурсії...
+      </div>
+    );
   }
 
-  if (!excursion) {
-    return <div className="p-10">Excursion not found</div>;
+  if (error || !excursion) {
+    return (
+      <div className="p-10 text-center text-white/70">
+        <p>{error || "Екскурсію не знайдено"}</p>
+
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-5 rounded-xl border border-white/15 px-5 py-3 transition hover:bg-white/10"
+        >
+          Спробувати ще раз
+        </button>
+      </div>
+    );
   }
 
   return <AdminExcursionPage initialData={excursion} />;

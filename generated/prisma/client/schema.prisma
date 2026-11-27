@@ -133,8 +133,13 @@ model Excursion {
   coverImage String?
   duration   Int     @default(120)
 
-  // Масив ID місць у порядку проходження маршруту
+  // Місця у порядку проходження
   placeIds Int[] @default([])
+
+  // Збережена геометрія маршруту
+  path           Json?
+  isLoop         Boolean   @default(false)
+  routeUpdatedAt DateTime?
 
   status String @default("draft")
 
@@ -143,4 +148,16 @@ model Excursion {
 
   @@index([status])
   @@index([createdAt])
+}
+
+model TransportRoute {
+  id            String  @id @default(cuid())
+  number        String
+  transportType String
+  color         String  @default("#f59e0b")
+  path          Json
+  isActive      Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

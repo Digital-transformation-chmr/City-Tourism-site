@@ -210,7 +210,21 @@ exports.Prisma.ExcursionScalarFieldEnum = {
   coverImage: 'coverImage',
   duration: 'duration',
   placeIds: 'placeIds',
+  path: 'path',
+  isLoop: 'isLoop',
+  routeUpdatedAt: 'routeUpdatedAt',
   status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TransportRouteScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  transportType: 'transportType',
+  color: 'color',
+  path: 'path',
+  isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -218,6 +232,15 @@ exports.Prisma.ExcursionScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -230,6 +253,12 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
 
 exports.Prisma.ModelName = {
   Place: 'Place',
@@ -239,7 +268,8 @@ exports.Prisma.ModelName = {
   AdminSession: 'AdminSession',
   AdminPasswordResetToken: 'AdminPasswordResetToken',
   AdminInvite: 'AdminInvite',
-  Excursion: 'Excursion'
+  Excursion: 'Excursion',
+  TransportRoute: 'TransportRoute'
 };
 
 /**

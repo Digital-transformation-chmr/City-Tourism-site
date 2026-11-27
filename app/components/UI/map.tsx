@@ -8,6 +8,10 @@ import type {
   Layer,
 } from "leaflet";
 
+/* =========================================
+   TYPES
+========================================= */
+
 type MapPoint = {
   id: number;
   lat: number;
@@ -22,6 +26,13 @@ type MapProps = {
   zoom?: number;
   id?: string;
   points?: MapPoint[];
+
+  // Збережена геометрія маршруту GeoJSON: [lng, lat]
+  routeCoordinates?: [number, number][];
+
+  // Чи є маршрут кільцевим
+  isLoop?: boolean;
+
   onLocationSelect?: (lat: number, lng: number) => void;
 };
 
@@ -35,6 +46,15 @@ type OSRMResponse = {
   }[];
 };
 
+type RouteInfo = {
+  distance: number;
+  duration: number;
+};
+
+/* =========================================
+   COMPONENT
+========================================= */
+
 export default function Map({
   lat,
   lng,
@@ -42,21 +62,35 @@ export default function Map({
   zoom = 15,
   id,
   points = [],
+  routeCoordinates,
+  isLoop = false,
   onLocationSelect,
 }: MapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
+
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<LayerGroup | null>(null);
   const routeRef = useRef<Layer | null>(null);
 
-  const [mapReady, setMapReady] = useState(false);
-  const [routeInfo, setRouteInfo] = useState<{
-    distance: number;
-    duration: number;
-  } | null>(null);
+  const locationSelectRef = useRef(onLocationSelect);
 
+  const [mapReady, setMapReady] = useState(false);
+
+  const [routeInfo, setRouteInfo] = useState<RouteInfo | null>(null);
   const [loading, setLoading] = useState(false);
   const [routeError, setRouteError] = useState("");
+
+  /* =========================================
+     CALLBACK REF
+  ========================================= */
+
+  useEffect(() => {
+    locationSelectRef.current = onLocationSelect;
+  }, [onLocationSelect]);
+
+  /* =========================================
+     VALIDATION
+  ========================================= */
 
   const validPoints = points.filter(
     (point) =>
@@ -66,9 +100,31 @@ export default function Map({
       Math.abs(point.lng) <= 180
   );
 
+  const validRouteCoordinates = (routeCoordinates ?? []).filter(
+    (coordinate) =>
+      Array.isArray(coordinate) &&
+      coordinate.length >= 2 &&
+      Number.isFinite(coordinate[0]) &&
+      Number.isFinite(coordinate[1]) &&
+      Math.abs(coordinate[0]) <= 180 &&
+      Math.abs(coordinate[1]) <= 90
+  );
+
   const isRouteMode = validPoints.length > 0;
 
-  // Ініціалізація карти
+  // Важливо:
+  // undefined = старий режим з OSRM.
+  // [] = маршрут не заданий, OSRM не запускаємо.
+  // [координати] = відображаємо збережений маршрут.
+
+  const hasSavedRouteInput = routeCoordinates !== undefined;
+
+  const hasSavedRoute = validRouteCoordinates.length >= 2;
+
+  /* =========================================
+     MAP INITIALIZATION
+  ========================================= */
+
   useEffect(() => {
     let cancelled = false;
 
@@ -101,7 +157,7 @@ export default function Map({
       markersRef.current = markers;
 
       map.on("click", (event) => {
-        onLocationSelect?.(
+        locationSelectRef.current?.(
           event.latlng.lat,
           event.latlng.lng
         );
@@ -131,7 +187,10 @@ export default function Map({
     };
   }, []);
 
-  // Побудова маршруту після готовності карти
+  /* =========================================
+     MAP UPDATE
+  ========================================= */
+
   useEffect(() => {
     if (!mapReady) return;
 
@@ -141,6 +200,7 @@ export default function Map({
     if (!map || !markers) return;
 
     let cancelled = false;
+
     const controller = new AbortController();
 
     const updateMap = async () => {
@@ -157,8 +217,12 @@ export default function Map({
 
       setRouteInfo(null);
       setRouteError("");
+      setLoading(false);
 
-      // Режим однієї точки
+      /* =====================================
+         SINGLE LOCATION MODE
+      ===================================== */
+
       if (!isRouteMode) {
         if (
           lat !== undefined &&
@@ -207,7 +271,10 @@ export default function Map({
         return;
       }
 
-      // Нумеровані маркери
+      /* =====================================
+         MARKER ICON
+      ===================================== */
+
       const markerIcon = (number: number) =>
         L.divIcon({
           className: "",
@@ -233,6 +300,10 @@ export default function Map({
           iconAnchor: [17, 17],
         });
 
+      /* =====================================
+         ADD MARKERS
+      ===================================== */
+
       validPoints.forEach((point, index) => {
         const marker = L.marker(
           [point.lat, point.lng],
@@ -250,16 +321,89 @@ export default function Map({
         markers.addLayer(marker);
       });
 
-      // Одна точка — без маршруту
+      /* =====================================
+         ONE POINT
+      ===================================== */
+
       if (validPoints.length === 1) {
         map.setView(
           [validPoints[0].lat, validPoints[0].lng],
           zoom
         );
+
         return;
       }
 
-      // Пішохідний маршрут OSRM
+      /* =====================================
+         SAVED ROUTE MODE
+      ===================================== */
+
+      if (hasSavedRouteInput) {
+        // Маршрут переданий з БД.
+        // OSRM у цьому режимі не використовується.
+
+        if (hasSavedRoute) {
+          // GeoJSON: [lng, lat]
+          // Leaflet: [lat, lng]
+
+          const leafletCoordinates = validRouteCoordinates.map(
+            ([routeLng, routeLat]) =>
+              [routeLat, routeLng] as [number, number]
+          );
+
+          const routeLayer = L.polyline(
+            leafletCoordinates,
+            {
+              color: "#263b35",
+              weight: 5,
+              opacity: 0.9,
+              lineCap: "round",
+              lineJoin: "round",
+            }
+          );
+
+          routeLayer.addTo(map);
+          routeRef.current = routeLayer;
+
+          const bounds = routeLayer.getBounds();
+
+          if (bounds.isValid()) {
+            map.fitBounds(bounds, {
+              padding: [45, 45],
+              maxZoom: 16,
+            });
+          }
+
+          return;
+        }
+
+        // Якщо збереженої геометрії немає,
+        // показуємо тільки маркери.
+
+        const markerBounds = L.latLngBounds(
+          validPoints.map(
+            (point) =>
+              [point.lat, point.lng] as [number, number]
+          )
+        );
+
+        if (markerBounds.isValid()) {
+          map.fitBounds(markerBounds, {
+            padding: [45, 45],
+            maxZoom: 16,
+          });
+        }
+
+        return;
+      }
+
+      /* =====================================
+         LEGACY OSRM MODE
+      ===================================== */
+
+      // Цей блок працює лише тоді,
+      // коли routeCoordinates взагалі не передано.
+
       setLoading(true);
 
       try {
@@ -337,10 +481,10 @@ export default function Map({
           );
 
           const bounds = L.latLngBounds(
-            validPoints.map((point) => [
-              point.lat,
-              point.lng,
-            ])
+            validPoints.map(
+              (point) =>
+                [point.lat, point.lng] as [number, number]
+            )
           );
 
           map.fitBounds(bounds, {
@@ -361,7 +505,20 @@ export default function Map({
       cancelled = true;
       controller.abort();
     };
-  }, [mapReady, lat, lng, title, zoom, points]);
+  }, [
+    mapReady,
+    lat,
+    lng,
+    title,
+    zoom,
+    points,
+    routeCoordinates,
+    isLoop,
+  ]);
+
+  /* =========================================
+     FORMATTERS
+  ========================================= */
 
   const formatDistance = (meters: number) => {
     if (meters >= 1000) {
@@ -386,20 +543,29 @@ export default function Map({
       : `${hours} год`;
   };
 
+  /* =========================================
+     RENDER
+  ========================================= */
+
   return (
     <div
       id={id}
-      className="relative w-full h-full min-h-[300px] overflow-hidden rounded-xl"
+      className="relative h-full min-h-[300px] w-full overflow-hidden rounded-xl"
     >
       <div
         ref={mapContainerRef}
-        className="w-full h-full min-h-[300px] z-0"
+        className="z-0 h-full min-h-[300px] w-full"
       />
 
+      {/* =====================================
+          ROUTE INFO
+      ===================================== */}
+
       {isRouteMode && (
-        <div className="absolute top-3 left-3 z-[1000] flex flex-col gap-2">
+        <div className="absolute left-3 top-3 z-[1000] flex flex-col gap-2">
+
           {loading && (
-            <div className="rounded-lg bg-white px-4 py-2 shadow-md text-sm text-gray-700">
+            <div className="rounded-lg bg-white px-4 py-2 text-sm text-gray-700 shadow-md">
               Будуємо маршрут...
             </div>
           )}
@@ -407,10 +573,12 @@ export default function Map({
           {routeInfo && !loading && (
             <div className="rounded-lg bg-white px-4 py-3 shadow-md">
               <div className="flex items-center gap-4">
+
                 <div>
                   <div className="text-xs text-gray-500">
                     Відстань
                   </div>
+
                   <div className="font-semibold text-gray-900">
                     {formatDistance(routeInfo.distance)}
                   </div>
@@ -422,35 +590,53 @@ export default function Map({
                   <div className="text-xs text-gray-500">
                     Пішки
                   </div>
+
                   <div className="font-semibold text-gray-900">
                     {formatDuration(routeInfo.duration)}
                   </div>
                 </div>
+
               </div>
             </div>
           )}
 
           {routeError && (
             <div className="max-w-[260px] rounded-lg bg-white px-4 py-3 shadow-md">
+
               <div className="text-sm font-medium text-red-600">
                 Не вдалося побудувати маршрут
               </div>
+
               <div className="mt-1 text-xs text-gray-600">
                 {routeError}
               </div>
+
               <div className="mt-1 text-xs text-gray-500">
                 Показано розташування зупинок без маршруту.
               </div>
+
             </div>
           )}
+
         </div>
       )}
 
+      {/* =====================================
+          MAP LABEL
+      ===================================== */}
+
       {isRouteMode && (
         <div className="absolute bottom-2 right-2 z-[1000] rounded bg-white/90 px-2 py-1 text-[10px] text-gray-600 shadow">
-          Маршрут: OpenStreetMap / OSRM
+
+          {hasSavedRouteInput
+            ? hasSavedRoute
+              ? `Збережений маршрут${isLoop ? " · Кільцевий" : ""}`
+              : "Маршрут ще не збережено"
+            : "Маршрут: OpenStreetMap / OSRM"}
+
         </div>
       )}
+
     </div>
   );
 }

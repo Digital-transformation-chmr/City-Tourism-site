@@ -1,329 +1,478 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, notFound } from "next/navigation";
 import { createPortal } from "react-dom";
+import {
+  ArrowLeft,
+  Calendar,
+  Camera,
+  Clock3,
+  Globe,
+  Landmark,
+  MapPin,
+  Phone,
+  Tag,
+  X,
+} from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Map from "../../../components/UI/map";
 import { Place } from "@/app/components/Places/placeCard";
-import { AnimatePresence, motion } from "motion/react";
 
 export default function Page() {
   const params = useParams<{ id: string }>();
   const id = params?.id;
-  const [isImageOpen, setIsImageOpen] = useState(false);
-  const [place, setPlace] = useState<Place | null>(null);
-  const [activeImage, setActiveImage] = useState(0);
 
+  const [place, setPlace] = useState<Place | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  const [activeImage, setActiveImage] = useState(0);
+  const [isImageOpen, setIsImageOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Блокування скролу сторінки при відкритому лайтбоксі
+  // Завантаження місця
   useEffect(() => {
-    if (isImageOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!id) return;
 
-    // Чистимо стиль при розмонтуванні компонента
+    const controller = new AbortController();
+
+    const load = async () => {
+      try {
+        setLoading(true);
+
+        const res = await fetch(`/api/places/${id}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!res.ok) {
+          setFailed(true);
+          return;
+        }
+
+        const data = await res.json();
+
+        if (!data?.id) {
+          setFailed(true);
+          return;
+        }
+
+        setPlace(data);
+        setActiveImage(0);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+        console.error("Помилка завантаження місця:", error);
+        setFailed(true);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+
+    load();
+
+    return () => controller.abort();
+  }, [id]);
+
+  const imagesCount = place?.images?.length ?? 0;
+
+  const nextImage = () => {
+    if (!imagesCount) return;
+    setActiveImage((prev) => (prev + 1) % imagesCount);
+  };
+
+  const prevImage = () => {
+    if (!imagesCount) return;
+    setActiveImage((prev) => (prev === 0 ? imagesCount - 1 : prev - 1));
+  };
+
+  // Блокування прокручування для Lightbox
+  useEffect(() => {
+    document.body.style.overflow = isImageOpen ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [isImageOpen]);
 
+  // Клавіатура для Lightbox
   useEffect(() => {
-    if (!id) return;
+    if (!isImageOpen) return;
 
-    const load = async () => {
-      const res = await fetch(`/api/places/${id}`);
-      const data = await res.json();
-
-      setPlace(data);
-      setActiveImage(0);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsImageOpen(false);
+      if (event.key === "ArrowRight") nextImage();
+      if (event.key === "ArrowLeft") prevImage();
     };
 
-    load();
-  }, [id]);
+    window.addEventListener("keydown", handleKeyDown);
 
-  const nextImage = () => {
-    if (!place?.images?.length) return;
-    setActiveImage((prev) => (prev + 1) % place.images.length);
-  };
+    return () => window.removeEventListener("keydown", handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isImageOpen, imagesCount]);
 
-  const prevImage = () => {
-    if (!place?.images?.length) return;
-    setActiveImage((prev) =>
-      prev === 0 ? place.images.length - 1 : prev - 1
-    );
-  };
+  if (loading) return <LoadingSkeleton />;
 
-  if (!place) {
-    return <LoadingSkeleton />;
-  }
+  if (failed || !place) notFound();
+
+  const hasCoords = place.lat != null && place.lng != null;
+  const hasImages = imagesCount > 0;
+
+  const websiteUrl = place.website
+    ? place.website.startsWith("http")
+      ? place.website
+      : `https://${place.website}`
+    : null;
 
   return (
-    <div className="text-white/80 min-h-screen">
-      {/* HERO */}
-      <div className="relative h-[85vh] w-full overflow-hidden">
-        {place.images?.map((img, i) => (
-          <Image
-            key={img}
-            src={img}
-            alt={place.title}
-            fill
-            className={`object-cover transition-opacity duration-1000 ${
-              i === activeImage
-                ? "opacity-100 cursor-zoom-in"
-                : "opacity-0 pointer-events-none"
-            }`}
-            priority={i === activeImage}
-            onClick={() => setIsImageOpen(true)}
-          />
-        ))}
+    <main className="min-h-screen bg-white text-[color:var(--tour-text)]">
+      {/* =========================================
+          HERO
+      ========================================= */}
 
-        <div className="absolute inset-0 bg-black/30 pointer-events-none" />
-
-        {!isImageOpen && (
-          <>
-            <button
-              onClick={prevImage}
-              className="absolute left-5 top-1/2 -translate-y-1/2 z-20
-                         w-12 h-12 rounded-full bg-black/50
-                         backdrop-blur-md flex items-center justify-center
-                         text-white cursor-pointer"
-            >
-              <span className="w-3 h-3 border-l-2 border-b-2 rotate-45 translate-x-0.5" />
-            </button>
-
-            <button
-              onClick={nextImage}
-              className="absolute right-5 top-1/2 -translate-y-1/2 z-20
-                         w-12 h-12 rounded-full bg-black/50
-                         backdrop-blur-md flex items-center justify-center
-                         text-white cursor-pointer"
-            >
-              <span className="w-3 h-3 border-r-2 border-t-2 rotate-45 -translate-x-0.5" />
-            </button>
-          </>
+      <section className="relative pt-10 isolate h-[420px] min-h-[420px] w-full overflow-hidden sm:h-[400px] sm:min-h-[400px] lg:h-[540px] lg:min-h-[540px]">
+        {hasImages ? (
+          place.images.map((img, i) => (
+            <Image
+              key={img}
+              src={img}
+              alt={place.title}
+              fill
+              sizes="100vw"
+              priority={i === activeImage}
+              className={`object-cover transition-opacity duration-1000 ${
+                i === activeImage
+                  ? "opacity-100 cursor-zoom-in"
+                  : "opacity-0 pointer-events-none"
+              }`}
+              onClick={() => setIsImageOpen(true)}
+            />
+          ))
+        ) : (
+          <div className="absolute inset-0 bg-[color:var(--tour-placeholder)]" />
         )}
 
-        {/* thumbnails */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-          {place.images?.map((img, i) => (
-            <div
-              key={i}
-              onClick={() => setActiveImage(i)}
-              className={`w-16 h-10 relative cursor-pointer border transition-all ${
-                i === activeImage
-                  ? "border-white"
-                  : "border-white/30"
-              }`}
-            >
-              <Image
-                src={img}
-                alt=""
-                fill
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
+        {/* Затемнення */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
 
-      {/* LIGHTBOX MODAL VIA PORTAL */}
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
+          <h1 className="max-w-[900px] text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[48px]">
+            {place.title}
+          </h1>
+
+          {/* Мініатюри */}
+
+          {imagesCount > 1 && (
+            <div className="pointer-events-auto mt-5 flex flex-wrap gap-2">
+              {place.images.map((img, i) => (
+                <button
+                  key={img}
+                  type="button"
+                  onClick={() => setActiveImage(i)}
+                  aria-label={`Фото ${i + 1}`}
+                  className={`relative h-12 w-[76px] overflow-hidden rounded-lg border-2 transition ${
+                    i === activeImage
+                      ? "border-white"
+                      : "border-white/30 opacity-80 hover:opacity-100"
+                  }`}
+                >
+                  <Image
+                    src={img}
+                    alt=""
+                    fill
+                    sizes="76px"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* =========================================
+          ПРО МІСЦЕ + КАРТА
+      ========================================= */}
+
+      <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-9 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:px-12">
+        {/* Про місце */}
+
+        <div className="flex flex-col">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-[color:var(--tour-text)] sm:text-3xl">
+              Про місце
+            </h2>
+
+            {place.tags && place.tags.length > 0 && (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <Tag size={16} className="text-[color:var(--tour-text-muted)]" />
+                {place.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className="rounded-full border border-[color:var(--tour-primary-border)] bg-[color:var(--tour-primary-soft)] px-3 py-1 text-sm font-medium text-[color:var(--tour-primary-dark)]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {place.subtitle && (
+            <p className="mt-3 text-base font-medium leading-7 text-[color:var(--tour-text-muted)] sm:text-lg">
+              {place.subtitle}
+            </p>
+          )}
+
+          <p className="mt-4 whitespace-pre-line text-[15px] leading-[1.65] text-[color:var(--tour-text-body)] sm:text-base">
+            {place.description}
+          </p>
+
+          {/* Основні факти */}
+
+          <div className="mt-6 grid grid-cols-1 gap-4 rounded-2xl bg-[color:var(--tour-primary-soft)] p-4 sm:grid-cols-2 sm:p-5">
+            <InfoItem
+              icon={<Landmark size={22} />}
+              label="Статус"
+              value={place.status || "Визначне місце"}
+            />
+
+            {place.yearBuilt && (
+              <InfoItem
+                icon={<Calendar size={22} />}
+                label="Рік"
+                value={`${place.yearBuilt}`}
+              />
+            )}
+
+            {place.address && (
+              <InfoItem
+                icon={<MapPin size={22} />}
+                label="Адреса"
+                value={place.address}
+              />
+            )}
+
+            {hasImages && (
+              <InfoItem
+                icon={<Camera size={22} />}
+                label="Фото"
+                value={`${imagesCount}`}
+              />
+            )}
+
+            {place.openingHours && (
+              <InfoItem
+                icon={<Clock3 size={22} />}
+                label="Години роботи"
+                value={place.openingHours}
+                multiline
+              />
+            )}
+
+            {place.phone && (
+              <InfoItem
+                icon={<Phone size={22} />}
+                label="Телефон"
+                value={
+                  <a
+                    href={`tel:${place.phone.replace(/[^\d+]/g, "")}`}
+                    className="hover:text-[color:var(--tour-primary)] hover:underline"
+                  >
+                    {place.phone}
+                  </a>
+                }
+              />
+            )}
+
+            {websiteUrl && (
+              <InfoItem
+                icon={<Globe size={22} />}
+                label="Вебсайт"
+                value={
+                  <a
+                    href={websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="break-all text-[color:var(--tour-primary)] underline hover:text-[color:var(--tour-primary-dark)]"
+                  >
+                    {place.website}
+                  </a>
+                }
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Карта */}
+
+        <div className="flex flex-col gap-6">
+          {hasCoords && (
+            <div
+              id="place-map"
+              className="relative h-[300px] overflow-hidden rounded-2xl border border-[color:var(--tour-border)] bg-[color:var(--tour-placeholder)] shadow-sm sm:h-[340px] lg:h-[380px]"
+            >
+              <Map
+                id={`map-page-${place.id}`}
+                lat={place.lat!}
+                lng={place.lng!}
+                title={place.title || "Cherkasy"}
+              />
+
+              {place.address && (
+                <div className="absolute right-3 top-3 z-[500] max-w-[80%] rounded-lg bg-white/95 px-4 py-2 text-sm font-semibold text-[color:var(--tour-text)] shadow-md backdrop-blur-sm">
+                  <span className="flex items-center gap-2">
+                    <MapPin size={16} className="shrink-0 text-[color:var(--tour-primary)]" />
+                    <span className="truncate">{place.address}</span>
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* =========================================
+          LIGHTBOX
+      ========================================= */}
+
       {mounted &&
-        typeof document !== "undefined" &&
+        hasImages &&
         createPortal(
           <AnimatePresence>
             {isImageOpen && (
               <motion.div
-                className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-sm
-                           flex items-center justify-center"
+                className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
                 onClick={() => setIsImageOpen(false)}
               >
-                {/* IMAGE */}
                 <motion.div
-                  className="relative z-[10000] w-[95vw] h-[95vh]"
-                  initial={{ opacity: 0, scale: 0.85 }}
+                  className="relative h-[90vh] w-[95vw]"
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25 }}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Image
                     src={place.images[activeImage]}
                     alt={place.title}
                     fill
-                    className="object-contain"
                     sizes="95vw"
+                    className="object-contain"
                     priority
                   />
                 </motion.div>
 
-                {/* CLOSE */}
-                <motion.button
+                <button
                   onClick={() => setIsImageOpen(false)}
-                  className="absolute top-20 right-5 z-[10001]
-                             w-12 h-12 rounded-full
-                             bg-white/90 hover:bg-white/70
-                             backdrop-blur-md
-                             flex items-center justify-center
-                             text-black text-3xl cursor-pointer"
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.15, duration: 0.2 }}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  aria-label="Закрити фото"
+                  className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30"
                 >
-                  ×
-                </motion.button>
+                  <X size={25} />
+                </button>
 
-                {/* PREVIOUS */}
-                <motion.button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prevImage();
-                  }}
-                  className="absolute left-5 top-1/2 -translate-y-1/2 z-[10001]
-                             w-12 h-12 rounded-full
-                             bg-black/50 hover:bg-black/70
-                             backdrop-blur-md
-                             flex items-center justify-center
-                             text-white text-3xl cursor-pointer"
-                  whileHover={{ scale: 1.1, x: -3 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <span className="w-3 h-3 border-l-2 border-b-2 rotate-45 translate-x-0.5" />
-                </motion.button>
+                {imagesCount > 1 && (
+                  <>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        prevImage();
+                      }}
+                      aria-label="Попереднє фото"
+                      className="absolute left-5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30"
+                    >
+                      <span className="h-3 w-3 translate-x-0.5 rotate-45 border-b-2 border-l-2" />
+                    </button>
 
-                {/* NEXT */}
-                <motion.button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    nextImage();
-                  }}
-                  className="absolute right-5 top-1/2 -translate-y-1/2 z-[10001]
-                             w-12 h-12 rounded-full
-                             bg-black/50 hover:bg-black/70
-                             backdrop-blur-md
-                             flex items-center justify-center
-                             text-white text-3xl cursor-pointer"
-                  whileHover={{ scale: 1.1, x: 3 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <span className="w-3 h-3 border-r-2 border-t-2 rotate-45 -translate-x-0.5" />
-                </motion.button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        nextImage();
+                      }}
+                      aria-label="Наступне фото"
+                      className="absolute right-5 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/30"
+                    >
+                      <span className="h-3 w-3 -translate-x-0.5 rotate-45 border-r-2 border-t-2" />
+                    </button>
 
-                {/* COUNTER */}
-                <motion.div
-                  className="absolute bottom-5 left-1/2 -translate-x-1/2 z-[10001]
-                             px-4 py-2 rounded-full
-                             bg-black/50 backdrop-blur-md
-                             text-white text-sm"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  {activeImage + 1} / {place.images.length}
-                </motion.div>
+                    <div className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-white/15 px-4 py-2 text-sm text-white backdrop-blur-md">
+                      {activeImage + 1} / {imagesCount}
+                    </div>
+                  </>
+                )}
               </motion.div>
             )}
           </AnimatePresence>,
           document.body
         )}
+    </main>
+  );
+}
 
-      {/* CONTENT */}
-      <div className="px-4 sm:px-8 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-        <div className="lg:col-span-2 space-y-6 border border-white/30 p-5 rounded-2xl bg-black/40">
-          <h1 className="text-3xl sm:text-4xl font-bold">{place.title}</h1>
+// =========================================
+// HELPERS
+// =========================================
 
-          <p>{place.description}</p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div>📅 Рік: {place.yearBuilt}</div>
-            <div>📍 {place.address}</div>
-            <div>🏛 {place.status}</div>
-          </div>
-
-          <p className="text-lg font-semibold">Додаткова інформація</p>
-
-          <p className="text-lg">
-            {place.subtitle}
-            <br />Години: {place.openingHours}
-            <br />{place.phone ? `Телефон: ${place.phone}` : ""}
-            {place.website && (
-              <>
-                <br />
-                <a
-                  href={
-                    place.website.startsWith("http")
-                      ? place.website
-                      : `https://${place.website}`
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className=" hover:text-blue-700 underline"
-                >
-                  Вебсайт: {place.website}
-                </a>
-              </>
-            )}
-          </p>
-
-          {place.tags && place.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-4">
-              {place.tags.map((tag, i) => (
-                <span
-                  key={i}
-                  className="px-2.5 py-1 text-sm text-white/80 bg-white/5 border border-white/20 rounded-lg"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
+function InfoItem({
+  icon,
+  label,
+  value,
+  multiline,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: React.ReactNode;
+  multiline?: boolean;
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="mt-0.5 shrink-0 text-[color:var(--tour-primary)]">
+        {icon}
+      </span>
+      <div className="min-w-0 text-sm leading-5">
+        <div className="text-xs text-[color:var(--tour-text-muted)]">{label}</div>
+        <div
+          className={`font-semibold text-[color:var(--tour-text-body)] ${
+            multiline ? "whitespace-pre-line" : ""
+          }`}
+        >
+          {value}
         </div>
-
-        {/* MAP */}
-        <aside className="bg-black/40 border border-white/30 rounded-xl p-3 sm:p-4 lg:p-5">
-          <div className="w-full h-[250px] sm:h-[350px] lg:h-[500px] rounded-xl overflow-hidden">
-            <Map
-              id={`map-page-${place.id}`}
-              lat={place.lat!}
-              lng={place.lng!}
-              title={place.title || "Cherkasy"}
-            />
-          </div>
-        </aside>
       </div>
     </div>
   );
 }
 
+// =========================================
+// LOADING SKELETON
+// =========================================
+
 function LoadingSkeleton() {
   return (
-    <div className="text-white/80 min-h-screen">
-      <div className="h-[85vh] bg-gray-800 animate-pulse" />
+    <main className="min-h-screen bg-white">
+      <div className="h-[340px] animate-pulse bg-[color:var(--tour-placeholder)] lg:h-[540px]" />
 
-      <div className="px-4 sm:px-8 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-        <div className="lg:col-span-2 space-y-6">
-          <div className="h-10 bg-gray-700 rounded animate-pulse w-3/4" />
-          <div className="space-y-2">
-            <div className="h-4 bg-gray-700 rounded animate-pulse" />
-            <div className="h-4 bg-gray-700 rounded animate-pulse w-5/6" />
-          </div>
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-10 lg:grid-cols-2 lg:px-12">
+        <div className="space-y-5">
+          <div className="h-9 w-2/3 animate-pulse rounded-lg bg-gray-200" />
+          <div className="h-4 w-full animate-pulse rounded bg-gray-100" />
+          <div className="h-4 w-5/6 animate-pulse rounded bg-gray-100" />
+          <div className="h-4 w-4/6 animate-pulse rounded bg-gray-100" />
+          <div className="h-20 animate-pulse rounded-xl bg-gray-100" />
         </div>
 
-        <div className="h-[300px] bg-gray-800 rounded-xl animate-pulse" />
+        <div className="h-[280px] animate-pulse rounded-2xl bg-gray-200" />
       </div>
-    </div>
+    </main>
   );
 }

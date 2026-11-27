@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border p-8">
+        <div className="rounded-2xl border p-8 bg-white">
           <div className="mb-8">
             <p className="text-sm opacity-60">
               Адміністративна панель

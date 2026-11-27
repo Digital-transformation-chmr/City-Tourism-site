@@ -13,7 +13,7 @@ export default function Footer() {
   ]
   const channel = process.env.NEXT_PUBLIC_TG_CHANNEL || "kudypityCherkasy";
   return (
-    <footer className="relative w-full overflow-hidden border-t border-[oklch(0.9_0.02_250)] bg-black/10">
+    <footer className="relative w-full overflow-hidden border-t border-[oklch(0.9_0.02_250)] bg-white/60">
       {/* легке декоративне світіння, як у хіро-секції, але приглушене */}
       <div className="pointer-events-none absolute  h-72 w-72 rounded-full  blur-3xl" />
       <div className="pointer-events-none absolute  h-72 w-72 rounded-full  blur-3xl" />
