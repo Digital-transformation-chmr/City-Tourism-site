@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -162,88 +163,6 @@ const Header = () => {
   );
 
   // -----------------------------
-  // GSAP DESKTOP HEADER — анімація при переході на нову сторінку
-  // -----------------------------
-  useGSAP(
-    () => {
-      if (isMobile) return;
-
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reduceMotion) return;
-
-      const links = gsap.utils.toArray<HTMLElement>(".desktop-link");
-      const underline = headerRef.current?.querySelector(
-        ".nav-underline-active"
-      );
-      const logo = headerRef.current?.querySelector(".header-logo");
-      const houses = headerRef.current?.querySelector(".header-houses");
-
-      const timeline = gsap.timeline({
-        defaults: { ease: "power3.out" },
-      });
-
-      if (logo) {
-        timeline.fromTo(
-          logo,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.5, clearProps: "opacity" },
-          0
-        );
-      }
-
-      if (links.length) {
-        timeline.fromTo(
-          links,
-          { y: -14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.08,
-            clearProps: "transform,opacity",
-          },
-          0.05
-        );
-      }
-
-      if (underline) {
-        timeline.fromTo(
-          underline,
-          { scaleX: 0, opacity: 0, transformOrigin: "50% 50%" },
-          {
-            scaleX: 1,
-            opacity: 1,
-            duration: 0.45,
-            ease: "back.out(2)",
-            clearProps: "transform,opacity",
-          },
-          0.35
-        );
-      }
-
-      if (houses) {
-        timeline.fromTo(
-          houses,
-          { x: 20, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.5,
-            clearProps: "transform,opacity",
-          },
-          0.2
-        );
-      }
-    },
-    {
-      scope: headerRef,
-      dependencies: [pathname, isMobile],
-    }
-  );
-
-  // -----------------------------
   // OPEN / CLOSE MENU
   // -----------------------------
   useEffect(() => {
@@ -293,7 +212,6 @@ const Header = () => {
         <Link
           href="/"
           className={normalizeClassName(`
-            header-logo
             flex items-center
             shrink-0
             transition-transform duration-300
@@ -322,7 +240,6 @@ const Header = () => {
                   key={item.href}
                   href={"/site" + item.href}
                   className={normalizeClassName(`
-                    desktop-link
                     relative
                     px-4 lg:px-5
                     py-2.5
@@ -330,7 +247,7 @@ const Header = () => {
                     text-sm lg:text-base
                     font-semibold
                     whitespace-nowrap
-                    transition-colors duration-300
+                    transition-all duration-300
                     ${
                       isActive
                         ? `
@@ -350,7 +267,6 @@ const Header = () => {
 
                   <span
                     className={normalizeClassName(`
-                      ${isActive ? "nav-underline-active" : ""}
                       absolute
                       left-1/2
                       -translate-x-1/2
@@ -358,6 +274,7 @@ const Header = () => {
                       h-[3px]
                       rounded-full
                       bg-[var(--accent)]
+                      transition-all duration-300
                       ${
                         isActive
                           ? "w-8 opacity-100"
@@ -372,11 +289,7 @@ const Header = () => {
         )}
 
         {/* HOUSES */}
-        {!isMobile && (
-          <div className="header-houses flex items-center">
-            <Houses />
-          </div>
-        )}
+        {!isMobile && <Houses />}
 
         {/* MOBILE BURGER BUTTON */}
         {isMobile && (

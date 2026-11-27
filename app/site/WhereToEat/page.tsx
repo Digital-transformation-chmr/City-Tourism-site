@@ -192,7 +192,7 @@ export default function Attraction() {
 
        {/* Category bookmarks — self-start так вони прикріплені до
     верхнього краю смужки, а не центровані батьківським рядом */}
-          <div className="relative flex items-start gap-2 flex-shrink-0 order-2 sm:order-3 ml-auto sm:ml-0 self-start z-[99]">
+          <div className="relative flex items-start gap-2 flex-shrink-0 order-2 sm:order-3 ml-auto sm:ml-0 self-start z-[120]">
             
             {CATEGORIES.map((cat, i) => {
               const active = cat.key === activeCategory;
