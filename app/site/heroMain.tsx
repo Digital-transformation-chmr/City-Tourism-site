@@ -725,7 +725,7 @@ export function HeroSection({ heroReady = true }: { heroReady?: boolean }) {
                 hover:bg-white/20
               "
             >
-              Маршрути
+              Інтерактивна карта
             </a>
           </motion.div>
 

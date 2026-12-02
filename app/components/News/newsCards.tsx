@@ -128,7 +128,7 @@ function buildArrowGeometries(
   const maxReach = Math.max(sectionWidth, sectionHeight, 360);
 
   return paths.map((item, i) => {
-    const r = Math.max(120, maxReach * item.scale);
+    const r = Math.max(100, maxReach * item.scale * 0.5);
     const direction = i % 2 === 0 ? 1 : -1;
 
     // Старт завжди біля краю лупи (радіус 44 + невеликий відступ)
@@ -304,7 +304,7 @@ function SearchPathAnimation({
       aria-hidden="true"
       className="hidden md:block absolute pointer-events-none select-none z-0"
       style={{
-        top: "26px",
+        top: "-100px",
         right: "24px",
         width: "0px",
         height: "0px",
@@ -418,7 +418,7 @@ export default function TelegramEventsSection({ items }: { items: NewsItem[] }) 
     () =>
       items
         .filter((item) => item.image !== null && item.image !== undefined)
-        .slice(0, 4),
+        .slice(0, 2),
     [items]
   );
   const channel = process.env.NEXT_PUBLIC_TG_CHANNEL || "kudypityCherkasy";
@@ -431,7 +431,7 @@ export default function TelegramEventsSection({ items }: { items: NewsItem[] }) 
     >
       <div className="relative mx-2 px-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
         {/* ================= ЛІВА КОЛОНКА (ТЕКСТ + АНІМАЦІЯ) ================= */}
-        <div className="relative">
+        <div className="relative self-center">
           {/* Анімація на задньому плані (z-0), під усіма текстовими та інтерактивними елементами */}
           <SearchPathAnimation sectionRef={sectionRef} />
 

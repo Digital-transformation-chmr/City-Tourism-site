@@ -112,13 +112,11 @@ export default function Map({
 
   const isRouteMode = validPoints.length > 0;
 
-  // Важливо:
-  // undefined = старий режим з OSRM.
-  // [] = маршрут не заданий, OSRM не запускаємо.
-  // [координати] = відображаємо збережений маршрут.
+  // undefined = старий режим з OSRM
+  // [] = маршрут не заданий, OSRM не запускаємо
+  // [координати] = відображаємо збережений маршрут
 
   const hasSavedRouteInput = routeCoordinates !== undefined;
-
   const hasSavedRoute = validRouteCoordinates.length >= 2;
 
   /* =========================================
@@ -138,8 +136,9 @@ export default function Map({
       const map = L.map(mapContainerRef.current, {
         center: [49.4444, 32.0622],
         zoom,
-        zoomControl: true,
+        zoomControl: false,
         scrollWheelZoom: true,
+        doubleClickZoom: true,
       });
 
       L.tileLayer(
@@ -262,7 +261,7 @@ export default function Map({
             }),
           });
 
-          marker.bindPopup(`<b>${title}</b>`);
+          // Без popup
           markers.addLayer(marker);
 
           map.setView([lat, lng], zoom);
@@ -312,12 +311,7 @@ export default function Map({
           }
         );
 
-        marker.bindPopup(`
-          <div style="min-width:150px">
-            <strong>${index + 1}. ${point.title}</strong>
-          </div>
-        `);
-
+        // Без popup з назвою локації
         markers.addLayer(marker);
       });
 
@@ -339,13 +333,7 @@ export default function Map({
       ===================================== */
 
       if (hasSavedRouteInput) {
-        // Маршрут переданий з БД.
-        // OSRM у цьому режимі не використовується.
-
         if (hasSavedRoute) {
-          // GeoJSON: [lng, lat]
-          // Leaflet: [lat, lng]
-
           const leafletCoordinates = validRouteCoordinates.map(
             ([routeLng, routeLat]) =>
               [routeLat, routeLng] as [number, number]
@@ -400,9 +388,6 @@ export default function Map({
       /* =====================================
          LEGACY OSRM MODE
       ===================================== */
-
-      // Цей блок працює лише тоді,
-      // коли routeCoordinates взагалі не передано.
 
       setLoading(true);
 
@@ -557,13 +542,10 @@ export default function Map({
         className="z-0 h-full min-h-[300px] w-full"
       />
 
-      {/* =====================================
-          ROUTE INFO
-      ===================================== */}
+      {/* ROUTE INFO */}
 
       {isRouteMode && (
         <div className="absolute left-3 top-3 z-[1000] flex flex-col gap-2">
-
           {loading && (
             <div className="rounded-lg bg-white px-4 py-2 text-sm text-gray-700 shadow-md">
               Будуємо маршрут...
@@ -573,7 +555,6 @@ export default function Map({
           {routeInfo && !loading && (
             <div className="rounded-lg bg-white px-4 py-3 shadow-md">
               <div className="flex items-center gap-4">
-
                 <div>
                   <div className="text-xs text-gray-500">
                     Відстань
@@ -595,14 +576,12 @@ export default function Map({
                     {formatDuration(routeInfo.duration)}
                   </div>
                 </div>
-
               </div>
             </div>
           )}
 
           {routeError && (
             <div className="max-w-[260px] rounded-lg bg-white px-4 py-3 shadow-md">
-
               <div className="text-sm font-medium text-red-600">
                 Не вдалося побудувати маршрут
               </div>
@@ -614,29 +593,10 @@ export default function Map({
               <div className="mt-1 text-xs text-gray-500">
                 Показано розташування зупинок без маршруту.
               </div>
-
             </div>
           )}
-
         </div>
       )}
-
-      {/* =====================================
-          MAP LABEL
-      ===================================== */}
-
-      {isRouteMode && (
-        <div className="absolute bottom-2 right-2 z-[1000] rounded bg-white/90 px-2 py-1 text-[10px] text-gray-600 shadow">
-
-          {hasSavedRouteInput
-            ? hasSavedRoute
-              ? `Збережений маршрут${isLoop ? " · Кільцевий" : ""}`
-              : "Маршрут ще не збережено"
-            : "Маршрут: OpenStreetMap / OSRM"}
-
-        </div>
-      )}
-
     </div>
   );
 }

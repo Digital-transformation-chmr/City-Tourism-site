@@ -230,11 +230,11 @@ export default function PopPlaceGrid({ Places }: PlaceGrid) {
     dependencies: [Places] // Перезапуск тригерів одразу після завантаження місць
   });
 
-  return (
-    <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12">
-      {Places.map((item, index) => (
-        <PlaceCard key={item.id || index} item={item} />
-      ))}
-    </div>
-  );
+return (
+  <div ref={gridRef} className="grid grid-cols-1 xl:grid-cols-3 gap-12">
+    {Places.slice(0, 3).map((item, index) => (
+      <PlaceCard key={item.id || index} item={item} />
+    ))}
+  </div>
+);
 }
