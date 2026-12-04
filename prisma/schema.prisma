@@ -36,6 +36,9 @@ model Place {
 
   tags         String[]
 
+  whereToGo WhereToGo[]
+  arcitect  Arcitect[]
+
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
@@ -160,4 +163,31 @@ model TransportRoute {
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+
+model WhereToGo {
+  id        Int      @id @default(autoincrement())
+  placeId   Int      @unique
+  order     Int      @default(0)
+
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
+}
+
+model Arcitect {
+  id        Int      @id @default(autoincrement())
+  placeId   Int      @unique
+  order     Int      @default(0)
+
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([order])
 }

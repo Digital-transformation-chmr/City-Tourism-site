@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Черкаси туристичні — місто на Дніпрі</title>
+  <meta name="description" content="Черкаси туристичні: набережна, парки, архітектура, визначні місця, де поїсти та де поспати. Сучасний гід головною сторінкою — без зайвих переходів.">
+  <meta name="theme-color" content="#1d2420">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Черкаси туристичні — місто на Дніпрі">
+  <meta property="og:description" content="Дніпровські пагорби, козацька історія, зелені парки й набережна, від якої перехоплює подих.">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Rose_Valley_in_Cherkasy.jpg/1920px-Rose_Valley_in_Cherkasy.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2420'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23e8d6ac' text-anchor='middle'%3EЧ%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    "name": "Черкаси",
+    "description": "Місто на Дніпрі з козацькою історією, парками, набережною та сучасною культурною сценою.",
+    "geo": { "@type": "GeoCoordinates", "latitude": 49.4444, "longitude": 32.0598 },
+    "touristType": ["Міський відпочинок", "Культурний туризм", "Природа"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до контенту</a>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-mark" aria-hidden="true">Ч</span>
+        <span class="logo-text">Черкаси<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Головна навігація">
+        <a href="#about">Про місто</a>
+        <a href="#architecture">Архітектура</a>
+        <a href="#parks">Парки</a>
+        <a href="#places">Визначні місця</a>
+        <a href="#experience">Що робити</a>
+        <a href="#food">Де поїсти</a>
+        <a href="#stay">Де поспати</a>
+      </nav>
+      <a href="#cta" class="nav-cta">План подорожі</a>
+      <button class="nav-burger" id="navBurger" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="navMobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#about">Про місто</a>
+      <a href="#architecture">Архітектура</a>
+      <a href="#parks">Парки</a>
+      <a href="#places">Визначні місця</a>
+      <a href="#experience">Що робити</a>
+      <a href="#food">Де поїсти</a>
+      <a href="#stay">Де поспати</a>
+      <a href="#cta" class="nav-cta-mobile">План подорожі</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Rose_Valley_in_Cherkasy.jpg/1920px-Rose_Valley_in_Cherkasy.jpg"
+          alt="Панорама Черкас і Дніпра з Долини Троянд"
+          class="hero-img"
+          fetchpriority="high"
+          decoding="async">
+        <div class="hero-overlay"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="hero-side" aria-hidden="true">
+        <span>49.4444° N</span>
+        <span>32.0598° E</span>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          <span>Черкаси · Україна · місто на Дніпрі</span>
+        </div>
+        <h1 class="hero-title">
+          Черкаси<br>
+          <em>туристичні</em>
+        </h1>
+        <p class="hero-subtitle">
+          Місто, де козацька історія зустрічається з зеленими парками, а набережна стає головною сценою для заходу сонця. Приїжджайте за панорамами — залишайтеся за атмосферою.
+        </p>
+        <div class="hero-actions">
+          <a href="#experience" class="btn-primary">
+            Дослідити місто
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#places" class="btn-ghost">Топ локації</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">49.44° N</span>
+            <span class="stat-label">Черкаси на мапі</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">1284</span>
+            <span class="stat-label">Перша згадка про місто</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">195 км</span>
+            <span class="stat-label">Від Києва</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <a href="#about">
+          <span>Гортай</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Долина Троянд</span><i>✦</i>
+          <span>Сосновий бір</span><i>✦</i>
+          <span>Білий Лотос</span><i>✦</i>
+          <span>Набережна</span><i>✦</i>
+          <span>Пагорб Слави</span><i>✦</i>
+          <span>Річковий вокзал</span><i>✦</i>
+          <span>Козацька історія</span><i>✦</i>
+          <span>Кава в центрі</span><i>✦</i>
+        </div>
+        <div class="ticker-group ticker-clone">
+          <span>Долина Троянд</span><i>✦</i>
+          <span>Сосновий бір</span><i>✦</i>
+          <span>Білий Лотос</span><i>✦</i>
+          <span>Набережна</span><i>✦</i>
+          <span>Пагорб Слави</span><i>✦</i>
+          <span>Річковий вокзал</span><i>✦</i>
+          <span>Козацька історія</span><i>✦</i>
+          <span>Кава в центрі</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="section-tag">01 / Про місто</p>
+            <h2 class="section-title">Місто, де <em>Дніпро</em> стає морем</h2>
+            <p class="about-lead">
+              Черкаси — зелений обласний центр на високому правому березі Дніпра. Тут широкі бульвари, каштани, пагорби з панорамами й атмосфера спокійного міста, у яке приємно повертатися щовечора.
+            </p>
+            <p class="about-body">
+              Звідси зручно вирушати до Канева, Чигирина, Умані та Кременчуцького водосховища, а всередині міста вас чекають набережна, парки, музеї, сакральна архітектура й несподівані локації, як-от буддійський храм «Білий Лотос».
+            </p>
+            <div class="fact-grid">
+              <div class="fact">
+                <span class="fact-label">Річка</span>
+                <strong>Дніпро</strong>
+                <span class="fact-sub">Кременчуцьке водосховище</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Відстань</span>
+                <strong>~195 км</strong>
+                <span class="fact-sub">від Києва</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Сезон</span>
+                <strong>Травень — вересень</strong>
+                <span class="fact-sub">найкращий час для міста</span>
+              </div>
+              <div class="fact">
+                <span class="fact-label">Формат</span>
+                <strong>1–3 дні</strong>
+                <span class="fact-sub">місто та околиці</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-visual reveal">
+            <div class="about-img-wrap">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cherkasy_Rose_Valley_02.JPG/1280px-Cherkasy_Rose_Valley_02.JPG"
+                alt="Долина Троянд у Черкасах"
+                class="about-img"
+                loading="lazy"
+                decoding="async">
+              <div class="about-img-badge">
+                <span class="aib-num">4 сезони</span>
+                <span class="aib-text">комфортних подорожей</span>
+              </div>
+            </div>
+            <div class="about-img-secondary">
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/71-101-5005_Cherkasy_park_DSC_2164.jpg/1280px-71-101-5005_Cherkasy_park_DSC_2164.jpg"
+                alt="Зелена алея черкаського парку"
+                loading="lazy"
+                decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section architecture" id="architecture">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="reveal">
+            <p class="section-tag">02 / Архітектура</p>
+            <h2 class="section-title">Місто, яке <em>варто роздивлятись</em> уважно</h2>
+          </div>
+          <p class="section-head-desc reveal">
+            Від козацьких символів і класичних вулиць до сакральних споруд і несподіваних локацій — Черкаси відкриваються через деталі: фасади, сходи, набережні, площі й панорамні точки.
+          </p>
+        </div>
+
+        <div class="arch-grid reveal">
+          <article class="arch-card arch-card--large">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%281%29.JPG/1920px-%D0%A0%D1%96%D1%87%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%281%29.JPG"
+              alt="Черкаський річковий вокзал"
+              loading="lazy"
+              decoding="async">
+            <div class="arch-card-overlay">
+              <span class="arch-tag">Модернізм на березі</span>
+              <h3>Річковий вокзал</h3>
+              <p>Біла будівля, що нагадує корабель, — один із найвпізнаваніших образів черкаської набережної.</p>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/%D0%A5%D1%80%D0%B0%D0%BC_%D0%91%D1%96%D0%BB%D0%BE%D0%B3%D0%BE_%D0%9B%D0%BE%D1%82%D0%BE%D1%81%D0%B0.jpg/1280px-%D0%A5%D1%80%D0%B0%D0%BC_%D0%91%D1%96%D0%BB%D0%BE%D0%B3%D0%BE_%D0%9B%D0%BE%D1%82%D0%BE%D1%81%D0%B0.jpg"
+              alt="Буддійський храм Білий Лотос у Черкасах"
+              loading="lazy"
+              decoding="async">
+            <div class="arch-card-overlay">
+              <span class="arch-tag">Несподівана архітектура</span>
+              <h3>Білий Лотос</h3>
+              <p>Храм, що виглядає як перенесений з Лаосу, — одна з найнезвичайніших локацій України.</p>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%A7%D0%B5%D1%80%D0%BA%D0%B0%D1%81%D0%B8.jpg/1920px-%D0%A7%D0%B5%D1%80%D0%BA%D0%B0%D1%81%D0%B8.jpg"
+              alt="Історичний центр Черкас"
+              loading="lazy"
+              decoding="async">
+            <div class="arch-card-overlay">
+              <span class="arch-tag">Прогулянка містом</span>
+              <h3>Історичний центр</h3>
+              <p>Хрещатик, бульвар Шевченка та старі будівлі, які варто роздивлятися повільно.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARKS -->
+    <section class="section parks" id="parks">
+      <div class="container">
+        <div class="parks-header">
+          <div class="reveal">
+            <p class="section-tag">03 / Парки</p>
+            <h2 class="section-title">Зелена частина <em>міського життя</em></h2>
+          </div>
+          <a href="#map" class="text-link reveal">
+            Подивитись на мапі <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="parks-grid reveal">
+          <div class="park-card">
+            <div class="park-num">01</div>
+            <div class="park-icon"><i class="fa-solid fa-water"></i></div>
+            <h3>Долина Троянд</h3>
+            <p>Набережний парк біля Пагорба Слави: сонячний годинник, фестивалі, пікніки та найкращий вид на Дніпро.</p>
+            <span class="park-tag">Набережна · Панорама</span>
+          </div>
+          <div class="park-card">
+            <div class="park-num">02</div>
+            <div class="park-icon"><i class="fa-solid fa-tree"></i></div>
+            <h3>Сосновий бір</h3>
+            <p>50 гектарів сосен, озер, алей і стежок. Місце для бігу, велопрогулянок і тихого дня на природі.</p>
+            <span class="park-tag">Природа · Активний відпочинок</span>
+          </div>
+          <div class="park-card">
+            <div class="park-num">03</div>
+            <div class="park-icon"><i class="fa-solid fa-monument"></i></div>
+            <h3>Пагорб Слави</h3>
+            <p>Меморіальний комплекс із монументом «Батьківщина-Мати» та однією з найкращих панорам міста.</p>
+            <span class="park-tag">Символ міста · Видова точка</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACES -->
+    <section class="section places" id="places">
+      <div class="container">
+        <p class="section-tag center reveal">04 / Визначні місця</p>
+        <h2 class="section-title center reveal">Що <em>подивитись</em> у Черкасах</h2>
+        <p class="section-subtitle center reveal">
+          Добірка локацій, які формують образ міста: від культових панорам до несподіваних культурних відкриттів.
+        </p>
+
+        <div class="places-showcase reveal">
+          <div class="place-feature">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Hill_of_Glory_%28Cherkasy%29_01.jpg/1280px-Hill_of_Glory_%28Cherkasy%29_01.jpg"
+              alt="Пагорб Слави та монумент Батьківщина-Мати у Черкасах"
+              loading="lazy"
+              decoding="async">
+            <div class="place-feature-content">
+              <span class="place-label">Головна панорама</span>
+              <h3>Пагорб Слави</h3>
+              <p>Монумент «Батьківщина-Мати», меморіал і широкий вид на Дніпро. Сюди варто прийти насамперед — місто відкривається саме звідси.</p>
+              <div class="place-meta">
+                <span><i class="fa-regular fa-clock"></i> Найкраще: вечірнє світло</span>
+                <span><i class="fa-solid fa-location-dot"></i> Верхня частина міста</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="place-list">
+            <div class="place-item">
+              <span class="pi-num">01</span>
+              <div class="pi-body">
+                <h4>Набережна та «Черкаське море»</h4>
+                <p>Прогулянки, кафе, велопрокат і заходи сонця над водою. Головний простір для повільного дня.</p>
+              </div>
+            </div>
+            <div class="place-item">
+              <span class="pi-num">02</span>
+              <div class="pi-body">
+                <h4>Білий Лотос</h4>
+                <p>Буддійський храм, який не має аналогів в Україні. Тут бувають екскурсії, чайні церемонії та медитації.</p>
+              </div>
+            </div>
+            <div class="place-item">
+              <span class="pi-num">03</span>
+              <div class="pi-body">
+                <h4>Черкаський зоопарк</h4>
+                <p>Понад 200 видів тварин на 9 гектарах. Хороший варіант для сімейної прогулянки.</p>
+              </div>
+            </div>
+            <div class="place-item">
+              <span class="pi-num">04</span>
+              <div class="pi-body">
+                <h4>Річковий вокзал</h4>
+                <p>Архітектурна перлина набережної, що нагадує білий корабель. Поруч — кафе й прогулянкові зони.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="section map-section" id="map">
+      <div class="container">
+        <div class="map-head">
+          <div class="reveal">
+            <p class="section-tag">05 / Орієнтація</p>
+            <h2 class="section-title">Місто, яке <em>зручно читати</em></h2>
+          </div>
+          <p class="reveal">
+            Центр, парки, набережна й пагорби — у одному просторі. Схематична мапа допомагає зрозуміти, як скласти маршрут без зайвих переїздів.
+          </p>
+        </div>
+
+        <div class="map-board reveal">
+          <svg class="map-svg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="mapWater" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#dfeae4"/>
+                <stop offset="1" stop-color="#b9d0c8"/>
+              </linearGradient>
+              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d9d1c2" stroke-width="1" opacity="0.45"/>
+              </pattern>
+              <filter id="mapSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="20"/>
+              </filter>
+            </defs>
+
+            <rect width="1200" height="560" fill="#f4efe5"/>
+            <rect width="1200" height="560" fill="url(#mapGrid)"/>
+
+            <g fill="#cdd9c3" opacity="0.9">
+              <ellipse cx="250" cy="170" rx="160" ry="95" filter="url(#mapSoft)"/>
+              <ellipse cx="470" cy="470" rx="110" ry="65" filter="url(#mapSoft)"/>
+              <ellipse cx="760" cy="430" rx="100" ry="60" filter="url(#mapSoft)"/>
+            </g>
+
+            <path d="M 960 -80 C 890 100 1040 220 940 360 C 880 450 930 520 930 640"
+                  fill="none" stroke="url(#mapWater)" stroke-width="300" stroke-linecap="round"/>
+            <path d="M 960 -80 C 890 100 1040 220 940 360 C 880 450 930 520 930 640"
+                  fill="none" stroke="#9fbdb3" stroke-width="2" opacity="0.55"/>
+            <path d="M 1040 -80 C 970 100 1110 220 1015 360 C 960 450 1000 520 1000 640"
+                  fill="none" stroke="#d9e7e1" stroke-width="110" stroke-linecap="round" opacity="0.45"/>
+
+            <g fill="none" stroke="#d8cfbf" stroke-width="4" stroke-linecap="round">
+              <path d="M 120 340 C 300 300 420 320 560 260 C 680 210 760 160 860 170"/>
+              <path d="M 240 80 C 300 180 360 260 420 360 C 470 440 520 490 600 520"/>
+              <path d="M 80 220 C 200 240 300 280 400 380 C 480 460 540 500 660 510"/>
+            </g>
+
+            <path d="M 300 300 C 390 340 470 330 540 300 C 610 270 680 250 760 265 C 830 278 870 310 905 350"
+                  fill="none" stroke="#c9a566" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round"/>
+
+            <g fill="#e5dccd" opacity="0.55">
+              <rect x="170" y="300" width="46" height="34" rx="4"/>
+              <rect x="230" y="290" width="62" height="28" rx="4"/>
+              <rect x="310" y="330" width="40" height="50" rx="4"/>
+              <rect x="370" y="300" width="56" height="30" rx="4"/>
+              <rect x="450" y="350" width="40" height="32" rx="4"/>
+              <rect x="520" y="280" width="58" height="26" rx="4"/>
+              <rect x="610" y="300" width="36" height="40" rx="4"/>
+              <rect x="680" y="250" width="52" height="26" rx="4"/>
+              <rect x="740" y="320" width="42" height="38" rx="4"/>
+              <rect x="800" y="280" width="58" height="26" rx="4"/>
+              <rect x="230" y="390" width="48" height="30" rx="4"/>
+              <rect x="300" y="420" width="56" height="28" rx="4"/>
+              <rect x="380" y="390" width="36" height="42" rx="4"/>
+              <rect x="520" y="400" width="42" height="30" rx="4"/>
+              <rect x="600" y="380" width="58" height="26" rx="4"/>
+              <rect x="680" y="410" width="36" height="34" rx="4"/>
+            </g>
+
+            <text x="1000" y="285" fill="#5e7f76" font-family="Manrope, sans-serif" font-size="12" letter-spacing="7" transform="rotate(90 1000 285)" opacity="0.65">ДНІПРО</text>
+
+            <g transform="translate(1085 70)" opacity="0.55">
+              <circle r="22" fill="none" stroke="#5e7f76" stroke-width="1"/>
+              <path d="M0 -14 L5 6 L0 2 L-5 6 Z" fill="#5e7f76"/>
+              <text x="0" y="36" text-anchor="middle" font-size="9" fill="#5e7f76" font-family="Manrope, sans-serif">N</text>
+            </g>
+          </svg>
+
+          <div class="map-pin map-pin--sosnovyi" style="--x: 24%; --y: 26%;">
+            <span class="map-dot">01</span>
+            <span class="map-label">Сосновий бір</span>
+          </div>
+          <div class="map-pin map-pin--lotus" style="--x: 43%; --y: 44%;">
+            <span class="map-dot">02</span>
+            <span class="map-label">Білий Лотос</span>
+          </div>
+          <div class="map-pin map-pin--glory" style="--x: 63%; --y: 54%;">
+            <span class="map-dot">03</span>
+            <span class="map-label">Пагорб Слави</span>
+          </div>
+          <div class="map-pin map-pin--station" style="--x: 75%; --y: 70%;">
+            <span class="map-dot">04</span>
+            <span class="map-label">Річковий вокзал</span>
+          </div>
+
+          <div class="map-legend">
+            <span><i class="legend-dot legend-dot--gold"></i> локації</span>
+            <span><i class="legend-line"></i> маршрут</span>
+            <span><i class="legend-dot legend-dot--water"></i> Дніпро</span>
+          </div>
+        </div>
+
+        <div class="map-note">
+          <span>1 — Сосновий бір · 2 — Білий Лотос · 3 — Пагорб Слави · 4 — Річковий вокзал</span>
+          <span class="map-disclaimer">Схематична мапа · не для навігації</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section experience" id="experience">
+      <div class="container">
+        <div class="experience-wrap">
+          <div class="experience-content reveal">
+            <p class="section-tag">06 / Що робити</p>
+            <h2 class="section-title">Ідеальний день у <em>Черкасах</em></h2>
+            <div class="timeline">
+              <div class="tl-item">
+                <span class="tl-time">09:00</span>
+                <div class="tl-line"></div>
+                <div class="tl-text">
+                  <h3>Кава в центрі</h3>
+                  <p>Почніть із Хрещатика: кав’ярні, архітектура, перші враження й неспішний ритм міста.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-time">13:00</span>
+                <div class="tl-line"></div>
+                <div class="tl-text">
+                  <h3>Парк або музей</h3>
+                  <p>Сосновий бір, Долина Троянд або краєзнавчий музей — залежно від настрою та погоди.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <span class="tl-time">18:30</span>
+                <div class="tl-line"></div>
+                <div class="tl-text">
+                  <h3>Набережна й захід сонця</h3>
+                  <p>Зустрічайте вечірнє світло на набережній, а потім — вечеря в центрі або біля води.</p>
+                </div>
+              </div>
+            </div>
+            <p class="experience-note">Маршрут легко скоротити до півдня або розтягнути на вихідні.</p>
+          </div>
+
+          <div class="experience-visual reveal">
+            <img
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Cherkasy_HDR_5.jpg/1280px-Cherkasy_HDR_5.jpg"
+              alt="Міський пейзаж Черкас"
+              loading="lazy"
+              decoding="async">
+            <div class="exp-floating-card">
+              <span class="efc-label">Маршрут дня</span>
+              <strong>Центр → Долина Троянд → Набережна</strong>
+              <span class="efc-sub">Кава, парк, захід сонця</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOD -->
+    <section class="section food" id="food">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="reveal">
+            <p class="section-tag">07 / Де поїсти</p>
+            <h2 class="section-title">Смаки міста, <em>які хочеться запам’ятати</em></h2>
+          </div>
+          <p class="section-head-desc reveal">
+            Черкаси добре підходять для гастро-відпочинку: сучасні ресторани, затишні кав’ярні, місця з панорамами й вечірні адреси для повільної вечері.
+          </p>
+        </div>
+
+        <div class="food-grid reveal">
+          <article class="food-card">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80"
+              alt="Інтер'єр сучасного ресторану"
+              loading="lazy"
+              decoding="async">
+            <div class="food-card-body">
+              <span class="food-type">Грузинська кухня</span>
+              <h3>Stumari</h3>
+              <p>Хачапурі, хінкалі та тепла атмосфера — для неспішної вечері після прогулянки містом.</p>
+              <span class="food-address"><i class="fa-solid fa-location-dot"></i> Центр міста</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img
+              src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1000&q=80"
+              alt="Суші та роли"
+              loading="lazy"
+              decoding="async">
+            <div class="food-card-body">
+              <span class="food-type">Суші та риба</span>
+              <h3>YOSHI</h3>
+              <p>Свіжі роли, риба й сучасний інтер’єр. Хороший формат для обіду або вечері в центрі.</p>
+              <span class="food-address"><i class="fa-solid fa-location-dot"></i> Центр міста</span>
+            </div>
+          </article>
+
+          <article class="food-card">
+            <img
+              src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1000&q=80"
+              alt="Ситна вечеря та напої"
+              loading="lazy"
+              decoding="async">
+            <div class="food-card-body">
+              <span class="food-type">Пивний ресторан</span>
+              <h3>Oskar</h3>
+              <p>Для великої компанії, розмов і ситної вечері. Місце, де добре завершувати насичений день.</p>
+              <span class="food-address"><i class="fa-solid fa-location-dot"></i> Центр міста</span>
+            </div>
+          </article>
+        </div>
+        <p class="local-note">Локальні адреси, які варто перевірити перед візитом: графік і формат можуть змінюватися.</p>
+      </div>
+    </section>
+
+    <!-- STAY -->
+    <section class="section stay" id="stay">
+      <div class="container">
+        <div class="stay-grid">
+          <div class="stay-content reveal">
+            <p class="section-tag">08 / Де поспати</p>
+            <h2 class="section-title">Зручна база для <em>міських відкриттів</em></h2>
+            <p class="stay-lead">
+              Обирайте готель залежно від формату подорожі: центр для прогулянок, локації біля набережної для видів або спокійніші адреси для відпочинку.
+            </p>
+
+            <div class="stay-list">
+              <div class="stay-item">
+                <i class="fa-solid fa-hotel"></i>
+                <div>
+                  <span class="stay-kicker">У центрі</span>
+                  <h3>Готель Україна</h3>
+                  <p>Класичний вибір для першої поїздки: близько до Хрещатика, кафе й музеїв.</p>
+                </div>
+              </div>
+              <div class="stay-item">
+                <i class="fa-solid fa-water"></i>
+                <div>
+                  <span class="stay-kicker">Біля набережної</span>
+                  <h3>Готель Дніпро</h3>
+                  <p>Види на річку та швидкий доступ до ранкових і вечірніх прогулянок.</p>
+                </div>
+              </div>
+              <div class="stay-item">
+                <i class="fa-solid fa-leaf"></i>
+                <div>
+                  <span class="stay-kicker">Сучасний комфорт</span>
+                  <h3>Apelsin Hotel</h3>
+                  <p>Спокійний формат для відпочинку після насиченого дня та поїздок містом.</p>
+                </div>
+              </div>
+            </div>
+            <p class="local-note">Приклади для концепту — перевіряйте наявність, ціни та відгуки перед бронюванням.</p>
+          </div>
+
+          <div class="stay-visual reveal">
+            <div class="stay-card-main">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+                alt="Сучасний готель із басейном"
+                loading="lazy"
+                decoding="async">
+              <div class="stay-card-overlay">
+                <span>Рекомендований формат</span>
+                <h3>City stay + набережна</h3>
+                <p>Найзбалансованіший варіант для першої поїздки до Черкас.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" id="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-content">
+            <p class="section-tag light">09 / План подорожі</p>
+            <h2 class="cta-title">Черкаси чекають на вашу <em>наступну історію</em></h2>
+            <p class="cta-text">
+              Сформуйте маршрут під свій темп: ранкова кава в центрі, день серед парків і музеїв, вечірня прогулянка набережною. Місто, у якому легко поєднати природу, культуру й комфорт.
+            </p>
+            <div class="cta-actions">
+              <a href="#places" class="btn-primary light-btn">
+                Обрати локації
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="#map" class="btn-ghost light-ghost">Подивитись мапу</a>
+            </div>
+          </div>
+
+          <div class="cta-panel">
+            <div class="cta-mini-card">
+              <span class="cmc-label">Маршрут на 1 день</span>
+              <strong>Центр → Долина Троянд → Набережна</strong>
+              <p>Кава, парк, захід сонця. Легкий формат без поспіху.</p>
+            </div>
+            <div class="cta-mini-card">
+              <span class="cmc-label">Маршрут на вихідні</span>
+              <strong>Сосновий бір → Білий Лотос → Пагорб Слави</strong>
+              <p>Природа, культура й панорами — на два насичені дні.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo footer-logo">
+            <span class="logo-mark" aria-hidden="true">Ч</span>
+            <span class="logo-text">Черкаси<span class="logo-dot">.</span></span>
+          </a>
+          <p>Концепт туристичного сайту-лендингу: сучасний, атмосферний, орієнтований на візуальну подачу міста та зручну навігацію по головній сторінці.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Розділи</h3>
+          <a href="#about">Про місто</a>
+          <a href="#architecture">Архітектура</a>
+          <a href="#parks">Парки</a>
+          <a href="#places">Визначні місця</a>
+        </div>
+        <div class="footer-col">
+          <h3>Для гостей</h3>
+          <a href="#experience">Що робити</a>
+          <a href="#food">Де поїсти</a>
+          <a href="#stay">Де поспати</a>
+          <a href="#cta">План подорожі</a>
+        </div>
+        <div class="footer-col">
+          <h3>Контактний блок</h3>
+          <p class="footer-note">Тут можна додати офіційні контакти, посилання на соцмережі, карту та туристичну інформацію.</p>
+          <details class="credits">
+            <summary>Джерела фото</summary>
+            <p>
+              Фото Черкас:
+              <a href="https://commons.wikimedia.org/wiki/File:Rose_Valley_in_Cherkasy.jpg" target="_blank" rel="noopener">Rose Valley</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Cherkasy_Rose_Valley_02.JPG" target="_blank" rel="noopener">Rose Valley 02</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Hill_of_Glory_(Cherkasy)_01.jpg" target="_blank" rel="noopener">Hill of Glory</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Річковий_вокзал_(1).JPG" target="_blank" rel="noopener">River Station</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Храм_Білого_Лотоса.jpg" target="_blank" rel="noopener">White Lotus</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Cherkasy_HDR_5.jpg" target="_blank" rel="noopener">City view</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:Черкаси.jpg" target="_blank" rel="noopener">Cherkasy</a>,
+              <a href="https://commons.wikimedia.org/wiki/File:71-101-5005_Cherkasy_park_DSC_2164.jpg" target="_blank" rel="noopener">Park</a>.
+              Інші фото: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.
+            </p>
+          </details>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Черкаси туристичні — концепт головної сторінки</p>
+        <p>Зроблено як демонстрація візуальної концепції</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const burger = document.getElementById('navBurger');
+    const mobileNav = document.getElementById('navMobile');
+
+    // Nav background on scroll
+    const onScroll = () => {
+      if (window.scrollY > 60) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Mobile menu
+    const setMenu = (open) => {
+      burger.classList.toggle('active', open);
+      mobileNav.classList.toggle('active', open);
+      nav.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    if (burger && mobileNav) {
+      burger.addEventListener('click', () => {
+        setMenu(!mobileNav.classList.contains('active'));
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileNav.classList.contains('active')) setMenu(false);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 980 && mobileNav.classList.contains('active')) setMenu(false);
+      });
+    }
+
+    // Active section in nav
+    const navLinks = [...document.querySelectorAll('.nav-links a, .nav-mobile a')].filter(
+      a => a.getAttribute('href') && a.getAttribute('href').startsWith('#')
+    );
+    const sections = [...document.querySelectorAll('main section[id]')];
+
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-38% 0px -55% 0px' });
+      sections.forEach(section => sectionObserver.observe(section));
+    }
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>

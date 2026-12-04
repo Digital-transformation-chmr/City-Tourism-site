@@ -118,7 +118,7 @@ function isValidRoute(value: unknown): value is RouteFeature {
    COMPONENT
 ========================================= */
 
-export function CategoriesSection() {
+export function CategoriesSection({ number = "04" }: { number?: string }) {
   const [excursions, setExcursions] = useState<Excursion[]>([]);
   const [activeId, setActiveId] = useState<number | null>(null);
   const [places, setPlaces] = useState<Place[]>([]);
@@ -295,8 +295,32 @@ export function CategoriesSection() {
   ========================================= */
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-black/5 to-black/25 py-10 sm:py-14">
-      {/* DECORATIVE BACKGROUND */}
+    // Блок на всю ширину
+    <section className="relative isolate w-full overflow-hidden py-20">
+      <motion.div
+        aria-hidden
+        initial={false}
+        animate={{ backgroundColor: activeColor.light }}
+        transition={{ duration: 0.8 }}
+        className="pointer-events-none absolute inset-0 -z-10"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_bottom,black_10%,transparent_70%)]"
+      >
+        <motion.div
+          initial={false}
+          animate={{ backgroundColor: activeColor.main }}
+          transition={{ duration: 0.8 }}
+          className="size-full opacity-25 [mask-image:linear-gradient(to_right,black_1px,transparent_1px),linear-gradient(to_bottom,black_1px,transparent_1px)] [mask-size:40px_40px] [mask-position:bottom]"
+        />
+      </div>
+
+      {/* Градієнт тільки зверху: плавний вхід зі світлого блоку */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#f7f4ed] to-transparent"
+      />
 
       <motion.div
         aria-hidden
@@ -310,6 +334,13 @@ export function CategoriesSection() {
       />
 
       <div className="relative mx-auto  px-5 sm:px-8 lg:px-12">
+        <p
+          className="mb-6 text-sm font-bold uppercase tracking-[0.2em]"
+          style={{ color: "oklch(0.55 0.19 25)" }}
+        >
+          {number} / Екскурсійні маршрути
+        </p>
+
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           {/* LEFT: TEXT + BUTTON */}
 
@@ -319,10 +350,10 @@ export function CategoriesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C94B35] shadow-sm backdrop-blur">
+            {/* <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#C94B35] shadow-sm backdrop-blur">
               <Compass size={14} />
               Екскурсії Черкасами
-            </span>
+            </span> */}
 
             <h2 className="max-w-[520px] text-3xl font-extrabold leading-[1.08] tracking-tight text-[#1F2633] sm:text-4xl lg:text-[44px]">
               Вибери свій{" "}

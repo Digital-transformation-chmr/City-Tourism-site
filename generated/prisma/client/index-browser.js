@@ -229,6 +229,22 @@ exports.Prisma.TransportRouteScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.WhereToGoScalarFieldEnum = {
+  id: 'id',
+  placeId: 'placeId',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ArcitectScalarFieldEnum = {
+  id: 'id',
+  placeId: 'placeId',
+  order: 'order',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -269,7 +285,9 @@ exports.Prisma.ModelName = {
   AdminPasswordResetToken: 'AdminPasswordResetToken',
   AdminInvite: 'AdminInvite',
   Excursion: 'Excursion',
-  TransportRoute: 'TransportRoute'
+  TransportRoute: 'TransportRoute',
+  WhereToGo: 'WhereToGo',
+  Arcitect: 'Arcitect'
 };
 
 /**

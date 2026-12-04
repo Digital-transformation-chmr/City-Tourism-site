@@ -58,6 +58,16 @@ export type Excursion = $Result.DefaultSelection<Prisma.$ExcursionPayload>
  * 
  */
 export type TransportRoute = $Result.DefaultSelection<Prisma.$TransportRoutePayload>
+/**
+ * Model WhereToGo
+ * 
+ */
+export type WhereToGo = $Result.DefaultSelection<Prisma.$WhereToGoPayload>
+/**
+ * Model Arcitect
+ * 
+ */
+export type Arcitect = $Result.DefaultSelection<Prisma.$ArcitectPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -269,6 +279,26 @@ export class PrismaClient<
     * ```
     */
   get transportRoute(): Prisma.TransportRouteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.whereToGo`: Exposes CRUD operations for the **WhereToGo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WhereToGos
+    * const whereToGos = await prisma.whereToGo.findMany()
+    * ```
+    */
+  get whereToGo(): Prisma.WhereToGoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.arcitect`: Exposes CRUD operations for the **Arcitect** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Arcitects
+    * const arcitects = await prisma.arcitect.findMany()
+    * ```
+    */
+  get arcitect(): Prisma.ArcitectDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -711,7 +741,9 @@ export namespace Prisma {
     AdminPasswordResetToken: 'AdminPasswordResetToken',
     AdminInvite: 'AdminInvite',
     Excursion: 'Excursion',
-    TransportRoute: 'TransportRoute'
+    TransportRoute: 'TransportRoute',
+    WhereToGo: 'WhereToGo',
+    Arcitect: 'Arcitect'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -727,7 +759,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "place" | "news" | "feedback" | "admin" | "adminSession" | "adminPasswordResetToken" | "adminInvite" | "excursion" | "transportRoute"
+      modelProps: "place" | "news" | "feedback" | "admin" | "adminSession" | "adminPasswordResetToken" | "adminInvite" | "excursion" | "transportRoute" | "whereToGo" | "arcitect"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1397,6 +1429,154 @@ export namespace Prisma {
           }
         }
       }
+      WhereToGo: {
+        payload: Prisma.$WhereToGoPayload<ExtArgs>
+        fields: Prisma.WhereToGoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WhereToGoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WhereToGoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          findFirst: {
+            args: Prisma.WhereToGoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WhereToGoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          findMany: {
+            args: Prisma.WhereToGoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>[]
+          }
+          create: {
+            args: Prisma.WhereToGoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          createMany: {
+            args: Prisma.WhereToGoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WhereToGoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>[]
+          }
+          delete: {
+            args: Prisma.WhereToGoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          update: {
+            args: Prisma.WhereToGoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          deleteMany: {
+            args: Prisma.WhereToGoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WhereToGoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WhereToGoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>[]
+          }
+          upsert: {
+            args: Prisma.WhereToGoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WhereToGoPayload>
+          }
+          aggregate: {
+            args: Prisma.WhereToGoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWhereToGo>
+          }
+          groupBy: {
+            args: Prisma.WhereToGoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WhereToGoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WhereToGoCountArgs<ExtArgs>
+            result: $Utils.Optional<WhereToGoCountAggregateOutputType> | number
+          }
+        }
+      }
+      Arcitect: {
+        payload: Prisma.$ArcitectPayload<ExtArgs>
+        fields: Prisma.ArcitectFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArcitectFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArcitectFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          findFirst: {
+            args: Prisma.ArcitectFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArcitectFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          findMany: {
+            args: Prisma.ArcitectFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>[]
+          }
+          create: {
+            args: Prisma.ArcitectCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          createMany: {
+            args: Prisma.ArcitectCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArcitectCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>[]
+          }
+          delete: {
+            args: Prisma.ArcitectDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          update: {
+            args: Prisma.ArcitectUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArcitectDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArcitectUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArcitectUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArcitectUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArcitectPayload>
+          }
+          aggregate: {
+            args: Prisma.ArcitectAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArcitect>
+          }
+          groupBy: {
+            args: Prisma.ArcitectGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArcitectGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArcitectCountArgs<ExtArgs>
+            result: $Utils.Optional<ArcitectCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1514,6 +1694,8 @@ export namespace Prisma {
     adminInvite?: AdminInviteOmit
     excursion?: ExcursionOmit
     transportRoute?: TransportRouteOmit
+    whereToGo?: WhereToGoOmit
+    arcitect?: ArcitectOmit
   }
 
   /* Types for Logging */
@@ -1587,6 +1769,46 @@ export namespace Prisma {
   /**
    * Count Types
    */
+
+
+  /**
+   * Count Type PlaceCountOutputType
+   */
+
+  export type PlaceCountOutputType = {
+    whereToGo: number
+    arcitect: number
+  }
+
+  export type PlaceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    whereToGo?: boolean | PlaceCountOutputTypeCountWhereToGoArgs
+    arcitect?: boolean | PlaceCountOutputTypeCountArcitectArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PlaceCountOutputType without action
+   */
+  export type PlaceCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlaceCountOutputType
+     */
+    select?: PlaceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PlaceCountOutputType without action
+   */
+  export type PlaceCountOutputTypeCountWhereToGoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhereToGoWhereInput
+  }
+
+  /**
+   * PlaceCountOutputType without action
+   */
+  export type PlaceCountOutputTypeCountArcitectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArcitectWhereInput
+  }
 
 
   /**
@@ -1939,6 +2161,9 @@ export namespace Prisma {
     tags?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    whereToGo?: boolean | Place$whereToGoArgs<ExtArgs>
+    arcitect?: boolean | Place$arcitectArgs<ExtArgs>
+    _count?: boolean | PlaceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["place"]>
 
   export type PlaceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -2005,10 +2230,20 @@ export namespace Prisma {
   }
 
   export type PlaceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "subtitle" | "description" | "images" | "yearBuilt" | "status" | "type" | "visiting" | "address" | "lat" | "lng" | "openingHours" | "phone" | "website" | "tags" | "createdAt" | "updatedAt", ExtArgs["result"]["place"]>
+  export type PlaceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    whereToGo?: boolean | Place$whereToGoArgs<ExtArgs>
+    arcitect?: boolean | Place$arcitectArgs<ExtArgs>
+    _count?: boolean | PlaceCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PlaceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PlaceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $PlacePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Place"
-    objects: {}
+    objects: {
+      whereToGo: Prisma.$WhereToGoPayload<ExtArgs>[]
+      arcitect: Prisma.$ArcitectPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       title: string
@@ -2422,6 +2657,8 @@ export namespace Prisma {
    */
   export interface Prisma__PlaceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    whereToGo<T extends Place$whereToGoArgs<ExtArgs> = {}>(args?: Subset<T, Place$whereToGoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    arcitect<T extends Place$arcitectArgs<ExtArgs> = {}>(args?: Subset<T, Place$arcitectArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2486,6 +2723,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * Filter, which Place to fetch.
      */
     where: PlaceWhereUniqueInput
@@ -2504,6 +2745,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * Filter, which Place to fetch.
      */
     where: PlaceWhereUniqueInput
@@ -2521,6 +2766,10 @@ export namespace Prisma {
      * Omit specific fields from the Place
      */
     omit?: PlaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
     /**
      * Filter, which Place to fetch.
      */
@@ -2570,6 +2819,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * Filter, which Place to fetch.
      */
     where?: PlaceWhereInput
@@ -2617,6 +2870,10 @@ export namespace Prisma {
      * Omit specific fields from the Place
      */
     omit?: PlaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
     /**
      * Filter, which Places to fetch.
      */
@@ -2666,6 +2923,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * The data needed to create a Place.
      */
     data: XOR<PlaceCreateInput, PlaceUncheckedCreateInput>
@@ -2713,6 +2974,10 @@ export namespace Prisma {
      * Omit specific fields from the Place
      */
     omit?: PlaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
     /**
      * The data needed to update a Place.
      */
@@ -2780,6 +3045,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * The filter to search for the Place to update in case it exists.
      */
     where: PlaceWhereUniqueInput
@@ -2806,6 +3075,10 @@ export namespace Prisma {
      */
     omit?: PlaceOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
+    /**
      * Filter which Place to delete.
      */
     where: PlaceWhereUniqueInput
@@ -2826,6 +3099,54 @@ export namespace Prisma {
   }
 
   /**
+   * Place.whereToGo
+   */
+  export type Place$whereToGoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    where?: WhereToGoWhereInput
+    orderBy?: WhereToGoOrderByWithRelationInput | WhereToGoOrderByWithRelationInput[]
+    cursor?: WhereToGoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WhereToGoScalarFieldEnum | WhereToGoScalarFieldEnum[]
+  }
+
+  /**
+   * Place.arcitect
+   */
+  export type Place$arcitectArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    where?: ArcitectWhereInput
+    orderBy?: ArcitectOrderByWithRelationInput | ArcitectOrderByWithRelationInput[]
+    cursor?: ArcitectWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArcitectScalarFieldEnum | ArcitectScalarFieldEnum[]
+  }
+
+  /**
    * Place without action
    */
   export type PlaceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2837,6 +3158,10 @@ export namespace Prisma {
      * Omit specific fields from the Place
      */
     omit?: PlaceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlaceInclude<ExtArgs> | null
   }
 
 
@@ -11624,6 +11949,2216 @@ export namespace Prisma {
 
 
   /**
+   * Model WhereToGo
+   */
+
+  export type AggregateWhereToGo = {
+    _count: WhereToGoCountAggregateOutputType | null
+    _avg: WhereToGoAvgAggregateOutputType | null
+    _sum: WhereToGoSumAggregateOutputType | null
+    _min: WhereToGoMinAggregateOutputType | null
+    _max: WhereToGoMaxAggregateOutputType | null
+  }
+
+  export type WhereToGoAvgAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+  }
+
+  export type WhereToGoSumAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+  }
+
+  export type WhereToGoMinAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhereToGoMaxAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WhereToGoCountAggregateOutputType = {
+    id: number
+    placeId: number
+    order: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WhereToGoAvgAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+  }
+
+  export type WhereToGoSumAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+  }
+
+  export type WhereToGoMinAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhereToGoMaxAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WhereToGoCountAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WhereToGoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhereToGo to aggregate.
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhereToGos to fetch.
+     */
+    orderBy?: WhereToGoOrderByWithRelationInput | WhereToGoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WhereToGoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhereToGos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhereToGos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WhereToGos
+    **/
+    _count?: true | WhereToGoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WhereToGoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WhereToGoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WhereToGoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WhereToGoMaxAggregateInputType
+  }
+
+  export type GetWhereToGoAggregateType<T extends WhereToGoAggregateArgs> = {
+        [P in keyof T & keyof AggregateWhereToGo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWhereToGo[P]>
+      : GetScalarType<T[P], AggregateWhereToGo[P]>
+  }
+
+
+
+
+  export type WhereToGoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WhereToGoWhereInput
+    orderBy?: WhereToGoOrderByWithAggregationInput | WhereToGoOrderByWithAggregationInput[]
+    by: WhereToGoScalarFieldEnum[] | WhereToGoScalarFieldEnum
+    having?: WhereToGoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WhereToGoCountAggregateInputType | true
+    _avg?: WhereToGoAvgAggregateInputType
+    _sum?: WhereToGoSumAggregateInputType
+    _min?: WhereToGoMinAggregateInputType
+    _max?: WhereToGoMaxAggregateInputType
+  }
+
+  export type WhereToGoGroupByOutputType = {
+    id: number
+    placeId: number
+    order: number
+    createdAt: Date
+    updatedAt: Date
+    _count: WhereToGoCountAggregateOutputType | null
+    _avg: WhereToGoAvgAggregateOutputType | null
+    _sum: WhereToGoSumAggregateOutputType | null
+    _min: WhereToGoMinAggregateOutputType | null
+    _max: WhereToGoMaxAggregateOutputType | null
+  }
+
+  type GetWhereToGoGroupByPayload<T extends WhereToGoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WhereToGoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WhereToGoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WhereToGoGroupByOutputType[P]>
+            : GetScalarType<T[P], WhereToGoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WhereToGoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whereToGo"]>
+
+  export type WhereToGoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whereToGo"]>
+
+  export type WhereToGoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["whereToGo"]>
+
+  export type WhereToGoSelectScalar = {
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WhereToGoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "placeId" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["whereToGo"]>
+  export type WhereToGoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+  export type WhereToGoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+  export type WhereToGoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+
+  export type $WhereToGoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WhereToGo"
+    objects: {
+      place: Prisma.$PlacePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      placeId: number
+      order: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["whereToGo"]>
+    composites: {}
+  }
+
+  type WhereToGoGetPayload<S extends boolean | null | undefined | WhereToGoDefaultArgs> = $Result.GetResult<Prisma.$WhereToGoPayload, S>
+
+  type WhereToGoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WhereToGoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WhereToGoCountAggregateInputType | true
+    }
+
+  export interface WhereToGoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WhereToGo'], meta: { name: 'WhereToGo' } }
+    /**
+     * Find zero or one WhereToGo that matches the filter.
+     * @param {WhereToGoFindUniqueArgs} args - Arguments to find a WhereToGo
+     * @example
+     * // Get one WhereToGo
+     * const whereToGo = await prisma.whereToGo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WhereToGoFindUniqueArgs>(args: SelectSubset<T, WhereToGoFindUniqueArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WhereToGo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WhereToGoFindUniqueOrThrowArgs} args - Arguments to find a WhereToGo
+     * @example
+     * // Get one WhereToGo
+     * const whereToGo = await prisma.whereToGo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WhereToGoFindUniqueOrThrowArgs>(args: SelectSubset<T, WhereToGoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhereToGo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoFindFirstArgs} args - Arguments to find a WhereToGo
+     * @example
+     * // Get one WhereToGo
+     * const whereToGo = await prisma.whereToGo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WhereToGoFindFirstArgs>(args?: SelectSubset<T, WhereToGoFindFirstArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WhereToGo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoFindFirstOrThrowArgs} args - Arguments to find a WhereToGo
+     * @example
+     * // Get one WhereToGo
+     * const whereToGo = await prisma.whereToGo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WhereToGoFindFirstOrThrowArgs>(args?: SelectSubset<T, WhereToGoFindFirstOrThrowArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WhereToGos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WhereToGos
+     * const whereToGos = await prisma.whereToGo.findMany()
+     * 
+     * // Get first 10 WhereToGos
+     * const whereToGos = await prisma.whereToGo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const whereToGoWithIdOnly = await prisma.whereToGo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WhereToGoFindManyArgs>(args?: SelectSubset<T, WhereToGoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WhereToGo.
+     * @param {WhereToGoCreateArgs} args - Arguments to create a WhereToGo.
+     * @example
+     * // Create one WhereToGo
+     * const WhereToGo = await prisma.whereToGo.create({
+     *   data: {
+     *     // ... data to create a WhereToGo
+     *   }
+     * })
+     * 
+     */
+    create<T extends WhereToGoCreateArgs>(args: SelectSubset<T, WhereToGoCreateArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WhereToGos.
+     * @param {WhereToGoCreateManyArgs} args - Arguments to create many WhereToGos.
+     * @example
+     * // Create many WhereToGos
+     * const whereToGo = await prisma.whereToGo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WhereToGoCreateManyArgs>(args?: SelectSubset<T, WhereToGoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WhereToGos and returns the data saved in the database.
+     * @param {WhereToGoCreateManyAndReturnArgs} args - Arguments to create many WhereToGos.
+     * @example
+     * // Create many WhereToGos
+     * const whereToGo = await prisma.whereToGo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WhereToGos and only return the `id`
+     * const whereToGoWithIdOnly = await prisma.whereToGo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WhereToGoCreateManyAndReturnArgs>(args?: SelectSubset<T, WhereToGoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WhereToGo.
+     * @param {WhereToGoDeleteArgs} args - Arguments to delete one WhereToGo.
+     * @example
+     * // Delete one WhereToGo
+     * const WhereToGo = await prisma.whereToGo.delete({
+     *   where: {
+     *     // ... filter to delete one WhereToGo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WhereToGoDeleteArgs>(args: SelectSubset<T, WhereToGoDeleteArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WhereToGo.
+     * @param {WhereToGoUpdateArgs} args - Arguments to update one WhereToGo.
+     * @example
+     * // Update one WhereToGo
+     * const whereToGo = await prisma.whereToGo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WhereToGoUpdateArgs>(args: SelectSubset<T, WhereToGoUpdateArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WhereToGos.
+     * @param {WhereToGoDeleteManyArgs} args - Arguments to filter WhereToGos to delete.
+     * @example
+     * // Delete a few WhereToGos
+     * const { count } = await prisma.whereToGo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WhereToGoDeleteManyArgs>(args?: SelectSubset<T, WhereToGoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhereToGos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WhereToGos
+     * const whereToGo = await prisma.whereToGo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WhereToGoUpdateManyArgs>(args: SelectSubset<T, WhereToGoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WhereToGos and returns the data updated in the database.
+     * @param {WhereToGoUpdateManyAndReturnArgs} args - Arguments to update many WhereToGos.
+     * @example
+     * // Update many WhereToGos
+     * const whereToGo = await prisma.whereToGo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WhereToGos and only return the `id`
+     * const whereToGoWithIdOnly = await prisma.whereToGo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WhereToGoUpdateManyAndReturnArgs>(args: SelectSubset<T, WhereToGoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WhereToGo.
+     * @param {WhereToGoUpsertArgs} args - Arguments to update or create a WhereToGo.
+     * @example
+     * // Update or create a WhereToGo
+     * const whereToGo = await prisma.whereToGo.upsert({
+     *   create: {
+     *     // ... data to create a WhereToGo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WhereToGo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WhereToGoUpsertArgs>(args: SelectSubset<T, WhereToGoUpsertArgs<ExtArgs>>): Prisma__WhereToGoClient<$Result.GetResult<Prisma.$WhereToGoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WhereToGos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoCountArgs} args - Arguments to filter WhereToGos to count.
+     * @example
+     * // Count the number of WhereToGos
+     * const count = await prisma.whereToGo.count({
+     *   where: {
+     *     // ... the filter for the WhereToGos we want to count
+     *   }
+     * })
+    **/
+    count<T extends WhereToGoCountArgs>(
+      args?: Subset<T, WhereToGoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WhereToGoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WhereToGo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WhereToGoAggregateArgs>(args: Subset<T, WhereToGoAggregateArgs>): Prisma.PrismaPromise<GetWhereToGoAggregateType<T>>
+
+    /**
+     * Group by WhereToGo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WhereToGoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WhereToGoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WhereToGoGroupByArgs['orderBy'] }
+        : { orderBy?: WhereToGoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WhereToGoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWhereToGoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WhereToGo model
+   */
+  readonly fields: WhereToGoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WhereToGo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WhereToGoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    place<T extends PlaceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlaceDefaultArgs<ExtArgs>>): Prisma__PlaceClient<$Result.GetResult<Prisma.$PlacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WhereToGo model
+   */
+  interface WhereToGoFieldRefs {
+    readonly id: FieldRef<"WhereToGo", 'Int'>
+    readonly placeId: FieldRef<"WhereToGo", 'Int'>
+    readonly order: FieldRef<"WhereToGo", 'Int'>
+    readonly createdAt: FieldRef<"WhereToGo", 'DateTime'>
+    readonly updatedAt: FieldRef<"WhereToGo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WhereToGo findUnique
+   */
+  export type WhereToGoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter, which WhereToGo to fetch.
+     */
+    where: WhereToGoWhereUniqueInput
+  }
+
+  /**
+   * WhereToGo findUniqueOrThrow
+   */
+  export type WhereToGoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter, which WhereToGo to fetch.
+     */
+    where: WhereToGoWhereUniqueInput
+  }
+
+  /**
+   * WhereToGo findFirst
+   */
+  export type WhereToGoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter, which WhereToGo to fetch.
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhereToGos to fetch.
+     */
+    orderBy?: WhereToGoOrderByWithRelationInput | WhereToGoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhereToGos.
+     */
+    cursor?: WhereToGoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhereToGos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhereToGos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhereToGos.
+     */
+    distinct?: WhereToGoScalarFieldEnum | WhereToGoScalarFieldEnum[]
+  }
+
+  /**
+   * WhereToGo findFirstOrThrow
+   */
+  export type WhereToGoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter, which WhereToGo to fetch.
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhereToGos to fetch.
+     */
+    orderBy?: WhereToGoOrderByWithRelationInput | WhereToGoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WhereToGos.
+     */
+    cursor?: WhereToGoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhereToGos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhereToGos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhereToGos.
+     */
+    distinct?: WhereToGoScalarFieldEnum | WhereToGoScalarFieldEnum[]
+  }
+
+  /**
+   * WhereToGo findMany
+   */
+  export type WhereToGoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter, which WhereToGos to fetch.
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WhereToGos to fetch.
+     */
+    orderBy?: WhereToGoOrderByWithRelationInput | WhereToGoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WhereToGos.
+     */
+    cursor?: WhereToGoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WhereToGos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WhereToGos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WhereToGos.
+     */
+    distinct?: WhereToGoScalarFieldEnum | WhereToGoScalarFieldEnum[]
+  }
+
+  /**
+   * WhereToGo create
+   */
+  export type WhereToGoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WhereToGo.
+     */
+    data: XOR<WhereToGoCreateInput, WhereToGoUncheckedCreateInput>
+  }
+
+  /**
+   * WhereToGo createMany
+   */
+  export type WhereToGoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WhereToGos.
+     */
+    data: WhereToGoCreateManyInput | WhereToGoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WhereToGo createManyAndReturn
+   */
+  export type WhereToGoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * The data used to create many WhereToGos.
+     */
+    data: WhereToGoCreateManyInput | WhereToGoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WhereToGo update
+   */
+  export type WhereToGoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WhereToGo.
+     */
+    data: XOR<WhereToGoUpdateInput, WhereToGoUncheckedUpdateInput>
+    /**
+     * Choose, which WhereToGo to update.
+     */
+    where: WhereToGoWhereUniqueInput
+  }
+
+  /**
+   * WhereToGo updateMany
+   */
+  export type WhereToGoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WhereToGos.
+     */
+    data: XOR<WhereToGoUpdateManyMutationInput, WhereToGoUncheckedUpdateManyInput>
+    /**
+     * Filter which WhereToGos to update
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * Limit how many WhereToGos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhereToGo updateManyAndReturn
+   */
+  export type WhereToGoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * The data used to update WhereToGos.
+     */
+    data: XOR<WhereToGoUpdateManyMutationInput, WhereToGoUncheckedUpdateManyInput>
+    /**
+     * Filter which WhereToGos to update
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * Limit how many WhereToGos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WhereToGo upsert
+   */
+  export type WhereToGoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WhereToGo to update in case it exists.
+     */
+    where: WhereToGoWhereUniqueInput
+    /**
+     * In case the WhereToGo found by the `where` argument doesn't exist, create a new WhereToGo with this data.
+     */
+    create: XOR<WhereToGoCreateInput, WhereToGoUncheckedCreateInput>
+    /**
+     * In case the WhereToGo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WhereToGoUpdateInput, WhereToGoUncheckedUpdateInput>
+  }
+
+  /**
+   * WhereToGo delete
+   */
+  export type WhereToGoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+    /**
+     * Filter which WhereToGo to delete.
+     */
+    where: WhereToGoWhereUniqueInput
+  }
+
+  /**
+   * WhereToGo deleteMany
+   */
+  export type WhereToGoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WhereToGos to delete
+     */
+    where?: WhereToGoWhereInput
+    /**
+     * Limit how many WhereToGos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WhereToGo without action
+   */
+  export type WhereToGoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WhereToGo
+     */
+    select?: WhereToGoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WhereToGo
+     */
+    omit?: WhereToGoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WhereToGoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Arcitect
+   */
+
+  export type AggregateArcitect = {
+    _count: ArcitectCountAggregateOutputType | null
+    _avg: ArcitectAvgAggregateOutputType | null
+    _sum: ArcitectSumAggregateOutputType | null
+    _min: ArcitectMinAggregateOutputType | null
+    _max: ArcitectMaxAggregateOutputType | null
+  }
+
+  export type ArcitectAvgAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+  }
+
+  export type ArcitectSumAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+  }
+
+  export type ArcitectMinAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ArcitectMaxAggregateOutputType = {
+    id: number | null
+    placeId: number | null
+    order: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ArcitectCountAggregateOutputType = {
+    id: number
+    placeId: number
+    order: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ArcitectAvgAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+  }
+
+  export type ArcitectSumAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+  }
+
+  export type ArcitectMinAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ArcitectMaxAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ArcitectCountAggregateInputType = {
+    id?: true
+    placeId?: true
+    order?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ArcitectAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Arcitect to aggregate.
+     */
+    where?: ArcitectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Arcitects to fetch.
+     */
+    orderBy?: ArcitectOrderByWithRelationInput | ArcitectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArcitectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Arcitects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Arcitects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Arcitects
+    **/
+    _count?: true | ArcitectCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ArcitectAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ArcitectSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArcitectMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArcitectMaxAggregateInputType
+  }
+
+  export type GetArcitectAggregateType<T extends ArcitectAggregateArgs> = {
+        [P in keyof T & keyof AggregateArcitect]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArcitect[P]>
+      : GetScalarType<T[P], AggregateArcitect[P]>
+  }
+
+
+
+
+  export type ArcitectGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArcitectWhereInput
+    orderBy?: ArcitectOrderByWithAggregationInput | ArcitectOrderByWithAggregationInput[]
+    by: ArcitectScalarFieldEnum[] | ArcitectScalarFieldEnum
+    having?: ArcitectScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArcitectCountAggregateInputType | true
+    _avg?: ArcitectAvgAggregateInputType
+    _sum?: ArcitectSumAggregateInputType
+    _min?: ArcitectMinAggregateInputType
+    _max?: ArcitectMaxAggregateInputType
+  }
+
+  export type ArcitectGroupByOutputType = {
+    id: number
+    placeId: number
+    order: number
+    createdAt: Date
+    updatedAt: Date
+    _count: ArcitectCountAggregateOutputType | null
+    _avg: ArcitectAvgAggregateOutputType | null
+    _sum: ArcitectSumAggregateOutputType | null
+    _min: ArcitectMinAggregateOutputType | null
+    _max: ArcitectMaxAggregateOutputType | null
+  }
+
+  type GetArcitectGroupByPayload<T extends ArcitectGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArcitectGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArcitectGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArcitectGroupByOutputType[P]>
+            : GetScalarType<T[P], ArcitectGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArcitectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["arcitect"]>
+
+  export type ArcitectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["arcitect"]>
+
+  export type ArcitectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["arcitect"]>
+
+  export type ArcitectSelectScalar = {
+    id?: boolean
+    placeId?: boolean
+    order?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ArcitectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "placeId" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["arcitect"]>
+  export type ArcitectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+  export type ArcitectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+  export type ArcitectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    place?: boolean | PlaceDefaultArgs<ExtArgs>
+  }
+
+  export type $ArcitectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Arcitect"
+    objects: {
+      place: Prisma.$PlacePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      placeId: number
+      order: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["arcitect"]>
+    composites: {}
+  }
+
+  type ArcitectGetPayload<S extends boolean | null | undefined | ArcitectDefaultArgs> = $Result.GetResult<Prisma.$ArcitectPayload, S>
+
+  type ArcitectCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArcitectFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArcitectCountAggregateInputType | true
+    }
+
+  export interface ArcitectDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Arcitect'], meta: { name: 'Arcitect' } }
+    /**
+     * Find zero or one Arcitect that matches the filter.
+     * @param {ArcitectFindUniqueArgs} args - Arguments to find a Arcitect
+     * @example
+     * // Get one Arcitect
+     * const arcitect = await prisma.arcitect.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArcitectFindUniqueArgs>(args: SelectSubset<T, ArcitectFindUniqueArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Arcitect that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArcitectFindUniqueOrThrowArgs} args - Arguments to find a Arcitect
+     * @example
+     * // Get one Arcitect
+     * const arcitect = await prisma.arcitect.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArcitectFindUniqueOrThrowArgs>(args: SelectSubset<T, ArcitectFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Arcitect that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectFindFirstArgs} args - Arguments to find a Arcitect
+     * @example
+     * // Get one Arcitect
+     * const arcitect = await prisma.arcitect.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArcitectFindFirstArgs>(args?: SelectSubset<T, ArcitectFindFirstArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Arcitect that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectFindFirstOrThrowArgs} args - Arguments to find a Arcitect
+     * @example
+     * // Get one Arcitect
+     * const arcitect = await prisma.arcitect.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArcitectFindFirstOrThrowArgs>(args?: SelectSubset<T, ArcitectFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Arcitects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Arcitects
+     * const arcitects = await prisma.arcitect.findMany()
+     * 
+     * // Get first 10 Arcitects
+     * const arcitects = await prisma.arcitect.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const arcitectWithIdOnly = await prisma.arcitect.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArcitectFindManyArgs>(args?: SelectSubset<T, ArcitectFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Arcitect.
+     * @param {ArcitectCreateArgs} args - Arguments to create a Arcitect.
+     * @example
+     * // Create one Arcitect
+     * const Arcitect = await prisma.arcitect.create({
+     *   data: {
+     *     // ... data to create a Arcitect
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArcitectCreateArgs>(args: SelectSubset<T, ArcitectCreateArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Arcitects.
+     * @param {ArcitectCreateManyArgs} args - Arguments to create many Arcitects.
+     * @example
+     * // Create many Arcitects
+     * const arcitect = await prisma.arcitect.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArcitectCreateManyArgs>(args?: SelectSubset<T, ArcitectCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Arcitects and returns the data saved in the database.
+     * @param {ArcitectCreateManyAndReturnArgs} args - Arguments to create many Arcitects.
+     * @example
+     * // Create many Arcitects
+     * const arcitect = await prisma.arcitect.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Arcitects and only return the `id`
+     * const arcitectWithIdOnly = await prisma.arcitect.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArcitectCreateManyAndReturnArgs>(args?: SelectSubset<T, ArcitectCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Arcitect.
+     * @param {ArcitectDeleteArgs} args - Arguments to delete one Arcitect.
+     * @example
+     * // Delete one Arcitect
+     * const Arcitect = await prisma.arcitect.delete({
+     *   where: {
+     *     // ... filter to delete one Arcitect
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArcitectDeleteArgs>(args: SelectSubset<T, ArcitectDeleteArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Arcitect.
+     * @param {ArcitectUpdateArgs} args - Arguments to update one Arcitect.
+     * @example
+     * // Update one Arcitect
+     * const arcitect = await prisma.arcitect.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArcitectUpdateArgs>(args: SelectSubset<T, ArcitectUpdateArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Arcitects.
+     * @param {ArcitectDeleteManyArgs} args - Arguments to filter Arcitects to delete.
+     * @example
+     * // Delete a few Arcitects
+     * const { count } = await prisma.arcitect.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArcitectDeleteManyArgs>(args?: SelectSubset<T, ArcitectDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Arcitects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Arcitects
+     * const arcitect = await prisma.arcitect.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArcitectUpdateManyArgs>(args: SelectSubset<T, ArcitectUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Arcitects and returns the data updated in the database.
+     * @param {ArcitectUpdateManyAndReturnArgs} args - Arguments to update many Arcitects.
+     * @example
+     * // Update many Arcitects
+     * const arcitect = await prisma.arcitect.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Arcitects and only return the `id`
+     * const arcitectWithIdOnly = await prisma.arcitect.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArcitectUpdateManyAndReturnArgs>(args: SelectSubset<T, ArcitectUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Arcitect.
+     * @param {ArcitectUpsertArgs} args - Arguments to update or create a Arcitect.
+     * @example
+     * // Update or create a Arcitect
+     * const arcitect = await prisma.arcitect.upsert({
+     *   create: {
+     *     // ... data to create a Arcitect
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Arcitect we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArcitectUpsertArgs>(args: SelectSubset<T, ArcitectUpsertArgs<ExtArgs>>): Prisma__ArcitectClient<$Result.GetResult<Prisma.$ArcitectPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Arcitects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectCountArgs} args - Arguments to filter Arcitects to count.
+     * @example
+     * // Count the number of Arcitects
+     * const count = await prisma.arcitect.count({
+     *   where: {
+     *     // ... the filter for the Arcitects we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArcitectCountArgs>(
+      args?: Subset<T, ArcitectCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArcitectCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Arcitect.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArcitectAggregateArgs>(args: Subset<T, ArcitectAggregateArgs>): Prisma.PrismaPromise<GetArcitectAggregateType<T>>
+
+    /**
+     * Group by Arcitect.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArcitectGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArcitectGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArcitectGroupByArgs['orderBy'] }
+        : { orderBy?: ArcitectGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArcitectGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArcitectGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Arcitect model
+   */
+  readonly fields: ArcitectFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Arcitect.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArcitectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    place<T extends PlaceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlaceDefaultArgs<ExtArgs>>): Prisma__PlaceClient<$Result.GetResult<Prisma.$PlacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Arcitect model
+   */
+  interface ArcitectFieldRefs {
+    readonly id: FieldRef<"Arcitect", 'Int'>
+    readonly placeId: FieldRef<"Arcitect", 'Int'>
+    readonly order: FieldRef<"Arcitect", 'Int'>
+    readonly createdAt: FieldRef<"Arcitect", 'DateTime'>
+    readonly updatedAt: FieldRef<"Arcitect", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Arcitect findUnique
+   */
+  export type ArcitectFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter, which Arcitect to fetch.
+     */
+    where: ArcitectWhereUniqueInput
+  }
+
+  /**
+   * Arcitect findUniqueOrThrow
+   */
+  export type ArcitectFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter, which Arcitect to fetch.
+     */
+    where: ArcitectWhereUniqueInput
+  }
+
+  /**
+   * Arcitect findFirst
+   */
+  export type ArcitectFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter, which Arcitect to fetch.
+     */
+    where?: ArcitectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Arcitects to fetch.
+     */
+    orderBy?: ArcitectOrderByWithRelationInput | ArcitectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Arcitects.
+     */
+    cursor?: ArcitectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Arcitects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Arcitects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Arcitects.
+     */
+    distinct?: ArcitectScalarFieldEnum | ArcitectScalarFieldEnum[]
+  }
+
+  /**
+   * Arcitect findFirstOrThrow
+   */
+  export type ArcitectFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter, which Arcitect to fetch.
+     */
+    where?: ArcitectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Arcitects to fetch.
+     */
+    orderBy?: ArcitectOrderByWithRelationInput | ArcitectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Arcitects.
+     */
+    cursor?: ArcitectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Arcitects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Arcitects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Arcitects.
+     */
+    distinct?: ArcitectScalarFieldEnum | ArcitectScalarFieldEnum[]
+  }
+
+  /**
+   * Arcitect findMany
+   */
+  export type ArcitectFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter, which Arcitects to fetch.
+     */
+    where?: ArcitectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Arcitects to fetch.
+     */
+    orderBy?: ArcitectOrderByWithRelationInput | ArcitectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Arcitects.
+     */
+    cursor?: ArcitectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Arcitects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Arcitects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Arcitects.
+     */
+    distinct?: ArcitectScalarFieldEnum | ArcitectScalarFieldEnum[]
+  }
+
+  /**
+   * Arcitect create
+   */
+  export type ArcitectCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Arcitect.
+     */
+    data: XOR<ArcitectCreateInput, ArcitectUncheckedCreateInput>
+  }
+
+  /**
+   * Arcitect createMany
+   */
+  export type ArcitectCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Arcitects.
+     */
+    data: ArcitectCreateManyInput | ArcitectCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Arcitect createManyAndReturn
+   */
+  export type ArcitectCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * The data used to create many Arcitects.
+     */
+    data: ArcitectCreateManyInput | ArcitectCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Arcitect update
+   */
+  export type ArcitectUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Arcitect.
+     */
+    data: XOR<ArcitectUpdateInput, ArcitectUncheckedUpdateInput>
+    /**
+     * Choose, which Arcitect to update.
+     */
+    where: ArcitectWhereUniqueInput
+  }
+
+  /**
+   * Arcitect updateMany
+   */
+  export type ArcitectUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Arcitects.
+     */
+    data: XOR<ArcitectUpdateManyMutationInput, ArcitectUncheckedUpdateManyInput>
+    /**
+     * Filter which Arcitects to update
+     */
+    where?: ArcitectWhereInput
+    /**
+     * Limit how many Arcitects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Arcitect updateManyAndReturn
+   */
+  export type ArcitectUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * The data used to update Arcitects.
+     */
+    data: XOR<ArcitectUpdateManyMutationInput, ArcitectUncheckedUpdateManyInput>
+    /**
+     * Filter which Arcitects to update
+     */
+    where?: ArcitectWhereInput
+    /**
+     * Limit how many Arcitects to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Arcitect upsert
+   */
+  export type ArcitectUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Arcitect to update in case it exists.
+     */
+    where: ArcitectWhereUniqueInput
+    /**
+     * In case the Arcitect found by the `where` argument doesn't exist, create a new Arcitect with this data.
+     */
+    create: XOR<ArcitectCreateInput, ArcitectUncheckedCreateInput>
+    /**
+     * In case the Arcitect was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArcitectUpdateInput, ArcitectUncheckedUpdateInput>
+  }
+
+  /**
+   * Arcitect delete
+   */
+  export type ArcitectDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+    /**
+     * Filter which Arcitect to delete.
+     */
+    where: ArcitectWhereUniqueInput
+  }
+
+  /**
+   * Arcitect deleteMany
+   */
+  export type ArcitectDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Arcitects to delete
+     */
+    where?: ArcitectWhereInput
+    /**
+     * Limit how many Arcitects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Arcitect without action
+   */
+  export type ArcitectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Arcitect
+     */
+    select?: ArcitectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Arcitect
+     */
+    omit?: ArcitectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArcitectInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -11771,6 +14306,28 @@ export namespace Prisma {
   };
 
   export type TransportRouteScalarFieldEnum = (typeof TransportRouteScalarFieldEnum)[keyof typeof TransportRouteScalarFieldEnum]
+
+
+  export const WhereToGoScalarFieldEnum: {
+    id: 'id',
+    placeId: 'placeId',
+    order: 'order',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WhereToGoScalarFieldEnum = (typeof WhereToGoScalarFieldEnum)[keyof typeof WhereToGoScalarFieldEnum]
+
+
+  export const ArcitectScalarFieldEnum: {
+    id: 'id',
+    placeId: 'placeId',
+    order: 'order',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ArcitectScalarFieldEnum = (typeof ArcitectScalarFieldEnum)[keyof typeof ArcitectScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -11928,6 +14485,8 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Place">
     createdAt?: DateTimeFilter<"Place"> | Date | string
     updatedAt?: DateTimeFilter<"Place"> | Date | string
+    whereToGo?: WhereToGoListRelationFilter
+    arcitect?: ArcitectListRelationFilter
   }
 
   export type PlaceOrderByWithRelationInput = {
@@ -11949,6 +14508,8 @@ export namespace Prisma {
     tags?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    whereToGo?: WhereToGoOrderByRelationAggregateInput
+    arcitect?: ArcitectOrderByRelationAggregateInput
   }
 
   export type PlaceWhereUniqueInput = Prisma.AtLeast<{
@@ -11973,6 +14534,8 @@ export namespace Prisma {
     tags?: StringNullableListFilter<"Place">
     createdAt?: DateTimeFilter<"Place"> | Date | string
     updatedAt?: DateTimeFilter<"Place"> | Date | string
+    whereToGo?: WhereToGoListRelationFilter
+    arcitect?: ArcitectListRelationFilter
   }, "id">
 
   export type PlaceOrderByWithAggregationInput = {
@@ -12587,6 +15150,120 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"TransportRoute"> | Date | string
   }
 
+  export type WhereToGoWhereInput = {
+    AND?: WhereToGoWhereInput | WhereToGoWhereInput[]
+    OR?: WhereToGoWhereInput[]
+    NOT?: WhereToGoWhereInput | WhereToGoWhereInput[]
+    id?: IntFilter<"WhereToGo"> | number
+    placeId?: IntFilter<"WhereToGo"> | number
+    order?: IntFilter<"WhereToGo"> | number
+    createdAt?: DateTimeFilter<"WhereToGo"> | Date | string
+    updatedAt?: DateTimeFilter<"WhereToGo"> | Date | string
+    place?: XOR<PlaceScalarRelationFilter, PlaceWhereInput>
+  }
+
+  export type WhereToGoOrderByWithRelationInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    place?: PlaceOrderByWithRelationInput
+  }
+
+  export type WhereToGoWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    placeId?: number
+    AND?: WhereToGoWhereInput | WhereToGoWhereInput[]
+    OR?: WhereToGoWhereInput[]
+    NOT?: WhereToGoWhereInput | WhereToGoWhereInput[]
+    order?: IntFilter<"WhereToGo"> | number
+    createdAt?: DateTimeFilter<"WhereToGo"> | Date | string
+    updatedAt?: DateTimeFilter<"WhereToGo"> | Date | string
+    place?: XOR<PlaceScalarRelationFilter, PlaceWhereInput>
+  }, "id" | "placeId">
+
+  export type WhereToGoOrderByWithAggregationInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WhereToGoCountOrderByAggregateInput
+    _avg?: WhereToGoAvgOrderByAggregateInput
+    _max?: WhereToGoMaxOrderByAggregateInput
+    _min?: WhereToGoMinOrderByAggregateInput
+    _sum?: WhereToGoSumOrderByAggregateInput
+  }
+
+  export type WhereToGoScalarWhereWithAggregatesInput = {
+    AND?: WhereToGoScalarWhereWithAggregatesInput | WhereToGoScalarWhereWithAggregatesInput[]
+    OR?: WhereToGoScalarWhereWithAggregatesInput[]
+    NOT?: WhereToGoScalarWhereWithAggregatesInput | WhereToGoScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"WhereToGo"> | number
+    placeId?: IntWithAggregatesFilter<"WhereToGo"> | number
+    order?: IntWithAggregatesFilter<"WhereToGo"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"WhereToGo"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WhereToGo"> | Date | string
+  }
+
+  export type ArcitectWhereInput = {
+    AND?: ArcitectWhereInput | ArcitectWhereInput[]
+    OR?: ArcitectWhereInput[]
+    NOT?: ArcitectWhereInput | ArcitectWhereInput[]
+    id?: IntFilter<"Arcitect"> | number
+    placeId?: IntFilter<"Arcitect"> | number
+    order?: IntFilter<"Arcitect"> | number
+    createdAt?: DateTimeFilter<"Arcitect"> | Date | string
+    updatedAt?: DateTimeFilter<"Arcitect"> | Date | string
+    place?: XOR<PlaceScalarRelationFilter, PlaceWhereInput>
+  }
+
+  export type ArcitectOrderByWithRelationInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    place?: PlaceOrderByWithRelationInput
+  }
+
+  export type ArcitectWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    placeId?: number
+    AND?: ArcitectWhereInput | ArcitectWhereInput[]
+    OR?: ArcitectWhereInput[]
+    NOT?: ArcitectWhereInput | ArcitectWhereInput[]
+    order?: IntFilter<"Arcitect"> | number
+    createdAt?: DateTimeFilter<"Arcitect"> | Date | string
+    updatedAt?: DateTimeFilter<"Arcitect"> | Date | string
+    place?: XOR<PlaceScalarRelationFilter, PlaceWhereInput>
+  }, "id" | "placeId">
+
+  export type ArcitectOrderByWithAggregationInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ArcitectCountOrderByAggregateInput
+    _avg?: ArcitectAvgOrderByAggregateInput
+    _max?: ArcitectMaxOrderByAggregateInput
+    _min?: ArcitectMinOrderByAggregateInput
+    _sum?: ArcitectSumOrderByAggregateInput
+  }
+
+  export type ArcitectScalarWhereWithAggregatesInput = {
+    AND?: ArcitectScalarWhereWithAggregatesInput | ArcitectScalarWhereWithAggregatesInput[]
+    OR?: ArcitectScalarWhereWithAggregatesInput[]
+    NOT?: ArcitectScalarWhereWithAggregatesInput | ArcitectScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Arcitect"> | number
+    placeId?: IntWithAggregatesFilter<"Arcitect"> | number
+    order?: IntWithAggregatesFilter<"Arcitect"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"Arcitect"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Arcitect"> | Date | string
+  }
+
   export type PlaceCreateInput = {
     title: string
     subtitle: string
@@ -12605,6 +15282,8 @@ export namespace Prisma {
     tags?: PlaceCreatetagsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
+    whereToGo?: WhereToGoCreateNestedManyWithoutPlaceInput
+    arcitect?: ArcitectCreateNestedManyWithoutPlaceInput
   }
 
   export type PlaceUncheckedCreateInput = {
@@ -12626,6 +15305,8 @@ export namespace Prisma {
     tags?: PlaceCreatetagsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
+    whereToGo?: WhereToGoUncheckedCreateNestedManyWithoutPlaceInput
+    arcitect?: ArcitectUncheckedCreateNestedManyWithoutPlaceInput
   }
 
   export type PlaceUpdateInput = {
@@ -12646,6 +15327,8 @@ export namespace Prisma {
     tags?: PlaceUpdatetagsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whereToGo?: WhereToGoUpdateManyWithoutPlaceNestedInput
+    arcitect?: ArcitectUpdateManyWithoutPlaceNestedInput
   }
 
   export type PlaceUncheckedUpdateInput = {
@@ -12667,6 +15350,8 @@ export namespace Prisma {
     tags?: PlaceUpdatetagsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whereToGo?: WhereToGoUncheckedUpdateManyWithoutPlaceNestedInput
+    arcitect?: ArcitectUncheckedUpdateManyWithoutPlaceNestedInput
   }
 
   export type PlaceCreateManyInput = {
@@ -13332,6 +16017,110 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WhereToGoCreateInput = {
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    place: PlaceCreateNestedOneWithoutWhereToGoInput
+  }
+
+  export type WhereToGoUncheckedCreateInput = {
+    id?: number
+    placeId: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhereToGoUpdateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    place?: PlaceUpdateOneRequiredWithoutWhereToGoNestedInput
+  }
+
+  export type WhereToGoUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhereToGoCreateManyInput = {
+    id?: number
+    placeId: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhereToGoUpdateManyMutationInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhereToGoUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectCreateInput = {
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    place: PlaceCreateNestedOneWithoutArcitectInput
+  }
+
+  export type ArcitectUncheckedCreateInput = {
+    id?: number
+    placeId: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ArcitectUpdateInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    place?: PlaceUpdateOneRequiredWithoutArcitectNestedInput
+  }
+
+  export type ArcitectUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectCreateManyInput = {
+    id?: number
+    placeId: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ArcitectUpdateManyMutationInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -13403,9 +16192,29 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type WhereToGoListRelationFilter = {
+    every?: WhereToGoWhereInput
+    some?: WhereToGoWhereInput
+    none?: WhereToGoWhereInput
+  }
+
+  export type ArcitectListRelationFilter = {
+    every?: ArcitectWhereInput
+    some?: ArcitectWhereInput
+    none?: ArcitectWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type WhereToGoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArcitectOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type PlaceCountOrderByAggregateInput = {
@@ -14054,12 +16863,117 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type PlaceScalarRelationFilter = {
+    is?: PlaceWhereInput
+    isNot?: PlaceWhereInput
+  }
+
+  export type WhereToGoCountOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhereToGoAvgOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type WhereToGoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhereToGoMinOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WhereToGoSumOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ArcitectCountOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ArcitectAvgOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+  }
+
+  export type ArcitectMaxOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ArcitectMinOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ArcitectSumOrderByAggregateInput = {
+    id?: SortOrder
+    placeId?: SortOrder
+    order?: SortOrder
+  }
+
   export type PlaceCreateimagesInput = {
     set: string[]
   }
 
   export type PlaceCreatetagsInput = {
     set: string[]
+  }
+
+  export type WhereToGoCreateNestedManyWithoutPlaceInput = {
+    create?: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput> | WhereToGoCreateWithoutPlaceInput[] | WhereToGoUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: WhereToGoCreateOrConnectWithoutPlaceInput | WhereToGoCreateOrConnectWithoutPlaceInput[]
+    createMany?: WhereToGoCreateManyPlaceInputEnvelope
+    connect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+  }
+
+  export type ArcitectCreateNestedManyWithoutPlaceInput = {
+    create?: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput> | ArcitectCreateWithoutPlaceInput[] | ArcitectUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: ArcitectCreateOrConnectWithoutPlaceInput | ArcitectCreateOrConnectWithoutPlaceInput[]
+    createMany?: ArcitectCreateManyPlaceInputEnvelope
+    connect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+  }
+
+  export type WhereToGoUncheckedCreateNestedManyWithoutPlaceInput = {
+    create?: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput> | WhereToGoCreateWithoutPlaceInput[] | WhereToGoUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: WhereToGoCreateOrConnectWithoutPlaceInput | WhereToGoCreateOrConnectWithoutPlaceInput[]
+    createMany?: WhereToGoCreateManyPlaceInputEnvelope
+    connect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+  }
+
+  export type ArcitectUncheckedCreateNestedManyWithoutPlaceInput = {
+    create?: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput> | ArcitectCreateWithoutPlaceInput[] | ArcitectUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: ArcitectCreateOrConnectWithoutPlaceInput | ArcitectCreateOrConnectWithoutPlaceInput[]
+    createMany?: ArcitectCreateManyPlaceInputEnvelope
+    connect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -14098,6 +17012,62 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type WhereToGoUpdateManyWithoutPlaceNestedInput = {
+    create?: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput> | WhereToGoCreateWithoutPlaceInput[] | WhereToGoUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: WhereToGoCreateOrConnectWithoutPlaceInput | WhereToGoCreateOrConnectWithoutPlaceInput[]
+    upsert?: WhereToGoUpsertWithWhereUniqueWithoutPlaceInput | WhereToGoUpsertWithWhereUniqueWithoutPlaceInput[]
+    createMany?: WhereToGoCreateManyPlaceInputEnvelope
+    set?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    disconnect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    delete?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    connect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    update?: WhereToGoUpdateWithWhereUniqueWithoutPlaceInput | WhereToGoUpdateWithWhereUniqueWithoutPlaceInput[]
+    updateMany?: WhereToGoUpdateManyWithWhereWithoutPlaceInput | WhereToGoUpdateManyWithWhereWithoutPlaceInput[]
+    deleteMany?: WhereToGoScalarWhereInput | WhereToGoScalarWhereInput[]
+  }
+
+  export type ArcitectUpdateManyWithoutPlaceNestedInput = {
+    create?: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput> | ArcitectCreateWithoutPlaceInput[] | ArcitectUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: ArcitectCreateOrConnectWithoutPlaceInput | ArcitectCreateOrConnectWithoutPlaceInput[]
+    upsert?: ArcitectUpsertWithWhereUniqueWithoutPlaceInput | ArcitectUpsertWithWhereUniqueWithoutPlaceInput[]
+    createMany?: ArcitectCreateManyPlaceInputEnvelope
+    set?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    disconnect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    delete?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    connect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    update?: ArcitectUpdateWithWhereUniqueWithoutPlaceInput | ArcitectUpdateWithWhereUniqueWithoutPlaceInput[]
+    updateMany?: ArcitectUpdateManyWithWhereWithoutPlaceInput | ArcitectUpdateManyWithWhereWithoutPlaceInput[]
+    deleteMany?: ArcitectScalarWhereInput | ArcitectScalarWhereInput[]
+  }
+
+  export type WhereToGoUncheckedUpdateManyWithoutPlaceNestedInput = {
+    create?: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput> | WhereToGoCreateWithoutPlaceInput[] | WhereToGoUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: WhereToGoCreateOrConnectWithoutPlaceInput | WhereToGoCreateOrConnectWithoutPlaceInput[]
+    upsert?: WhereToGoUpsertWithWhereUniqueWithoutPlaceInput | WhereToGoUpsertWithWhereUniqueWithoutPlaceInput[]
+    createMany?: WhereToGoCreateManyPlaceInputEnvelope
+    set?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    disconnect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    delete?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    connect?: WhereToGoWhereUniqueInput | WhereToGoWhereUniqueInput[]
+    update?: WhereToGoUpdateWithWhereUniqueWithoutPlaceInput | WhereToGoUpdateWithWhereUniqueWithoutPlaceInput[]
+    updateMany?: WhereToGoUpdateManyWithWhereWithoutPlaceInput | WhereToGoUpdateManyWithWhereWithoutPlaceInput[]
+    deleteMany?: WhereToGoScalarWhereInput | WhereToGoScalarWhereInput[]
+  }
+
+  export type ArcitectUncheckedUpdateManyWithoutPlaceNestedInput = {
+    create?: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput> | ArcitectCreateWithoutPlaceInput[] | ArcitectUncheckedCreateWithoutPlaceInput[]
+    connectOrCreate?: ArcitectCreateOrConnectWithoutPlaceInput | ArcitectCreateOrConnectWithoutPlaceInput[]
+    upsert?: ArcitectUpsertWithWhereUniqueWithoutPlaceInput | ArcitectUpsertWithWhereUniqueWithoutPlaceInput[]
+    createMany?: ArcitectCreateManyPlaceInputEnvelope
+    set?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    disconnect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    delete?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    connect?: ArcitectWhereUniqueInput | ArcitectWhereUniqueInput[]
+    update?: ArcitectUpdateWithWhereUniqueWithoutPlaceInput | ArcitectUpdateWithWhereUniqueWithoutPlaceInput[]
+    updateMany?: ArcitectUpdateManyWithWhereWithoutPlaceInput | ArcitectUpdateManyWithWhereWithoutPlaceInput[]
+    deleteMany?: ArcitectScalarWhereInput | ArcitectScalarWhereInput[]
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -14236,6 +17206,34 @@ export namespace Prisma {
   export type ExcursionUpdateplaceIdsInput = {
     set?: number[]
     push?: number | number[]
+  }
+
+  export type PlaceCreateNestedOneWithoutWhereToGoInput = {
+    create?: XOR<PlaceCreateWithoutWhereToGoInput, PlaceUncheckedCreateWithoutWhereToGoInput>
+    connectOrCreate?: PlaceCreateOrConnectWithoutWhereToGoInput
+    connect?: PlaceWhereUniqueInput
+  }
+
+  export type PlaceUpdateOneRequiredWithoutWhereToGoNestedInput = {
+    create?: XOR<PlaceCreateWithoutWhereToGoInput, PlaceUncheckedCreateWithoutWhereToGoInput>
+    connectOrCreate?: PlaceCreateOrConnectWithoutWhereToGoInput
+    upsert?: PlaceUpsertWithoutWhereToGoInput
+    connect?: PlaceWhereUniqueInput
+    update?: XOR<XOR<PlaceUpdateToOneWithWhereWithoutWhereToGoInput, PlaceUpdateWithoutWhereToGoInput>, PlaceUncheckedUpdateWithoutWhereToGoInput>
+  }
+
+  export type PlaceCreateNestedOneWithoutArcitectInput = {
+    create?: XOR<PlaceCreateWithoutArcitectInput, PlaceUncheckedCreateWithoutArcitectInput>
+    connectOrCreate?: PlaceCreateOrConnectWithoutArcitectInput
+    connect?: PlaceWhereUniqueInput
+  }
+
+  export type PlaceUpdateOneRequiredWithoutArcitectNestedInput = {
+    create?: XOR<PlaceCreateWithoutArcitectInput, PlaceUncheckedCreateWithoutArcitectInput>
+    connectOrCreate?: PlaceCreateOrConnectWithoutArcitectInput
+    upsert?: PlaceUpsertWithoutArcitectInput
+    connect?: PlaceWhereUniqueInput
+    update?: XOR<XOR<PlaceUpdateToOneWithWhereWithoutArcitectInput, PlaceUpdateWithoutArcitectInput>, PlaceUncheckedUpdateWithoutArcitectInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -14474,6 +17472,106 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type WhereToGoCreateWithoutPlaceInput = {
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhereToGoUncheckedCreateWithoutPlaceInput = {
+    id?: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhereToGoCreateOrConnectWithoutPlaceInput = {
+    where: WhereToGoWhereUniqueInput
+    create: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput>
+  }
+
+  export type WhereToGoCreateManyPlaceInputEnvelope = {
+    data: WhereToGoCreateManyPlaceInput | WhereToGoCreateManyPlaceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArcitectCreateWithoutPlaceInput = {
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ArcitectUncheckedCreateWithoutPlaceInput = {
+    id?: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ArcitectCreateOrConnectWithoutPlaceInput = {
+    where: ArcitectWhereUniqueInput
+    create: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput>
+  }
+
+  export type ArcitectCreateManyPlaceInputEnvelope = {
+    data: ArcitectCreateManyPlaceInput | ArcitectCreateManyPlaceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WhereToGoUpsertWithWhereUniqueWithoutPlaceInput = {
+    where: WhereToGoWhereUniqueInput
+    update: XOR<WhereToGoUpdateWithoutPlaceInput, WhereToGoUncheckedUpdateWithoutPlaceInput>
+    create: XOR<WhereToGoCreateWithoutPlaceInput, WhereToGoUncheckedCreateWithoutPlaceInput>
+  }
+
+  export type WhereToGoUpdateWithWhereUniqueWithoutPlaceInput = {
+    where: WhereToGoWhereUniqueInput
+    data: XOR<WhereToGoUpdateWithoutPlaceInput, WhereToGoUncheckedUpdateWithoutPlaceInput>
+  }
+
+  export type WhereToGoUpdateManyWithWhereWithoutPlaceInput = {
+    where: WhereToGoScalarWhereInput
+    data: XOR<WhereToGoUpdateManyMutationInput, WhereToGoUncheckedUpdateManyWithoutPlaceInput>
+  }
+
+  export type WhereToGoScalarWhereInput = {
+    AND?: WhereToGoScalarWhereInput | WhereToGoScalarWhereInput[]
+    OR?: WhereToGoScalarWhereInput[]
+    NOT?: WhereToGoScalarWhereInput | WhereToGoScalarWhereInput[]
+    id?: IntFilter<"WhereToGo"> | number
+    placeId?: IntFilter<"WhereToGo"> | number
+    order?: IntFilter<"WhereToGo"> | number
+    createdAt?: DateTimeFilter<"WhereToGo"> | Date | string
+    updatedAt?: DateTimeFilter<"WhereToGo"> | Date | string
+  }
+
+  export type ArcitectUpsertWithWhereUniqueWithoutPlaceInput = {
+    where: ArcitectWhereUniqueInput
+    update: XOR<ArcitectUpdateWithoutPlaceInput, ArcitectUncheckedUpdateWithoutPlaceInput>
+    create: XOR<ArcitectCreateWithoutPlaceInput, ArcitectUncheckedCreateWithoutPlaceInput>
+  }
+
+  export type ArcitectUpdateWithWhereUniqueWithoutPlaceInput = {
+    where: ArcitectWhereUniqueInput
+    data: XOR<ArcitectUpdateWithoutPlaceInput, ArcitectUncheckedUpdateWithoutPlaceInput>
+  }
+
+  export type ArcitectUpdateManyWithWhereWithoutPlaceInput = {
+    where: ArcitectScalarWhereInput
+    data: XOR<ArcitectUpdateManyMutationInput, ArcitectUncheckedUpdateManyWithoutPlaceInput>
+  }
+
+  export type ArcitectScalarWhereInput = {
+    AND?: ArcitectScalarWhereInput | ArcitectScalarWhereInput[]
+    OR?: ArcitectScalarWhereInput[]
+    NOT?: ArcitectScalarWhereInput | ArcitectScalarWhereInput[]
+    id?: IntFilter<"Arcitect"> | number
+    placeId?: IntFilter<"Arcitect"> | number
+    order?: IntFilter<"Arcitect"> | number
+    createdAt?: DateTimeFilter<"Arcitect"> | Date | string
+    updatedAt?: DateTimeFilter<"Arcitect"> | Date | string
+  }
+
   export type AdminSessionCreateWithoutAdminInput = {
     tokenHash: string
     expiresAt: Date | string
@@ -14707,6 +17805,264 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: AdminSessionUncheckedUpdateManyWithoutAdminNestedInput
+  }
+
+  export type PlaceCreateWithoutWhereToGoInput = {
+    title: string
+    subtitle: string
+    description: string
+    images?: PlaceCreateimagesInput | string[]
+    yearBuilt: number
+    status: string
+    type: string
+    visiting: string
+    address: string
+    lat: number
+    lng: number
+    openingHours: string
+    phone?: string | null
+    website?: string | null
+    tags?: PlaceCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    arcitect?: ArcitectCreateNestedManyWithoutPlaceInput
+  }
+
+  export type PlaceUncheckedCreateWithoutWhereToGoInput = {
+    id?: number
+    title: string
+    subtitle: string
+    description: string
+    images?: PlaceCreateimagesInput | string[]
+    yearBuilt: number
+    status: string
+    type: string
+    visiting: string
+    address: string
+    lat: number
+    lng: number
+    openingHours: string
+    phone?: string | null
+    website?: string | null
+    tags?: PlaceCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    arcitect?: ArcitectUncheckedCreateNestedManyWithoutPlaceInput
+  }
+
+  export type PlaceCreateOrConnectWithoutWhereToGoInput = {
+    where: PlaceWhereUniqueInput
+    create: XOR<PlaceCreateWithoutWhereToGoInput, PlaceUncheckedCreateWithoutWhereToGoInput>
+  }
+
+  export type PlaceUpsertWithoutWhereToGoInput = {
+    update: XOR<PlaceUpdateWithoutWhereToGoInput, PlaceUncheckedUpdateWithoutWhereToGoInput>
+    create: XOR<PlaceCreateWithoutWhereToGoInput, PlaceUncheckedCreateWithoutWhereToGoInput>
+    where?: PlaceWhereInput
+  }
+
+  export type PlaceUpdateToOneWithWhereWithoutWhereToGoInput = {
+    where?: PlaceWhereInput
+    data: XOR<PlaceUpdateWithoutWhereToGoInput, PlaceUncheckedUpdateWithoutWhereToGoInput>
+  }
+
+  export type PlaceUpdateWithoutWhereToGoInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    images?: PlaceUpdateimagesInput | string[]
+    yearBuilt?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    visiting?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    lat?: FloatFieldUpdateOperationsInput | number
+    lng?: FloatFieldUpdateOperationsInput | number
+    openingHours?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: PlaceUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    arcitect?: ArcitectUpdateManyWithoutPlaceNestedInput
+  }
+
+  export type PlaceUncheckedUpdateWithoutWhereToGoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    images?: PlaceUpdateimagesInput | string[]
+    yearBuilt?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    visiting?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    lat?: FloatFieldUpdateOperationsInput | number
+    lng?: FloatFieldUpdateOperationsInput | number
+    openingHours?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: PlaceUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    arcitect?: ArcitectUncheckedUpdateManyWithoutPlaceNestedInput
+  }
+
+  export type PlaceCreateWithoutArcitectInput = {
+    title: string
+    subtitle: string
+    description: string
+    images?: PlaceCreateimagesInput | string[]
+    yearBuilt: number
+    status: string
+    type: string
+    visiting: string
+    address: string
+    lat: number
+    lng: number
+    openingHours: string
+    phone?: string | null
+    website?: string | null
+    tags?: PlaceCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whereToGo?: WhereToGoCreateNestedManyWithoutPlaceInput
+  }
+
+  export type PlaceUncheckedCreateWithoutArcitectInput = {
+    id?: number
+    title: string
+    subtitle: string
+    description: string
+    images?: PlaceCreateimagesInput | string[]
+    yearBuilt: number
+    status: string
+    type: string
+    visiting: string
+    address: string
+    lat: number
+    lng: number
+    openingHours: string
+    phone?: string | null
+    website?: string | null
+    tags?: PlaceCreatetagsInput | string[]
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    whereToGo?: WhereToGoUncheckedCreateNestedManyWithoutPlaceInput
+  }
+
+  export type PlaceCreateOrConnectWithoutArcitectInput = {
+    where: PlaceWhereUniqueInput
+    create: XOR<PlaceCreateWithoutArcitectInput, PlaceUncheckedCreateWithoutArcitectInput>
+  }
+
+  export type PlaceUpsertWithoutArcitectInput = {
+    update: XOR<PlaceUpdateWithoutArcitectInput, PlaceUncheckedUpdateWithoutArcitectInput>
+    create: XOR<PlaceCreateWithoutArcitectInput, PlaceUncheckedCreateWithoutArcitectInput>
+    where?: PlaceWhereInput
+  }
+
+  export type PlaceUpdateToOneWithWhereWithoutArcitectInput = {
+    where?: PlaceWhereInput
+    data: XOR<PlaceUpdateWithoutArcitectInput, PlaceUncheckedUpdateWithoutArcitectInput>
+  }
+
+  export type PlaceUpdateWithoutArcitectInput = {
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    images?: PlaceUpdateimagesInput | string[]
+    yearBuilt?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    visiting?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    lat?: FloatFieldUpdateOperationsInput | number
+    lng?: FloatFieldUpdateOperationsInput | number
+    openingHours?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: PlaceUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whereToGo?: WhereToGoUpdateManyWithoutPlaceNestedInput
+  }
+
+  export type PlaceUncheckedUpdateWithoutArcitectInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
+    subtitle?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    images?: PlaceUpdateimagesInput | string[]
+    yearBuilt?: IntFieldUpdateOperationsInput | number
+    status?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    visiting?: StringFieldUpdateOperationsInput | string
+    address?: StringFieldUpdateOperationsInput | string
+    lat?: FloatFieldUpdateOperationsInput | number
+    lng?: FloatFieldUpdateOperationsInput | number
+    openingHours?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    tags?: PlaceUpdatetagsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    whereToGo?: WhereToGoUncheckedUpdateManyWithoutPlaceNestedInput
+  }
+
+  export type WhereToGoCreateManyPlaceInput = {
+    id?: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ArcitectCreateManyPlaceInput = {
+    id?: number
+    order?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WhereToGoUpdateWithoutPlaceInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhereToGoUncheckedUpdateWithoutPlaceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WhereToGoUncheckedUpdateManyWithoutPlaceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectUpdateWithoutPlaceInput = {
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectUncheckedUpdateWithoutPlaceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ArcitectUncheckedUpdateManyWithoutPlaceInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    order?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AdminSessionCreateManyAdminInput = {

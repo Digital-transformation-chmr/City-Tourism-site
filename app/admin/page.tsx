@@ -14,6 +14,8 @@ import {
   Users,
   KeyRound,
   Bus,
+  Landmark,
+  Compass,
 } from "lucide-react";
 
 export default function AdminHome() {
@@ -240,6 +242,55 @@ export default function AdminHome() {
 
               <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
                 Керування автобусними та тролейбусними маршрутами на інтерактивній карті
+              </p>
+            </Link>
+            {/* Популярні місця */}
+            <Link
+              href="/admin/where-to-go"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-700">
+                  <Compass size={24} />
+                </div>
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
+                />
+              </div>
+
+              <h2 className="mt-6 text-xl font-semibold">
+                Популярні місця
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
+                Керування місцями, які відображаються в блоці «Куди піти»
+              </p>
+            </Link>
+
+            {/* Архітектура */}
+            <Link
+              href="/admin/arcitect"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-500/10 text-slate-700">
+                  <Landmark size={24} />
+                </div>
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
+                />
+              </div>
+
+              <h2 className="mt-6 text-xl font-semibold">
+                Архітектура
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
+                Керування архітектурними пам'ятками та будівлями на головній сторінці
               </p>
             </Link>
 

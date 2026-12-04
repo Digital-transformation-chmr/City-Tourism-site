@@ -302,7 +302,7 @@ function SearchPathAnimation({
   return (
     <div
       aria-hidden="true"
-      className="hidden md:block absolute pointer-events-none select-none z-0"
+      className="pointer-events-none absolute z-0 hidden select-none md:block"
       style={{
         top: "-100px",
         right: "24px",
@@ -315,7 +315,7 @@ function SearchPathAnimation({
         width={vbW}
         height={vbH}
         fill="none"
-        className="max-w-none opacity-35 overflow-visible"
+        className="max-w-none overflow-visible opacity-35"
         style={{
           position: "absolute",
           left: `${-vbW / 2}px`,
@@ -427,151 +427,156 @@ export default function TelegramEventsSection({ items }: { items: NewsItem[] }) 
     <section
       ref={sectionRef}
       id="kudy"
-      className="relative overflow-hidden py-20 bg-[#071a2e]"
+      className="relative overflow-hidden bg-[#071a2e] py-20"
     >
-      <div className="relative mx-2 px-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-        {/* ================= ЛІВА КОЛОНКА (ТЕКСТ + АНІМАЦІЯ) ================= */}
-        <div className="relative self-center">
-          {/* Анімація на задньому плані (z-0), під усіма текстовими та інтерактивними елементами */}
-          <SearchPathAnimation sectionRef={sectionRef} />
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12">
+        <p className="relative z-10 mb-6 text-sm font-bold uppercase tracking-[0.2em] text-[#f28f88]">
+          05 / Корисні посилання
+        </p>
+        <div className="relative grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          {/* ================= ЛІВА КОЛОНКА (ТЕКСТ + АНІМАЦІЯ) ================= */}
+          <div className="relative self-center">
+            {/* Анімація на задньому плані (z-0), під усіма текстовими та інтерактивними елементами */}
+            <SearchPathAnimation sectionRef={sectionRef} />
 
-          <div className="relative z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[oklch(0.99_0.002_90)]/12 text-[oklch(0.99_0.002_90)] text-sm font-semibold mb-5 select-none">
-            Telegram-канал
+            <div className="relative z-10 mb-5 inline-flex select-none items-center gap-2 rounded-full bg-[oklch(0.99_0.002_90)]/12 px-3 py-1.5 text-sm font-semibold text-[oklch(0.99_0.002_90)]">
+              Telegram-канал
+            </div>
+
+            <h2 className="relative z-10 mb-4 text-4xl font-bold leading-snug text-[oklch(0.99_0.002_90)]">
+              «Куди піти?» — щодня свіжі події
+            </h2>
+
+            <p className="relative z-10 mb-7 max-w-lg text-base leading-relaxed text-[oklch(0.92_0.02_250)]">
+              Концерти, ярмарки, виставки та маркети Черкас — все в одному каналі.
+              Приєднуйся, щоб не пропустити найцікавіше цього тижня.
+            </p>
+
+            <a
+              href={`https://t.me/${channel}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-20 inline-flex items-center gap-2.5 rounded-xl bg-[oklch(0.55_0.19_25)] px-7 py-4 text-base font-semibold text-[oklch(0.99_0.002_90)] no-underline shadow-md transition-transform duration-300 hover:scale-105 active:scale-95"
+            >
+              Підписатись у Telegram →
+            </a>
           </div>
 
-          <h2 className="relative z-10 text-4xl font-bold text-[oklch(0.99_0.002_90)] mb-4 leading-snug">
-            «Куди піти?» — щодня свіжі події
-          </h2>
-
-          <p className="relative z-10 text-[oklch(0.92_0.02_250)] text-base leading-relaxed max-w-lg mb-7">
-            Концерти, ярмарки, виставки та маркети Черкас — все в одному каналі.
-            Приєднуйся, щоб не пропустити найцікавіше цього тижня.
-          </p>
-
-          <a
-            href={`https://t.me/${channel}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-20 inline-flex items-center gap-2.5 px-7 py-4 bg-[oklch(0.55_0.19_25)] text-[oklch(0.99_0.002_90)] font-semibold rounded-xl text-base no-underline transition-transform duration-300 hover:scale-105 active:scale-95 shadow-md"
-          >
-            Підписатись у Telegram →
-          </a>
-        </div>
-
-        {/* ================= ПРАВА КОЛОНКА (WIDGET 2x2) ================= */}
-        <div className="relative z-10 bg-[oklch(0.99_0.002_90)] rounded-[20px] p-5 md:p-6 flex flex-col gap-4 shadow-xl">
-          {/* Telegram Header MOCK */}
-          <div className="flex items-center gap-3 pb-3 border-b border-[oklch(0.9_0.02_70)] select-none">
-            <div className="relative w-10 h-10 mb-5 rounded-xl overflow-hidden select-none">
-              <Image
-                src="/telegramLogo.jpg"
-                alt="Telegram"
-                fill
-                className="object-contain object-left"
-                priority
-              />
-            </div>
-            <div>
-              <div className="font-bold text-lg text-[oklch(0.22_0.05_250)]">
-                Куди піти? Черкаси
+          {/* ================= ПРАВА КОЛОНКА (WIDGET 2x2) ================= */}
+          <div className="relative z-10 flex flex-col gap-4 rounded-[20px] bg-[oklch(0.99_0.002_90)] p-5 shadow-xl md:p-6">
+            {/* Telegram Header MOCK */}
+            <div className="flex select-none items-center gap-3 border-b border-[oklch(0.9_0.02_70)] pb-3">
+              <div className="relative mb-5 h-10 w-10 overflow-hidden rounded-xl select-none">
+                <Image
+                  src="/telegramLogo.jpg"
+                  alt="Telegram"
+                  fill
+                  className="object-contain object-left"
+                  priority
+                />
               </div>
-              <div className="text-xs text-[oklch(0.5_0.04_250)]">
-                @{channel}
+              <div>
+                <div className="text-lg font-bold text-[oklch(0.22_0.05_250)]">
+                  Куди піти? Черкаси
+                </div>
+                <div className="text-xs text-[oklch(0.5_0.04_250)]">
+                  @{channel}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* GRID 2x2 OF CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {displayItems.length > 0 ? (
-              displayItems.map((item) => {
-                const { title, description } = parseTelegramContent(item.content);
-                const cardTitle = item.title || title;
-                const cardDesc = item.description || description;
-                const postLink = `https://t.me/${channel}/${item.telegramId || ""}`;
+            {/* GRID 2x2 OF CARDS */}
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              {displayItems.length > 0 ? (
+                displayItems.map((item) => {
+                  const { title, description } = parseTelegramContent(item.content);
+                  const cardTitle = item.title || title;
+                  const cardDesc = item.description || description;
+                  const postLink = `https://t.me/${channel}/${item.telegramId || ""}`;
 
-                return (
-                  <a
-                    key={item.id}
-                    href={postLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col justify-between p-3.5 rounded-xl bg-[oklch(0.94_0.02_70)] border border-[oklch(0.9_0.02_70)]/30 no-underline group transition-all hover:-translate-y-1 hover:shadow-md"
-                  >
-                    <div>
-                      {item.image && (
-                        <div className="relative w-full h-80 rounded-lg overflow-hidden mb-2.5">
-                          <Image
-                            src={item.image}
-                            alt={cardTitle}
-                            fill
-                            className="object-cover"
-                          />
+                  return (
+                    <a
+                      key={item.id}
+                      href={postLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex flex-col justify-between rounded-xl border border-[oklch(0.9_0.02_70)]/30 bg-[oklch(0.94_0.02_70)] p-3.5 no-underline transition-all hover:-translate-y-1 hover:shadow-md"
+                    >
+                      <div>
+                        {item.image && (
+                          <div className="relative mb-2.5 h-80 w-full overflow-hidden rounded-lg">
+                            <Image
+                              src={item.image}
+                              alt={cardTitle}
+                              fill
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
+
+                        <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-[oklch(0.46_0.19_25)]">
+                          {item.date || "Анонс"}
                         </div>
-                      )}
 
-                      <div className="text-[11px] font-bold text-[oklch(0.46_0.19_25)] uppercase tracking-wide mb-1">
-                        {item.date || "Анонс"}
+                        <h4 className="mb-1 line-clamp-1 text-sm font-semibold text-[oklch(0.22_0.05_250)] transition-colors group-hover:text-[oklch(0.42_0.13_250)]">
+                          {cardTitle}
+                        </h4>
+
+                        <p className="line-clamp-2 text-xs leading-normal text-[oklch(0.42_0.04_250)]">
+                          {cardDesc}
+                        </p>
                       </div>
 
-                      <h4 className="font-semibold text-sm text-[oklch(0.22_0.05_250)] line-clamp-1 group-hover:text-[oklch(0.42_0.13_250)] transition-colors mb-1">
-                        {cardTitle}
-                      </h4>
-
-                      <p className="text-xs text-[oklch(0.42_0.04_250)] line-clamp-2 leading-normal">
-                        {cardDesc}
-                      </p>
-                    </div>
-
-                    <div className="text-sm font-medium text-[oklch(0.42_0.13_250)] mt-2.5 flex items-center gap-1">
-                      Читати в TG <span>→</span>
-                    </div>
-                  </a>
-                );
-              })
-            ) : (
-              <>
-                {[
-                  {
-                    date: "Сьогодні, 18:00",
-                    title: "Джаз-вечір на набережній",
-                    place: "Набережна Дніпра",
-                  },
-                  {
-                    date: "Завтра, 11:00",
-                    title: "Ярмарок ремісників",
-                    place: "Центральна площа",
-                  },
-                  {
-                    date: "Субота, 19:00",
-                    title: "Кіно під відкритим небом",
-                    place: "Парк Слави",
-                  },
-                  {
-                    date: "Неділя, 16:00",
-                    title: "Воркшоп з живопису",
-                    place: "Студія 'Арт'",
-                  },
-                ].map((fallback) => (
-                  <div
-                    key={fallback.title}
-                    className="p-3.5 rounded-xl bg-[oklch(0.94_0.02_70)] flex flex-col justify-between transition-transform hover:-translate-y-0.5"
-                  >
-                    <div>
-                      <div className="text-[11px] font-bold text-[oklch(0.46_0.19_25)] mb-1">
-                        {fallback.date}
+                      <div className="mt-2.5 flex items-center gap-1 text-sm font-medium text-[oklch(0.42_0.13_250)]">
+                        Читати в TG <span>→</span>
                       </div>
-                      <div className="text-sm font-semibold text-[oklch(0.22_0.05_250)] mb-1 line-clamp-1">
-                        {fallback.title}
-                      </div>
-                      <div className="text-xs text-[oklch(0.42_0.04_250)]">
-                        {fallback.place}
+                    </a>
+                  );
+                })
+              ) : (
+                <>
+                  {[
+                    {
+                      date: "Сьогодні, 18:00",
+                      title: "Джаз-вечір на набережній",
+                      place: "Набережна Дніпра",
+                    },
+                    {
+                      date: "Завтра, 11:00",
+                      title: "Ярмарок ремісників",
+                      place: "Центральна площа",
+                    },
+                    {
+                      date: "Субота, 19:00",
+                      title: "Кіно під відкритим небом",
+                      place: "Парк Слави",
+                    },
+                    {
+                      date: "Неділя, 16:00",
+                      title: "Воркшоп з живопису",
+                      place: "Студія 'Арт'",
+                    },
+                  ].map((fallback) => (
+                    <div
+                      key={fallback.title}
+                      className="flex flex-col justify-between rounded-xl bg-[oklch(0.94_0.02_70)] p-3.5 transition-transform hover:-translate-y-0.5"
+                    >
+                      <div>
+                        <div className="mb-1 text-[11px] font-bold text-[oklch(0.46_0.19_25)]">
+                          {fallback.date}
+                        </div>
+                        <div className="mb-1 line-clamp-1 text-sm font-semibold text-[oklch(0.22_0.05_250)]">
+                          {fallback.title}
+                        </div>
+                        <div className="text-xs text-[oklch(0.42_0.04_250)]">
+                          {fallback.place}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </>
-            )}
+                  ))}
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -7,11 +8,10 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Реєструємо плагін скролу
 gsap.registerPlugin(ScrollTrigger);
 
 export interface Place {
-  id: string;  
+  id: string;
   title: string;
   subtitle?: string;
   description?: string;
@@ -24,8 +24,8 @@ export interface Place {
   lat?: number;
   lng?: number;
   openingHours?: string;
-  phone?: string|any;
-  website?: string|any;
+  phone?: string | any;
+  website?: string | any;
   tags: string[];
 }
 
@@ -33,208 +33,320 @@ export interface PlaceGrid {
   Places: Place[];
 }
 
+/* =========================================
+   КАРТКА МІСЦЯ
+========================================= */
+
 interface PlaceCardProps {
   item: Place;
+  index: number;
+  active: boolean;
+  onActivate: () => void;
 }
 
-{/* Список популярних місць - Окрема картка */}
-export function PlaceCard({ item }: PlaceCardProps) {
+export function PlaceCard({
+  item,
+  index,
+  active,
+  onActivate,
+}: PlaceCardProps) {
   const router = useRouter();
-  const cardRef = useRef<HTMLButtonElement>(null);
-  const { contextSafe } = useGSAP({ scope: cardRef });
-  const [mobileActive, setMobileActive] = useState(false);
-  const observerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (window.innerWidth >= 768) return;
-
-    const element = observerRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setMobileActive(entry.isIntersecting);
-      },
-      {
-        threshold: 0.6,
-      }
-    );
-
-    observer.observe(element);
-
-    return () => observer.disconnect();
-  }, []);
-
-  const handleClick = contextSafe(() => {
-    if (cardRef.current) {
-      cardRef.current.style.pointerEvents = 'none';
-    }
-
-    gsap.to(cardRef.current, {
-      scale: 1,
-      opacity: 0.9,
-      duration: 0.1,
-      ease: "power1.out",
-      force3D: true, // Вмикаємо прискорення GPU для плавного вибухового кліку
-      onComplete: () => {
-        router.push("/site/PlacePage/" + item.id);
-      }
-    });
-  });
-
- return (
-  
-    <button
-      ref={(el) => {
-        cardRef.current = el;
-        observerRef.current = el;
+  return (
+    <article
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") {
+          onActivate();
+        }
       }}
-      onClick={handleClick}
-    className="
-      gsap-card
-      group
-      relative
-      w-full
-      aspect-[3/4]
-      max-h-[500px]
-      overflow-hidden
-      rounded-xl
-      text-left
-      opacity-0
-      border border-white/10
-      bg-black
-      will-change-transform
-    "
-  >
-    {/* Фото */}
-    <Image
-      src={item.images[0]}
-      alt={item.title}
-      fill
-      className="
-        object-cover
-        transition-transform
-        duration-700
-        group-hover:scale-110
-      "
-    />
-
-    {/* Верхній легкий градієнт */}
-    <div className="absolute inset-0 bg-gradient-to-t from-[#071A2EEB] via-transparent to-transparent" />
-
-    {/* Hover градієнт */}
-    <div
       className={`
-        absolute
-        inset-0
-        from-[#071A2EEB]
-        via-[#071A2EEB]/70
-        bg-gradient-to-t
-        to-transparent
-        transition-all
-        duration-500
+        gsap-card
+        group
+        relative
+        min-w-0
+        overflow-hidden
+        rounded-xl
+        border
+        border-white/10
+        bg-black
+        text-left
+        opacity-0
+        will-change-[flex-grow]
+        transition-[flex-grow,height]
+        duration-700
+        ease-[cubic-bezier(0.34,1.3,0.64,1)]
+        motion-reduce:transition-none
+
+        md:h-full
+        md:basis-0
+
         ${
-          mobileActive
-            ? "opacity-100"
-            : "opacity-0 group-hover:opacity-100"
+          active
+            ? "h-[420px] grow-[5]"
+            : "h-20 grow"
         }
       `}
-    />
-
-    {/* Контент */}
-    <div
-      className="
-        absolute
-        bottom-0
-        left-0
-        right-0
-        p-8
-        flex
-        flex-col
-      "
     >
-      <span className="text-lg text-[#86b6e8] uppercase tracking-widest">
-        {item.type}
-      </span>
-
-      <h3 className="mt-2 text-4xl font-bold text-white">
-        {item.title}
-      </h3>
-
-      {item.subtitle && (
-        <p className="mt-2 text-lg line-clamp-2 text-white/70">
-          {item.subtitle}
-        </p>
+      {/* ФОТО */}
+      {item.images?.[0] && (
+        <Image
+          src={item.images[0]}
+          alt={item.title}
+          fill
+          sizes="(min-width: 768px) 60vw, 100vw"
+          className={`
+            object-cover
+            transition-transform
+            duration-[1400ms]
+            ${active ? "scale-100" : "scale-125"}
+          `}
+        />
       )}
 
-      {/* Те що показується тільки при hover */}
+      {/* ОСНОВНИЙ ГРАДІЄНТ */}
+      <div className="
+        absolute
+        inset-0
+        bg-gradient-to-t
+        from-[#071A2EEB]
+        via-transparent
+        to-transparent
+      " />
+
+      {/* ГРАДІЄНТ ПРИ АКТИВАЦІЇ */}
       <div
         className={`
-          overflow-hidden
-          transition-all
+          absolute
+          inset-0
+          bg-gradient-to-t
+          from-[#071A2E]
+          via-[#071A2E]/70
+          to-transparent
+          transition-opacity
           duration-500
           ${
-            mobileActive
-              ? "max-h-60 opacity-100 translate-y-0"
-              : "max-h-0 opacity-0 translate-y-5 group-hover:max-h-60 group-hover:opacity-100 group-hover:translate-y-0"
+            active
+              ? "opacity-100"
+              : "opacity-0"
           }
         `}
-      > 
-      <p className="mt-6 text-white/90 leading-relaxed line-clamp-4 text-lg">
-        {item.description}
-      </p>
+      />
 
-        <div className="mt-6 flex items-center gap-2 text-[#f28f88] font-medium">
-          Детальніше
-          <span className="transition-transform duration-300 group-hover:translate-x-2">
-            →
+      {/* НОМЕР */}
+      <span className="
+        absolute
+        right-4
+        top-3
+        z-10
+        font-bold
+        text-4xl
+        italic
+        text-white/80
+      ">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+
+      {/* ЗГОРНУТА ПАНЕЛЬ */}
+      {/* {!active && (
+        <button
+          type="button"
+          onClick={onActivate}
+          onFocus={onActivate}
+          aria-label={`Відкрити ${item.title}`}
+          className="
+            absolute
+            inset-0
+            z-20
+            flex
+            cursor-pointer
+            items-end
+            justify-start
+            p-5
+            md:items-center
+            md:justify-center
+          "
+        >
+          <span className="
+            truncate
+            font-bold
+            text-lg
+            text-white
+            md:max-h-[380px]
+            md:rotate-180
+            md:[writing-mode:vertical-rl]
+          ">
+            {item.title}
           </span>
-        </div>
+        </button> 
+              )}
+        */}
+
+
+      {/* АКТИВНИЙ КОНТЕНТ */}
+      <div
+        className={`
+          absolute
+          inset-x-0
+          bottom-0
+          z-10
+          flex
+          flex-col
+          p-6
+          md:p-8
+          transition-all
+          ${
+            active
+              ? "visible translate-y-0 opacity-100 delay-200 duration-500"
+              : "invisible translate-y-8 opacity-0 duration-150"
+          }
+        `}
+      >
+        {/* ТИП */}
+        <span className="
+          text-lg
+          uppercase
+          tracking-widest
+          text-[#86b6e8]
+        ">
+          {item.type}
+        </span>
+
+        {/* НАЗВА */}
+        <h3 className="
+          mt-2
+          text-3xl
+          font-bold
+          text-white
+          md:text-4xl
+        ">
+          {item.title}
+        </h3>
+
+        {/* ПІДЗАГОЛОВОК */}
+        {item.subtitle && (
+          <p className="
+            mt-2
+            line-clamp-2
+            text-lg
+            text-white/70
+          ">
+            {item.subtitle}
+          </p>
+        )}
+
+        {/* ОПИС */}
+        {item.description && (
+          <p className="
+            mt-5
+            max-w-xl
+            line-clamp-4
+            text-lg
+            leading-relaxed
+            text-white/90
+          ">
+            {item.description}
+          </p>
+        )}
+
+        {/* ДЕТАЛЬНІШЕ */}
+        <button
+          type="button"
+          onClick={() => router.push(`/site/PlacePage/${item.id}`)}
+          className="
+            mt-6
+            flex
+            w-fit
+            items-center
+            gap-2
+            font-medium
+            text-[#f28f88]
+            transition-all
+            duration-300
+            hover:gap-4
+          "
+        >
+          Детальніше
+          <span>→</span>
+        </button>
       </div>
-    </div>
-  </button>
-);
+    </article>
+  );
 }
 
-{/* Компонент сітки з плавною появою карток по черзі */}
+/* =========================================
+   СІТКА МІСЦЬ
+========================================= */
+
 export default function PopPlaceGrid({ Places }: PlaceGrid) {
   const gridRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
-  useGSAP(() => {
-    // Якщо дані з API ще не прийшли — чекаємо
-    if (!Places || Places.length === 0) return;
+  const items = Places.slice(0, 5);
 
-    const cards = gsap.utils.toArray('.gsap-card');
+  useEffect(() => {
+    if (active >= items.length) {
+      setActive(Math.max(0, items.length - 1));
+    }
+  }, [items.length, active]);
 
-    gsap.fromTo(cards, 
-      { 
-        opacity: 0, 
-        y: 50 
-      }, 
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        stagger: 0.15, // Плавна поява одна за одною
-        ease: "power2.out",
-        force3D: true, // Оптимізація для скролу без мікрофризів
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: "top 85%", 
-          toggleActions: "play none none none" 
+  /* GSAP: ПОЯВА КАРТОК */
+  useGSAP(
+    () => {
+      if (!items.length) return;
+
+      const cards = gsap.utils.toArray(".gsap-card");
+
+      gsap.fromTo(
+        cards,
+        {
+          opacity: 0,
+          y: 50,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: "power3.out",
+          force3D: true,
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
         }
-      }
-    );
-  }, { 
-    scope: gridRef, 
-    dependencies: [Places] // Перезапуск тригерів одразу після завантаження місць
-  });
+      );
+    },
+    {
+      scope: gridRef,
+      dependencies: [Places],
+      revertOnUpdate: true,
+    }
+  );
 
-return (
-  <div ref={gridRef} className="grid grid-cols-1 xl:grid-cols-3 gap-12">
-    {Places.slice(0, 3).map((item, index) => (
-      <PlaceCard key={item.id || index} item={item} />
-    ))}
-  </div>
-);
+  if (!items.length) return null;
+
+  return (
+    <div
+      ref={gridRef}
+      className="
+        flex
+        flex-col
+        gap-3
+        md:h-[520px]
+        md:flex-row
+        md:gap-2
+      "
+    >
+      {items.map((item, index) => (
+        <PlaceCard
+          key={item.id}
+          item={item}
+          index={index}
+          active={active === index}
+          onActivate={() => setActive(index)}
+        />
+      ))}
+    </div>
+  );
 }
