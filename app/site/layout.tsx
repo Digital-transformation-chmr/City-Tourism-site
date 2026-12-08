@@ -5,9 +5,11 @@ import Footer from "../components/UI/footer";
 import PageTransition from "../components/pageTransition";
 import ClickSpark from "@/components/ClickSpark";
 
+
 export default function siteLayout({children,}: Readonly<{children: React.ReactNode;}>){
   return(
     <div className="relative min-h-screen flex flex-col">
+
       <Header/>
       
       {/* ОРЕСУРСОМІСТКИЙ ЕФЕКТ ТОЧОК ІЗ ВАШОГО ПРИКЛАДУ */}
