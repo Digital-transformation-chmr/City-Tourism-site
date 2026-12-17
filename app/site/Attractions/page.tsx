@@ -1,79 +1,73 @@
-'use client';
+import type { Metadata } from "next";
+import { siteConfig } from "../../lib/siteConfig";
+import AttractionsClient from "./AttractionsClient";
 
-import { useState, useEffect, useMemo } from "react";
-import PlacePolaroidGrid, { PolaroidPagination } from "@/app/components/Places/placePolaroidCard";
-import { Place } from "../../components/Places/placeCard";
-import CameraHero from "./Camerahero";
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: "Пам'ятки та цікаві місця Черкас",
+  description:
+    "Каталог пам'яток і цікавих локацій Черкас: парки, набережна, історичні та культурні місця з пошуком по назві або тегу.",
+  keywords: [
+    ...siteConfig.keywords,
+    "пам'ятки Черкаси",
+    "цікаві місця Черкаси",
+    "каталог локацій Черкаси",
+  ],
+  alternates: {
+    canonical: "/site/Attractions",
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: "/site/Attractions",
+    siteName: siteConfig.name,
+    title: `Пам'ятки та цікаві місця Черкас — ${siteConfig.name}`,
+    description:
+      "Обирайте цікаві локації Черкас для прогулянок та подорожей з інтерактивним пошуком і добіркою місць.",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Пам'ятки та локації Черкас",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Пам'ятки Черкас — ${siteConfig.name}`,
+    description:
+      "Цікаві місця та пам'ятки Черкас з пошуком по назві або тегу.",
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
-export default function Attraction() {
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
-
-  const PAGE_SIZE = 9;
-
-  useEffect(() => {
-    const load = async () => {
-      const params = new URLSearchParams();
-      params.append("exclude", "Готель,Кафе,Ресторан");
-
-      if (search.trim()) {
-        params.append("search", search);
-      }
-
-      const res = await fetch(`/api/places?${params.toString()}`);
-      const data = await res.json();
-
-      setPlaces(data);
-      setPage(1);
-    };
-
-    load();
-  }, [search]);
-
-  const totalPages = Math.ceil(places.length / PAGE_SIZE);
-
-  const paginated = useMemo(() => {
-    const start = (page - 1) * PAGE_SIZE;
-    return places.slice(start, start + PAGE_SIZE);
-  }, [places, page]);
+export default function AttractionsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Пам'ятки та цікаві місця Черкас",
+    description:
+      "Каталог пам'яток і туристичних локацій у місті Черкаси.",
+    url: `${siteConfig.url}/site/Attractions`,
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
 
   return (
-    <div className="min-h-screen relative pt-10 md:pt-0">
-      <CameraHero places={places} />
-
-      {/* HERO & SEARCH */}
-      <div className="relative overflow-hidden bg-black/10 " id="Pin-1">
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent)]" />
-
-        <div className="py-20 px-12 flex flex-col items-start">
-          <span className="text-sm tracking-[0.25em] uppercase font-bold text-[var(--accent)] flex items-center gap-3 mb-4">
-            <span className="inline-block w-8 h-px bg-[var(--accent)]" />
-            Каталог
-          </span>
-
-          <h1 className="text-5xl sm:text-6xl font-bold text-[var(--text-light)] leading-tight max-w-xl">
-            Пам'ятки <span className="italic text-[var(--accent)]">міста</span>
-          </h1>
-
-          <p className="mt-4 text-[var(--gray-text)] text-base max-w-md">
-            Відкрийте унікальні місця
-          </p>
-
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Пошук по назві або тегу..."
-            className="mt-6 w-full max-w-md px-4 py-2 bg-black/30 border border-white/10 rounded text-white"
-          />
-        </div>
-      </div>
-
-      <div className="mx-auto px-10 py-12">
-        <PlacePolaroidGrid Places={paginated} />
-
-        <PolaroidPagination page={page} totalPages={totalPages} onChange={setPage} />
-      </div>
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <AttractionsClient />
+    </>
   );
 }

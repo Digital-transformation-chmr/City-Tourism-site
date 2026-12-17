@@ -1,77 +1,73 @@
-'use client'
+import type { Metadata } from "next";
+import { siteConfig } from "../../lib/siteConfig";
+import HotelsClient from "./HotelsClient";
 
-import { useEffect, useMemo, useState } from "react";
-import PopPlaceGrid from "../../components/Places/placeCard";
-import { Place } from "../../components/Places/placeCard";
+export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  title: "Готелі Черкас — де зупинитися під час подорожі",
+  description:
+    "Каталог готелів у Черкасах з пошуком по назві та зручним переглядом варіантів розміщення для туристів і гостей міста.",
+  keywords: [
+    ...siteConfig.keywords,
+    "готелі Черкаси",
+    "де зупинитися в Черкасах",
+    "житло Черкаси",
+    "бронювання готелів Черкаси",
+  ],
+  alternates: {
+    canonical: "/site/Hotels",
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: "/site/Hotels",
+    siteName: siteConfig.name,
+    title: `Готелі Черкас — ${siteConfig.name}`,
+    description:
+      "Підбірка готелів Черкас із миттєвим пошуком за назвою.",
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Готелі Черкас — туристичний путівник",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Готелі Черкас — ${siteConfig.name}`,
+    description:
+      "Каталог готелів у Черкасах із пошуком за назвою.",
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
-export default function Attraction() {
-  const [places, setPlaces] = useState<Place[]>([]);
-  const [search, setSearch] = useState("");
-
-  // 📡 load hotels
-  useEffect(() => {
-    const load = async () => {
-      const res = await fetch("/api/places");
-      const data = await res.json();
-
-      // 🏨 тільки готелі
-      const hotels = data.filter((p: Place) =>
-        p.type.includes("Готель")
-      );
-
-      setPlaces(hotels);
-    };
-
-    load();
-  }, []);
-
-  // 🔎 search by title
-  const filtered = useMemo(() => {
-    if (!search.trim()) return places;
-
-    return places.filter((p) =>
-      p.title.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [places, search]);
+export default function HotelsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Готелі Черкас",
+    description: "Каталог готелів у місті Черкаси.",
+    url: `${siteConfig.url}/site/Hotels`,
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+  };
 
   return (
-    <div className="min-h-screen">
-
-      {/* HERO */}
-      <div className="relative overflow-hidden bg-black/10">
-        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent)] opacity-80" />
-
-        <div className="py-20 px-12 flex flex-col items-start justify-around">
-
-          {/* 🔎 SEARCH */}
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Пошук готелю..."
-            className="mt-6 w-full max-w-md px-4 py-2 bg-black/30 border border-white/10 rounded text-white"
-          />
-
-          <h1 className="text-5xl mt-10 font-bold text-[var(--text-light)] leading-tight max-w-xl">
-            <span className="italic text-[var(--accent)]">
-              Готелі
-            </span>
-          </h1>
-
-        </div>
-      </div>
-
-      {/* GRID */}
-      <div className="mx-2 px-6 sm:px-10 py-8">
-
-        <div className="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
-          <p className="text-[var(--gray-text)] text-sm tracking-wide uppercase">
-            Готелі: {filtered.length}
-          </p>
-        </div>
-
-        <PopPlaceGrid Places={filtered} />
-      </div>
-
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HotelsClient />
+    </>
   );
 }
