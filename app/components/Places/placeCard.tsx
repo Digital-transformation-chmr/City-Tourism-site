@@ -1,5 +1,4 @@
-
-'use client';
+"use client";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -59,6 +58,11 @@ export function PlaceCard({
           onActivate();
         }
       }}
+      onClick={() => {
+        if (!active) {
+          onActivate();
+        }
+      }}
       className={`
         gsap-card
         group
@@ -76,14 +80,15 @@ export function PlaceCard({
         duration-700
         ease-[cubic-bezier(0.34,1.3,0.64,1)]
         motion-reduce:transition-none
+        ${!active ? "cursor-pointer" : ""}
 
         md:h-full
         md:basis-0
 
         ${
           active
-            ? "h-[420px] grow-[5]"
-            : "h-20 grow"
+            ? "h-[440px] grow-[5]"
+            : "h-24 grow"
         }
       `}
     >
@@ -103,86 +108,122 @@ export function PlaceCard({
         />
       )}
 
-      {/* ОСНОВНИЙ ГРАДІЄНТ */}
-      <div className="
-        absolute
-        inset-0
-        bg-gradient-to-t
-        from-[#071A2EEB]
-        via-transparent
-        to-transparent
-      " />
-
-      {/* ГРАДІЄНТ ПРИ АКТИВАЦІЇ */}
+      {/* ЗАТЕМНЕННЯ ЗАКРИТОЇ КАРТКИ */}
       <div
         className={`
           absolute
           inset-0
-          bg-gradient-to-t
-          from-[#071A2E]
-          via-[#071A2E]/70
-          to-transparent
+          bg-[#040c16]/65
+          backdrop-blur-[1px]
           transition-opacity
           duration-500
-          ${
-            active
-              ? "opacity-100"
-              : "opacity-0"
-          }
+          ${active ? "pointer-events-none opacity-0" : "opacity-100"}
         `}
       />
 
+{/* ЗАТЕМНЕННЯ ЗАКРИТОЇ КАРТКИ */}
+      <div
+        className={`
+          pointer-events-none
+          absolute
+          inset-0
+          bg-[#040c16]/15
+          backdrop-blur-[1px]
+          transition-opacity
+          duration-500
+          ${active ? "opacity-0" : "opacity-100"}
+        `}
+      />
+
+      {/* ПЛАВНИЙ РАДІАЛЬНИЙ ГРАДІЄНТ ЗЛІВА ЗНИЗУ БЕЗ ОБРІЗАНИХ КРАЇВ */}
+      <div
+        className={`
+          pointer-events-none
+          absolute
+          bottom-0
+          left-0
+          h-full
+          w-full
+          md:w-[90%]
+          bg-[radial-gradient(ellipse_at_bottom_left,rgba(7,26,46,0.94)_0%,rgba(7,26,46,0.65)_36%,rgba(7,26,46,0.2)_60%,transparent_75%)]
+          transition-opacity
+          duration-500
+          ease-out
+          ${active ? "opacity-100" : "opacity-0"}
+        `}
+      />
       {/* НОМЕР */}
-      <span className="
-        absolute
-        right-4
-        top-3
-        z-10
-        font-bold
-        text-4xl
-        italic
-        text-white/80
-      ">
+      <span
+        className={`
+          pointer-events-none
+          absolute
+          right-4
+          top-3
+          z-10
+          text-4xl
+          font-bold
+          italic
+          transition-colors
+          duration-300
+          ${active ? "text-white/80" : "text-white/45"}
+        `}
+      >
         {String(index + 1).padStart(2, "0")}
       </span>
 
-      {/* ЗГОРНУТА ПАНЕЛЬ */}
-      {/* {!active && (
-        <button
-          type="button"
-          onClick={onActivate}
-          onFocus={onActivate}
-          aria-label={`Відкрити ${item.title}`}
+      {/* ВЕРТИКАЛЬНА НАЗВА У ЗГОРНУТОМУ СТАНІ (ПЛАВНО ЗГАСАЄ ТА ЗМІЩАЄТЬСЯ ВНИЗ-ВЛІВО) */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onActivate();
+        }}
+        onFocus={onActivate}
+        tabIndex={active ? -1 : 0}
+        aria-label={`Відкрити ${item.title}`}
+        className={`
+          absolute
+          inset-0
+          z-20
+          flex
+          cursor-pointer
+          items-center
+          justify-start
+          px-5
+          md:items-end
+          md:justify-center
+          md:pb-10
+          md:px-0
+          transition-all
+          duration-300
+          ${
+            active
+              ? "pointer-events-none -translate-x-4 translate-y-4 opacity-0"
+              : "translate-x-0 translate-y-0 opacity-100"
+          }
+        `}
+      >
+        <span
           className="
-            absolute
-            inset-0
-            z-20
-            flex
-            cursor-pointer
-            items-end
-            justify-start
-            p-5
-            md:items-center
-            md:justify-center
+            max-w-[75%]
+            truncate
+            text-base
+            font-bold
+            tracking-wide
+            text-white/90
+            transition-colors
+            group-hover:text-white
+            md:max-h-[340px]
+            md:max-w-none
+            md:text-lg
+            md:[writing-mode:vertical-rl]
           "
         >
-          <span className="
-            truncate
-            font-bold
-            text-lg
-            text-white
-            md:max-h-[380px]
-            md:rotate-180
-            md:[writing-mode:vertical-rl]
-          ">
-            {item.title}
-          </span>
-        </button> 
-              )}
-        */}
+          {item.title}
+        </span>
+      </button>
 
-
-      {/* АКТИВНИЙ КОНТЕНТ */}
+      {/* ПОВНИЙ ГОРИЗОНТАЛЬНИЙ КОНТЕНТ — ВИЇЖДЖАЄ З НИЖНЬОГО ЛІВОГО КРАЮ */}
       <div
         className={`
           absolute
@@ -193,57 +234,35 @@ export function PlaceCard({
           flex-col
           p-6
           md:p-8
+          origin-bottom-left
           transition-all
           ${
             active
-              ? "visible translate-y-0 opacity-100 delay-200 duration-500"
-              : "invisible translate-y-8 opacity-0 duration-150"
+              ? "visible translate-x-0 translate-y-0 opacity-100 delay-150 duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : "pointer-events-none invisible -translate-x-5 translate-y-7 opacity-0 duration-200 ease-in"
           }
         `}
       >
         {/* ТИП */}
-        <span className="
-          text-lg
-          uppercase
-          tracking-widest
-          text-[#86b6e8]
-        ">
+        <span className="text-sm font-semibold uppercase tracking-widest text-[#86b6e8] md:text-base">
           {item.type}
         </span>
 
-        {/* НАЗВА */}
-        <h3 className="
-          mt-2
-          text-3xl
-          font-bold
-          text-white
-          md:text-4xl
-        ">
+        {/* НАЗВА (ГОРИЗОНТАЛЬНА) */}
+        <h3 className="mt-1.5 text-3xl font-bold text-white md:text-4xl">
           {item.title}
         </h3>
 
         {/* ПІДЗАГОЛОВОК */}
         {item.subtitle && (
-          <p className="
-            mt-2
-            line-clamp-2
-            text-lg
-            text-white/70
-          ">
+          <p className="mt-2 line-clamp-2 text-base text-white/75 md:text-lg">
             {item.subtitle}
           </p>
         )}
 
         {/* ОПИС */}
         {item.description && (
-          <p className="
-            mt-5
-            max-w-xl
-            line-clamp-4
-            text-lg
-            leading-relaxed
-            text-white/90
-          ">
+          <p className="mt-4 max-w-xl line-clamp-4 text-base leading-relaxed text-white/90 md:text-lg">
             {item.description}
           </p>
         )}
@@ -251,11 +270,15 @@ export function PlaceCard({
         {/* ДЕТАЛЬНІШЕ */}
         <button
           type="button"
-          onClick={() => router.push(`/site/PlacePage/${item.id}`)}
+          onClick={(e) => {
+            e.stopPropagation();
+            router.push(`/site/PlacePage/${item.id}`);
+          }}
           className="
             mt-6
             flex
             w-fit
+            cursor-pointer
             items-center
             gap-2
             font-medium
