@@ -7,7 +7,7 @@ import {
 
 import "./globals.css";
 
-import AccessibilityMenu from "./accsesability";
+import AccessibilityMenu from "./accessability";
 import AdminBar from "./admin/components/AdminBar";
 import { cn } from "@/lib/utils";
 

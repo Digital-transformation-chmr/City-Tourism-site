@@ -17,7 +17,8 @@ interface CatalogCardProps {
 
 export function CatalogPlaceCard({ item, index }: CatalogCardProps) {
   return (
-    <article
+    <Link
+      href={`/site/PlacePage/${item.id}`}
       className="
         catalog-gsap-card
         group
@@ -114,8 +115,7 @@ export function CatalogPlaceCard({ item, index }: CatalogCardProps) {
           </p>
         )}
 
-        <Link
-          href={`/site/PlacePage/${item.id}`}
+        <span
           className="
             mt-5
             inline-flex
@@ -131,9 +131,9 @@ export function CatalogPlaceCard({ item, index }: CatalogCardProps) {
         >
           <span>Детальніше</span>
           <span aria-hidden="true">→</span>
-        </Link>
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }
 
