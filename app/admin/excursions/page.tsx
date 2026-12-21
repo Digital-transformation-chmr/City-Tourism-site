@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -65,9 +64,10 @@ const WALKING_ROUTER =
   "https://routing.openstreetmap.de/routed-foot/route/v1/driving/";
 
 const inputClass =
-  "w-full rounded-xl border border-white/10 bg-[#191c21] px-4 py-3 text-[#ede8dc] outline-none transition placeholder:text-[#686d76] focus:border-[#C94B35]";
+  "w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70  py-2.5 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white";
 
-const labelClass = "mb-2 block text-sm font-medium text-[#a5a7ad]";
+const labelClass =
+  "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-black/55";
 
 function generateSlug(value: string) {
   const transliteration: Record<string, string> = {
@@ -566,30 +566,37 @@ export default function AdminExcursionPage({
   };
 
   return (
-    <div className="excursion-admin min-h-screen px-5 py-10 text-[#ede8dc] md:px-10">
-      <div className="mx-auto max-w-7xl space-y-8">
-
+    <div className="excursion-admin min-h-screen bg-[var(--paper-l)] text-[var(--ink)]">
+      <div className="mx-auto max-w-[1440px] space-y-6 px-5 py-7 sm:px-8 lg:px-10">
         {/* HEADER */}
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-4 border-b border-black/10 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C94B35]">
-              Administration / Excursions
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
+              Адміністративна панель
             </p>
 
-            <h1 className="text-4xl font-semibold tracking-tight text-[#ede8dc] md:text-5xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl">
               {excursion.id ? "Редагування екскурсії" : "Нова екскурсія"}
             </h1>
 
-            <p className="mt-3 text-sm text-[#92959c]">
+            <p className="mt-2 text-sm text-black/60 sm:text-base">
               Створення туристичного маршруту містом
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             <button
               type="button"
-              onClick={() => router.push("/admin/excursions")}
-              className="rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3 text-sm text-[#c6c5c0] transition hover:bg-white/[0.07]"
+              onClick={clearDraft}
+              className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2.5 text-sm font-medium text-black/70 transition-colors hover:border-black/25 hover:text-[var(--ink)]"
+            >
+              Очистити чернетку
+            </button>
+
+            <button
+              type="button"
+              onClick={() => router.push("/admin/tableexc")}
+              className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-black/[0.02]"
             >
               До списку
             </button>
@@ -598,7 +605,7 @@ export default function AdminExcursionPage({
               type="button"
               onClick={handleSave}
               disabled={saving}
-              className="rounded-xl bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#dc5b43] disabled:opacity-50"
+              className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {saving
                 ? "Збереження..."
@@ -607,11 +614,11 @@ export default function AdminExcursionPage({
                   : "Створити екскурсію"}
             </button>
           </div>
-        </div>
+        </header>
 
         {/* COVER */}
-        <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#202329]">
-          <div className="relative flex min-h-[320px] items-center justify-center md:min-h-[420px]">
+        <section className="relative overflow-hidden rounded-2xl border border-black/10 bg-[var(--paper-r)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="relative flex min-h-[280px] items-center justify-center md:min-h-[360px]">
             {excursion.coverImage ? (
               <img
                 src={excursion.coverImage}
@@ -619,35 +626,37 @@ export default function AdminExcursionPage({
                 className="absolute inset-0 h-full w-full object-cover"
               />
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white/25">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-black/35">
                 <svg
-                  width="64"
-                  height="64"
+                  width="52"
+                  height="52"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1"
+                  strokeWidth="1.2"
                 >
                   <rect x="3" y="3" width="18" height="18" rx="2" />
                   <circle cx="8.5" cy="8.5" r="1.5" />
                   <path d="m21 15-5-5L5 21" />
                 </svg>
-                <span className="text-sm">Обкладинка екскурсії</span>
+                <span className="text-sm font-medium">
+                  Обкладинка екскурсії
+                </span>
               </div>
             )}
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20" />
 
-            <div className="relative z-10 max-w-3xl px-5 text-center">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.4em] text-white/60">
-                Cherkasy Tourism
+            <div className="relative z-10 max-w-3xl px-6 text-center">
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
+                Туристичний маршрут
               </p>
 
-              <h2 className="text-4xl font-semibold tracking-tight text-white md:text-7xl">
+              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {excursion.title || "Назва екскурсії"}
               </h2>
 
-              <p className="mt-4 text-sm text-white/70 md:text-base">
+              <p className="mt-3 text-sm text-white/80 sm:text-base">
                 {excursion.subtitle || "Підзаголовок"}
               </p>
             </div>
@@ -656,7 +665,7 @@ export default function AdminExcursionPage({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={uploading}
-              className="absolute right-4 top-4 z-20 rounded-xl border border-white/20 bg-black/40 px-4 py-3 text-sm text-white backdrop-blur-md transition hover:bg-black/65 disabled:opacity-50"
+              className="absolute right-4 top-4 z-20 cursor-pointer rounded-xl border border-white/25 bg-black/55 px-4 py-2 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-black/75 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
             >
               {uploading ? "Завантаження..." : "Змінити обкладинку"}
             </button>
@@ -676,8 +685,8 @@ export default function AdminExcursionPage({
         </section>
 
         {/* CONTENT */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <section className="space-y-6 rounded-3xl border border-white/[0.08] bg-[#202329] p-6 lg:col-span-2 md:p-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <section className="space-y-5 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:col-span-2 sm:p-6">
             <div>
               <label className={labelClass}>Назва екскурсії</label>
 
@@ -702,13 +711,13 @@ export default function AdminExcursionPage({
             <div>
               <label className={labelClass}>Slug (URL)</label>
 
-              <div className="flex items-center gap-2">
-                <span className="shrink-0 text-xs text-[#777c85]">
+              <div className="flex items-center gap-2.5">
+                <span className="shrink-0 rounded-xl border border-black/10 bg-[var(--paper-l)] px-3 py-2.5 font-mono text-xs text-black/55">
                   /excursions/
                 </span>
 
                 <input
-                  className={inputClass}
+                  className={`${inputClass} font-mono text-xs sm:text-sm`}
                   placeholder="istorichni-cherkasy"
                   value={excursion.slug}
                   onChange={(e) => {
@@ -723,7 +732,7 @@ export default function AdminExcursionPage({
               <label className={labelClass}>Опис екскурсії</label>
 
               <textarea
-                className={`${inputClass} min-h-[320px] resize-y leading-relaxed`}
+                className={`${inputClass} min-h-[280px] resize-y leading-relaxed`}
                 placeholder="Розкажіть про маршрут, його особливості та цікаві місця..."
                 value={excursion.description}
                 onChange={(e) =>
@@ -734,12 +743,12 @@ export default function AdminExcursionPage({
           </section>
 
           {/* SIDEBAR */}
-          <aside className="space-y-6 rounded-3xl border border-white/[0.08] bg-[#202329] p-6">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#C94B35]">
-                Settings
+          <aside className="space-y-5 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6">
+            <div className="border-b border-black/10 pb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                Налаштування
               </p>
-              <h3 className="mt-2 text-xl font-semibold text-[#ede8dc]">
+              <h3 className="mt-1 text-lg font-bold text-[var(--ink)]">
                 Параметри
               </h3>
             </div>
@@ -748,7 +757,7 @@ export default function AdminExcursionPage({
               <label className={labelClass}>Підзаголовок</label>
 
               <textarea
-                className={`${inputClass} min-h-[100px] resize-y`}
+                className={`${inputClass} min-h-[96px] resize-y`}
                 placeholder="Короткий опис"
                 value={excursion.subtitle}
                 onChange={(e) =>
@@ -761,7 +770,7 @@ export default function AdminExcursionPage({
               <label className={labelClass}>Тривалість (хвилини)</label>
 
               <input
-                className={inputClass}
+                className={`${inputClass} tabular-nums`}
                 type="number"
                 min={1}
                 value={excursion.duration}
@@ -770,7 +779,7 @@ export default function AdminExcursionPage({
                 }
               />
 
-              <p className="mt-2 text-xs text-[#777c85]">
+              <p className="mt-1.5 text-xs tabular-nums text-black/50">
                 {Math.floor(excursion.duration / 60)} год.{" "}
                 {excursion.duration % 60} хв.
               </p>
@@ -780,7 +789,7 @@ export default function AdminExcursionPage({
               <label className={labelClass}>Статус</label>
 
               <select
-                className={inputClass}
+                className={inputClass} 
                 value={excursion.status}
                 onChange={(e) =>
                   updateField("status", e.target.value)
@@ -804,16 +813,16 @@ export default function AdminExcursionPage({
               />
             </div>
 
-            <div className="rounded-2xl border border-[#C94B35]/20 bg-[#C94B35]/[0.07] p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#d77a68]">
+            <div className="rounded-xl border border-black/10 bg-[var(--paper-l)] p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/45">
                 Маршрут
               </p>
 
-              <p className="mt-3 text-4xl font-semibold text-[#ede8dc]">
+              <p className="mt-1.5 text-3xl font-bold tabular-nums text-[var(--ink)]">
                 {excursion.placeIds.length}
               </p>
 
-              <p className="mt-1 text-sm text-[#92959c]">
+              <p className="mt-1 text-xs text-black/55">
                 місць у маршруті
               </p>
             </div>
@@ -821,44 +830,44 @@ export default function AdminExcursionPage({
         </div>
 
         {/* ROUTE BUILDER */}
-        <section className="space-y-6 rounded-3xl border border-white/[0.08] bg-[#202329] p-6 md:p-8">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <section className="space-y-5 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6">
+          <div className="flex flex-col gap-4 border-b border-black/10 pb-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C94B35]">
-                Route builder
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                Маршрутизація
               </p>
 
-              <h2 className="mt-2 text-2xl font-semibold text-[#ede8dc]">
+              <h2 className="mt-1 text-xl font-bold text-[var(--ink)] sm:text-2xl">
                 Маршрут екскурсії
               </h2>
 
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#92959c]">
+              <p className="mt-1.5 max-w-2xl text-sm text-black/60">
                 Вибери місця та розташуй їх у порядку відвідування.
                 Після цього побудуй пішохідний маршрут.
               </p>
             </div>
 
-            <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-[#c6c5c0]">
-              Вибрано:{" "}
-              <span className="font-semibold text-[#ede8dc]">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-black/10 bg-[var(--paper-l)] px-3.5 py-1.5 text-xs font-medium tabular-nums text-black/70 sm:text-sm">
+              <span>Вибрано:</span>
+              <span className="font-bold text-[var(--ink)]">
                 {excursion.placeIds.length}
               </span>
             </div>
           </div>
 
           {/* SELECTED PLACES */}
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {selectedPlaces.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.05] text-2xl text-[#C94B35]">
+              <div className="rounded-xl border border-dashed border-black/15 bg-[var(--paper-l)]/60 p-8 text-center">
+                <div className="mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-xl font-semibold text-[var(--accent)]">
                   +
                 </div>
 
-                <p className="font-medium text-[#c6c5c0]">
+                <p className="text-sm font-semibold text-[var(--ink)]">
                   Маршрут поки порожній
                 </p>
 
-                <p className="mt-1 text-sm text-[#777c85]">
+                <p className="mt-1 text-xs text-black/55 sm:text-sm">
                   Додай місця, які хочеш включити до екскурсії.
                 </p>
               </div>
@@ -866,9 +875,9 @@ export default function AdminExcursionPage({
               selectedPlaces.map((place, index) => (
                 <div
                   key={place.id}
-                  className="group flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-[#252930] p-3 transition hover:border-white/[0.14] md:gap-4 md:p-4"
+                  className="flex items-center gap-3 rounded-xl border border-black/10 bg-[var(--paper-l)]/60 p-3 transition-colors hover:border-black/20 md:gap-4"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C94B35]/15 text-sm font-semibold text-[#e17b68]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white text-xs font-bold tabular-nums text-[var(--ink)]">
                     {String(index + 1).padStart(2, "0")}
                   </div>
 
@@ -876,39 +885,39 @@ export default function AdminExcursionPage({
                     <img
                       src={place.images[0]}
                       alt={place.title}
-                      className="h-14 w-20 shrink-0 rounded-xl object-cover"
+                      className="h-12 w-16 shrink-0 rounded-lg border border-black/10 object-cover sm:h-14 sm:w-20"
                     />
                   ) : (
-                    <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-xl bg-white/[0.04] text-[#555b64]">
-                      <span className="text-xl">⌖</span>
+                    <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-black/35 sm:h-14 sm:w-20">
+                      <span className="text-lg">⌖</span>
                     </div>
                   )}
 
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold text-[#ede8dc] md:text-base">
+                    <h3 className="truncate text-sm font-semibold text-[var(--ink)] sm:text-base">
                       {place.title}
                     </h3>
 
                     {place.address && (
-                      <p className="mt-1 truncate text-xs text-[#92959c]">
+                      <p className="mt-0.5 truncate text-xs text-black/55">
                         {place.address}
                       </p>
                     )}
 
-                    <p className="mt-1 text-[11px] text-[#6f7580]">
+                    <p className="mt-0.5 font-mono text-[11px] tabular-nums text-black/45">
                       {place.lat != null && place.lng != null
                         ? `${place.lat}, ${place.lng}`
                         : "Координати не задані"}
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 gap-1">
+                  <div className="flex shrink-0 gap-1.5">
                     <button
                       type="button"
                       onClick={() => movePlace(index, -1)}
                       disabled={index === 0}
                       title="Перемістити вгору"
-                      className="rounded-lg border border-white/10 px-3 py-2 text-[#c6c5c0] transition hover:bg-white/[0.07] disabled:opacity-20"
+                      className="cursor-pointer rounded-lg border border-black/12 bg-white px-2.5 py-1.5 text-xs font-medium text-black/70 transition-colors hover:bg-black/[0.03] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       ↑
                     </button>
@@ -918,7 +927,7 @@ export default function AdminExcursionPage({
                       onClick={() => movePlace(index, 1)}
                       disabled={index === selectedPlaces.length - 1}
                       title="Перемістити вниз"
-                      className="rounded-lg border border-white/10 px-3 py-2 text-[#c6c5c0] transition hover:bg-white/[0.07] disabled:opacity-20"
+                      className="cursor-pointer rounded-lg border border-black/12 bg-white px-2.5 py-1.5 text-xs font-medium text-black/70 transition-colors hover:bg-black/[0.03] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-30"
                     >
                       ↓
                     </button>
@@ -927,7 +936,7 @@ export default function AdminExcursionPage({
                       type="button"
                       onClick={() => togglePlace(place.id)}
                       title="Видалити з маршруту"
-                      className="rounded-lg border border-red-500/15 px-3 py-2 text-red-400 transition hover:bg-red-500/10"
+                      className="cursor-pointer rounded-lg border border-red-500/25 bg-red-500/[0.05] px-2.5 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-500/10"
                     >
                       ×
                     </button>
@@ -938,34 +947,34 @@ export default function AdminExcursionPage({
           </div>
 
           {/* PLACE SELECTOR */}
-          <div className="border-t border-white/[0.08] pt-6">
+          <div className="border-t border-black/10 pt-4">
             <button
               type="button"
               onClick={openPlaceModal}
-              className="group flex w-full items-center justify-between rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-5 transition hover:border-[#C94B35]/50 hover:bg-[#C94B35]/[0.04]"
+              className="group flex w-full cursor-pointer items-center justify-between rounded-xl border border-dashed border-black/15 bg-[var(--paper-l)]/60 p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--paper-l)]"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#C94B35]/15 text-2xl text-[#d96c57]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white text-xl font-semibold text-[var(--accent)]">
                   +
                 </div>
 
                 <div className="text-left">
-                  <p className="font-semibold text-[#ede8dc]">
+                  <p className="text-sm font-semibold text-[var(--ink)]">
                     Вибрати місця маршруту
                   </p>
 
-                  <p className="mt-1 text-sm text-[#92959c]">
+                  <p className="mt-0.5 text-xs text-black/55 sm:text-sm">
                     Обери місця, які увійдуть до екскурсії
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-[#c6c5c0]">
+              <div className="flex items-center gap-2.5">
+                <span className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium tabular-nums text-black/70">
                   {excursion.placeIds.length} вибрано
                 </span>
 
-                <span className="text-xl text-[#92959c] transition group-hover:translate-x-1 group-hover:text-[#C94B35]">
+                <span className="text-base text-black/45 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]">
                   →
                 </span>
               </div>
@@ -973,17 +982,17 @@ export default function AdminExcursionPage({
           </div>
 
           {/* ROUTE GENERATION */}
-          <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[#191c21] p-5 md:p-6">
+          <div className="space-y-4 rounded-xl border border-black/10 bg-[var(--paper-l)]/70 p-4 sm:p-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C94B35]/15 text-[#d96c57]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-white text-[var(--accent)]">
                     <svg
-                      className="h-5 w-5"
+                      className="h-4 w-4"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth="1.6"
+                      strokeWidth="1.8"
                     >
                       <circle cx="6" cy="18" r="2" />
                       <circle cx="18" cy="6" r="2" />
@@ -992,17 +1001,17 @@ export default function AdminExcursionPage({
                   </div>
 
                   <div>
-                    <h3 className="font-semibold text-[#ede8dc]">
+                    <h3 className="text-sm font-bold text-[var(--ink)] sm:text-base">
                       Пішохідна маршрутизація
                     </h3>
 
-                    <p className="mt-1 text-xs text-[#777c85]">
+                    <p className="text-xs text-black/50">
                       OSRM · Walking profile
                     </p>
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm text-[#92959c]">
+                <p className="mt-2.5 text-sm text-black/60">
                   Розрахунок шляху між вибраними місцями.
                 </p>
               </div>
@@ -1011,7 +1020,7 @@ export default function AdminExcursionPage({
                 type="button"
                 onClick={buildWalkingRoute}
                 disabled={buildingRoute || excursion.placeIds.length < 2}
-                className="rounded-xl bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#dc5b43] disabled:cursor-not-allowed disabled:opacity-40"
+                className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {buildingRoute
                   ? "Будуємо маршрут..."
@@ -1022,13 +1031,13 @@ export default function AdminExcursionPage({
             </div>
 
             {routeError && (
-              <div className="rounded-xl border border-red-500/20 bg-red-500/[0.07] p-4 text-sm text-red-300">
+              <div className="rounded-xl border border-red-500/25 bg-red-500/[0.07] px-4 py-3 text-sm text-red-800">
                 {routeError}
               </div>
             )}
 
             {routeMessage && (
-              <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4 text-sm text-emerald-300">
+              <div className="rounded-xl border border-green-500/25 bg-green-500/[0.07] px-4 py-3 text-sm tabular-nums text-green-800">
                 {routeMessage}
               </div>
             )}
@@ -1036,16 +1045,16 @@ export default function AdminExcursionPage({
             {excursion.path && (
               <div className="space-y-3">
                 {isRouteOutdated ? (
-                  <div className="rounded-xl border border-amber-500/20 bg-amber-500/[0.07] p-4 text-sm leading-relaxed text-amber-200">
+                  <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/[0.08] px-4 py-3 text-sm leading-relaxed text-yellow-900">
                     Порядок або склад місць змінився. Перебудуй маршрут перед
                     збереженням, щоб геометрія відповідала новому списку.
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-white/[0.07] bg-[#252930] p-5">
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                  <div className="rounded-xl border border-black/10 bg-white p-4 sm:p-5">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <div>
-                        <p className="text-xs text-[#92959c]">Відстань</p>
-                        <p className="mt-2 text-2xl font-semibold text-[#ede8dc]">
+                        <p className="text-xs text-black/50">Відстань</p>
+                        <p className="mt-1 text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">
                           {formatDistance(
                             excursion.path.properties.distance
                           )}
@@ -1053,10 +1062,10 @@ export default function AdminExcursionPage({
                       </div>
 
                       <div>
-                        <p className="text-xs text-[#92959c]">
+                        <p className="text-xs text-black/50">
                           Орієнтовний час пішки
                         </p>
-                        <p className="mt-2 text-2xl font-semibold text-[#ede8dc]">
+                        <p className="mt-1 text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">
                           {formatDuration(
                             excursion.path.properties.duration
                           )}
@@ -1064,17 +1073,17 @@ export default function AdminExcursionPage({
                       </div>
 
                       <div>
-                        <p className="text-xs text-[#92959c]">
+                        <p className="text-xs text-black/50">
                           Точок геометрії
                         </p>
-                        <p className="mt-2 text-2xl font-semibold text-[#ede8dc]">
+                        <p className="mt-1 text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">
                           {excursion.path.geometry.coordinates.length}
                         </p>
                       </div>
                     </div>
 
                     {excursion.routeUpdatedAt && (
-                      <p className="mt-5 border-t border-white/[0.07] pt-4 text-xs text-[#777c85]">
+                      <p className="mt-4 border-t border-black/10 pt-3 text-xs tabular-nums text-black/50">
                         Побудовано:{" "}
                         {new Date(excursion.routeUpdatedAt).toLocaleString(
                           "uk-UA"
@@ -1087,7 +1096,7 @@ export default function AdminExcursionPage({
             )}
 
             {!excursion.path && (
-              <p className="text-xs leading-relaxed text-[#777c85]">
+              <p className="text-xs leading-relaxed text-black/50">
                 Маршрут ще не побудований. Після побудови його геометрія буде
                 збережена разом з екскурсією.
               </p>
@@ -1096,12 +1105,20 @@ export default function AdminExcursionPage({
         </section>
 
         {/* FOOTER ACTIONS */}
-        <div className="flex flex-wrap justify-center gap-3 border-t border-white/[0.08] pt-8 pb-10">
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-black/10 pt-6 pb-8">
+          <button
+            type="button"
+            onClick={clearDraft}
+            className="cursor-pointer rounded-xl border border-red-500/25 bg-red-500/[0.05] px-5 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-500/10"
+          >
+            Очистити чернетку
+          </button>
+
           <button
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="rounded-xl bg-[#C94B35] px-10 py-4 text-sm font-semibold text-white transition hover:bg-[#dc5b43] disabled:opacity-50"
+            className="cursor-pointer rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving
               ? "Збереження..."
@@ -1109,40 +1126,32 @@ export default function AdminExcursionPage({
                 ? "Оновити екскурсію"
                 : "Створити екскурсію"}
           </button>
-
-          <button
-            type="button"
-            onClick={clearDraft}
-            className="rounded-xl border border-red-500/20 bg-red-500/[0.05] px-8 py-4 text-sm text-red-400 transition hover:bg-red-500/[0.12]"
-          >
-            Очистити чернетку
-          </button>
         </div>
       </div>
 
       {/* PLACE SELECTION MODAL */}
       {isPlaceModalOpen && (
         <div
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px] sm:p-6"
           onClick={() => setIsPlaceModalOpen(false)}
         >
           <div
-            className="relative flex w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#202329] shadow-2xl"
+            className="relative flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/12 bg-[var(--paper-l)] shadow-xl"
             style={{ height: "min(850px, 90vh)" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="border-b border-white/[0.08] bg-[#202329] p-6 md:p-8">
+            <div className="border-b border-black/10 bg-white p-5 md:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C94B35]">
-                    Route builder
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                    Маршрутизація
                   </p>
 
-                  <h2 className="mt-2 text-2xl font-semibold text-[#ede8dc] md:text-3xl">
+                  <h2 className="mt-1 text-xl font-bold text-[var(--ink)] sm:text-2xl">
                     Вибір місць
                   </h2>
 
-                  <p className="mt-2 text-sm text-[#92959c]">
+                  <p className="mt-1 text-sm text-black/60">
                     Вибери місця для майбутнього маршруту
                   </p>
                 </div>
@@ -1151,19 +1160,19 @@ export default function AdminExcursionPage({
                   type="button"
                   onClick={() => setIsPlaceModalOpen(false)}
                   aria-label="Закрити"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-xl text-[#92959c] transition hover:bg-white/[0.07] hover:text-white"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-lg text-black/60 transition-colors hover:bg-black/[0.04] hover:text-[var(--ink)]"
                 >
                   ×
                 </button>
               </div>
 
-              <div className="relative mt-6">
+              <div className="relative mt-4">
                 <svg
-                  className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#777c85]"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/40"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="1.8"
                 >
                   <circle cx="11" cy="11" r="7" />
                   <path d="m16 16 4 4" />
@@ -1175,35 +1184,35 @@ export default function AdminExcursionPage({
                   value={placeSearch}
                   onChange={(e) => setPlaceSearch(e.target.value)}
                   placeholder="Пошук місця..."
-                  className="w-full rounded-xl border border-white/10 bg-[#191c21] py-4 pl-12 pr-4 text-[#ede8dc] outline-none transition placeholder:text-[#686d76] focus:border-[#C94B35]"
+                  className="w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70 py-2.5 pl-10 pr-4 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white"
                 />
               </div>
 
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-sm text-[#92959c]">
+              <div className="mt-3.5 flex items-center justify-between text-xs tabular-nums sm:text-sm">
+                <span className="text-black/55">
                   Доступно місць: {filteredPlaces.length}
                 </span>
 
-                <span className="text-sm text-[#ede8dc]">
+                <span className="font-medium text-[var(--ink)]">
                   Вибрано:{" "}
-                  <span className="font-semibold text-[#d96c57]">
+                  <span className="font-bold text-[var(--accent)]">
                     {tempPlaceIds.length}
                   </span>
                 </span>
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-[#191c21] p-6 md:p-8">
+            <div className="flex-1 overflow-y-auto bg-[var(--paper-l)] p-5 md:p-6">
               {placesLoading ? (
-                <div className="flex h-full items-center justify-center text-sm text-[#92959c]">
+                <div className="flex h-full items-center justify-center text-sm text-black/55">
                   Завантаження місць...
                 </div>
               ) : filteredPlaces.length === 0 ? (
-                <div className="flex h-full items-center justify-center text-sm text-[#92959c]">
+                <div className="flex h-full items-center justify-center text-sm text-black/55">
                   Місць не знайдено
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {filteredPlaces.map((place) => {
                     const selected = tempPlaceIds.includes(place.id);
 
@@ -1213,26 +1222,26 @@ export default function AdminExcursionPage({
                         type="button"
                         onClick={() => toggleTempPlace(place.id)}
                         aria-pressed={selected}
-                        className={`group relative aspect-square overflow-hidden rounded-2xl border transition-all duration-200 ${
+                        className={`group relative aspect-square cursor-pointer overflow-hidden rounded-2xl border bg-white transition-all duration-150 ${
                           selected
-                            ? "border-[#C94B35] ring-2 ring-[#C94B35]/30"
-                            : "border-white/10 hover:border-white/30"
+                            ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/25"
+                            : "border-black/10 hover:border-black/25"
                         }`}
                       >
                         {place.images?.[0] ? (
                           <img
                             src={place.images[0]}
                             alt={place.title}
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex items-center justify-center bg-[#252930]">
+                          <div className="absolute inset-0 flex items-center justify-center bg-[var(--paper-r)]">
                             <svg
-                              className="h-10 w-10 text-white/20"
+                              className="h-9 w-9 text-black/25"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
-                              strokeWidth="1"
+                              strokeWidth="1.2"
                             >
                               <rect x="3" y="3" width="18" height="18" rx="2" />
                               <circle cx="8.5" cy="8.5" r="1.5" />
@@ -1241,30 +1250,24 @@ export default function AdminExcursionPage({
                           </div>
                         )}
 
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10 transition ${
-                            selected
-                              ? "from-black/95"
-                              : "group-hover:from-black/95"
-                          }`}
-                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/5" />
 
                         <div className="absolute inset-x-0 bottom-0 p-3 text-left">
-                          <p className="line-clamp-2 text-sm font-medium leading-snug text-white md:text-base">
+                          <p className="line-clamp-2 text-xs font-semibold leading-snug text-white sm:text-sm">
                             {place.title}
                           </p>
                         </div>
 
                         <div
-                          className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
+                          className={`absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full border transition ${
                             selected
-                              ? "border-[#C94B35] bg-[#C94B35] text-white"
-                              : "border-white/50 bg-black/30 text-transparent"
+                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                              : "border-white/70 bg-black/35 text-transparent"
                           }`}
                         >
                           {selected && (
                             <svg
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
@@ -1281,22 +1284,22 @@ export default function AdminExcursionPage({
               )}
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[#202329] p-5 md:flex-row md:items-center md:justify-between md:px-8">
+            <div className="flex flex-col gap-3 border-t border-black/10 bg-white p-4 md:flex-row md:items-center md:justify-between md:px-6">
               <div>
-                <p className="text-sm font-semibold text-[#ede8dc]">
+                <p className="text-sm font-semibold tabular-nums text-[var(--ink)]">
                   {tempPlaceIds.length} місць вибрано
                 </p>
 
-                <p className="mt-1 text-xs text-[#777c85]">
+                <p className="mt-0.5 text-xs text-black/50">
                   Порядок відвідування можна змінити після підтвердження
                 </p>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsPlaceModalOpen(false)}
-                  className="rounded-xl border border-white/10 px-5 py-3 text-sm text-[#c6c5c0] transition hover:bg-white/[0.06]"
+                  className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2 text-sm font-medium text-black/75 transition-colors hover:bg-black/[0.04]"
                 >
                   Скасувати
                 </button>
@@ -1304,7 +1307,7 @@ export default function AdminExcursionPage({
                 <button
                   type="button"
                   onClick={confirmPlaceSelection}
-                  className="rounded-xl bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#dc5b43]"
+                  className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110"
                 >
                   Підтвердити вибір
                 </button>
@@ -1315,27 +1318,9 @@ export default function AdminExcursionPage({
       )}
 
       <style jsx global>{`
-        .excursion-admin {
-          --admin-bg: #17191d;
-          --admin-panel: #202329;
-          --admin-panel-soft: #252930;
-          --admin-border: rgba(237, 232, 220, 0.09);
-          --admin-text: #ede8dc;
-          --admin-muted: #92959c;
-          --admin-accent: #c94b35;
-
-          background:
-            radial-gradient(
-              ellipse at 50% 0%,
-              rgba(201, 75, 53, 0.055),
-              transparent 48%
-            ),
-            var(--admin-bg);
-        }
-
         .excursion-admin * {
           scrollbar-width: thin;
-          scrollbar-color: #454950 transparent;
+          scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
         }
 
         .excursion-admin *::-webkit-scrollbar {
@@ -1344,25 +1329,12 @@ export default function AdminExcursionPage({
         }
 
         .excursion-admin *::-webkit-scrollbar-thumb {
-          background: #454950;
-          border-radius: 10px;
-        }
-
-        .excursion-admin input:focus,
-        .excursion-admin textarea:focus,
-        .excursion-admin select:focus {
-          box-shadow: 0 0 0 3px rgba(201, 75, 53, 0.09);
+          background: rgba(0, 0, 0, 0.2);
+          border-radius: 9999px;
         }
 
         .excursion-admin button {
           -webkit-tap-highlight-color: transparent;
-        }
-
-        @media (max-width: 640px) {
-          .excursion-admin {
-            padding-left: 14px;
-            padding-right: 14px;
-          }
         }
       `}</style>
     </div>

@@ -2,7 +2,7 @@
 "use client";
 
 import RotatingText from "@/components/RotatingText";
-import Marquee from "../components/UI/Marquee";
+import Marquee from "../components/UI/marquee";
 import { FaDiamond } from "react-icons/fa6";
 
 import React, {

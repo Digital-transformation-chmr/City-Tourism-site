@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -255,32 +254,32 @@ export default function UsersPage() {
   }
 
   return (
-    <main className="min-h-screen px-5 py-10 md:px-10">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen bg-[var(--paper-l)] text-[var(--ink)]">
+      <div className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 lg:px-10">
         {/* Заголовок */}
-        <div className="mb-8">
-          <p className="text-sm text-neutral-500">
+        <header className="mb-7 border-b border-black/10 pb-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
             Адміністративна панель
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl">
             Користувачі
           </h1>
 
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-2 text-sm text-black/60 sm:text-base">
             Список облікових записів та керування доступом.
           </p>
-        </div>
+        </header>
 
         {/* Повідомлення про успіх */}
         {message && (
-          <div className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-700">
+          <div className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-800">
             <p>{message}</p>
 
             <button
               type="button"
               onClick={() => setMessage("")}
-              className="shrink-0 text-lg leading-none"
+              className="shrink-0 cursor-pointer rounded-lg px-1.5 text-lg leading-none text-green-800/75 transition hover:bg-green-500/10 hover:text-green-950"
               aria-label="Закрити повідомлення"
             >
               ×
@@ -292,14 +291,14 @@ export default function UsersPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600"
+            className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-800"
           >
             <p>{error}</p>
 
             <button
               type="button"
               onClick={() => setError("")}
-              className="shrink-0 text-lg leading-none"
+              className="shrink-0 cursor-pointer rounded-lg px-1.5 text-lg leading-none text-red-800/75 transition hover:bg-red-500/10 hover:text-red-950"
               aria-label="Закрити повідомлення про помилку"
             >
               ×
@@ -308,17 +307,19 @@ export default function UsersPage() {
         )}
 
         {/* Список користувачів */}
-        <div className="overflow-hidden rounded-2xl border border-neutral-200">
-          <div className="flex flex-col gap-4 border-b border-neutral-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <section className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex flex-col gap-4 border-b border-black/10 bg-[var(--paper-l)]/50 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-medium">Усі користувачі</h2>
+              <h2 className="text-base font-bold text-[var(--ink)] sm:text-lg">
+                Усі користувачі
+              </h2>
 
-              <p className="mt-1 text-sm text-neutral-500">
+              <p className="mt-0.5 text-xs tabular-nums text-black/55 sm:text-sm">
                 Кількість: {users.length}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -330,7 +331,7 @@ export default function UsersPage() {
                   setCopied(false);
                   setShowInviteModal(true);
                 }}
-                className="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700"
+                className="cursor-pointer rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110"
               >
                 + Додати користувача
               </button>
@@ -339,7 +340,7 @@ export default function UsersPage() {
                 type="button"
                 onClick={() => void loadUsers()}
                 disabled={loading}
-                className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm transition hover:bg-neutral-100 disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-black/[0.02] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? "Оновлення..." : "Оновити"}
               </button>
@@ -347,34 +348,36 @@ export default function UsersPage() {
           </div>
 
           {loading ? (
-            <p className="p-8 text-center text-sm text-neutral-500">
+            <p className="p-8 text-center text-sm text-black/55">
               Завантаження користувачів...
             </p>
           ) : users.length === 0 ? (
             <div className="p-10 text-center">
-              <p className="font-medium">
+              <p className="text-sm font-semibold text-[var(--ink)]">
                 Користувачів поки немає
               </p>
 
-              <p className="mt-2 text-sm text-neutral-500">
+              <p className="mt-1.5 text-sm text-black/55">
                 Натисніть «Додати користувача», щоб створити запрошення.
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-neutral-200">
+            <div className="divide-y divide-black/10">
               {users.map((user) => (
                 <div
                   key={user.email}
-                  className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between"
+                  className="flex flex-col gap-4 p-5 transition-colors hover:bg-[var(--paper-l)]/55 md:flex-row md:items-center md:justify-between"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-medium">{user.name}</h3>
+                    <h3 className="text-sm font-semibold text-[var(--ink)] sm:text-base">
+                      {user.name}
+                    </h3>
 
-                    <p className="mt-1 break-all text-sm text-neutral-500">
+                    <p className="mt-0.5 break-all text-sm text-black/60">
                       {user.email}
                     </p>
 
-                    <p className="mt-2 text-sm text-neutral-500">
+                    <p className="mt-1.5 text-xs tabular-nums text-black/50 sm:text-sm">
                       {user.firstLoginAt
                         ? `Перший вхід: ${new Date(
                             user.firstLoginAt
@@ -383,12 +386,12 @@ export default function UsersPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                      className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium ${
                         user.active
-                          ? "bg-green-500/10 text-green-700"
-                          : "bg-neutral-500/10 text-neutral-500"
+                          ? "border-green-500/30 bg-green-500/10 text-green-800"
+                          : "border-black/10 bg-black/[0.04] text-black/60"
                       }`}
                     >
                       {user.active ? "Активний" : "Неактивний"}
@@ -397,7 +400,7 @@ export default function UsersPage() {
                     <button
                       type="button"
                       onClick={() => openResetModal(user)}
-                      className="rounded-lg border border-neutral-200 px-4 py-2 text-sm transition hover:bg-neutral-100"
+                      className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-[var(--paper-l)]"
                     >
                       Скинути пароль
                     </button>
@@ -406,13 +409,13 @@ export default function UsersPage() {
               ))}
             </div>
           )}
-        </div>
+        </section>
       </div>
 
       {/* Модальне вікно створення запрошення */}
       {showInviteModal && (
         <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               closeInviteModal();
@@ -423,18 +426,18 @@ export default function UsersPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="invite-dialog-title"
-            className="my-auto w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-6 text-neutral-900 shadow-2xl sm:p-7"
+            className="my-auto w-full max-w-lg rounded-2xl border border-black/12 bg-white p-6 text-[var(--ink)] shadow-xl sm:p-7"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
               <div>
                 <h2
                   id="invite-dialog-title"
-                  className="text-xl font-semibold"
+                  className="text-xl font-bold tracking-tight"
                 >
                   Додати користувача
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-neutral-500">
+                <p className="mt-1.5 text-sm leading-6 text-black/60">
                   Введіть email нового адміністратора. Посилання діятиме
                   протягом 4 днів.
                 </p>
@@ -444,17 +447,17 @@ export default function UsersPage() {
                 type="button"
                 onClick={closeInviteModal}
                 disabled={creatingInvite}
-                className="rounded-lg px-2 py-1 text-2xl leading-none text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-lg leading-none text-black/60 transition hover:bg-black/[0.04] hover:text-[var(--ink)] disabled:opacity-50"
                 aria-label="Закрити"
               >
                 ×
               </button>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-5">
               <label
                 htmlFor="invite-email"
-                className="mb-2 block text-sm font-medium"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-black/55"
               >
                 Email користувача
               </label>
@@ -468,17 +471,17 @@ export default function UsersPage() {
                 onChange={(event) => setInviteEmail(event.target.value)}
                 disabled={creatingInvite || Boolean(inviteUrl)}
                 placeholder="name@example.com"
-                className="w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-neutral-400 focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200 disabled:bg-neutral-100"
+                className="w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70 px-4 py-2.5 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white disabled:bg-black/[0.04]"
               />
             </div>
 
             {!inviteUrl ? (
-              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={closeInviteModal}
                   disabled={creatingInvite}
-                  className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm transition hover:bg-neutral-100 disabled:opacity-50"
+                  className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2.5 text-sm font-medium text-black/75 transition hover:bg-black/[0.04] disabled:opacity-50"
                 >
                   Скасувати
                 </button>
@@ -487,7 +490,7 @@ export default function UsersPage() {
                   type="button"
                   onClick={() => void createInvite()}
                   disabled={creatingInvite || !inviteEmail.trim()}
-                  className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {creatingInvite
                     ? "Створення..."
@@ -495,13 +498,13 @@ export default function UsersPage() {
                 </button>
               </div>
             ) : (
-              <div className="mt-6">
-                <div className="rounded-xl border border-green-500/30 bg-green-500/5 p-4">
-                  <p className="text-sm font-medium text-green-800">
+              <div className="mt-5">
+                <div className="rounded-xl border border-green-500/30 bg-green-500/[0.07] p-4">
+                  <p className="text-sm font-semibold text-green-800">
                     Запрошення створено
                   </p>
 
-                  <p className="mt-1 text-sm leading-5 text-neutral-600">
+                  <p className="mt-1 text-sm leading-5 text-black/65">
                     Скопіюйте посилання та надішліть його користувачу.
                     Обліковий запис буде створено після реєстрації.
                   </p>
@@ -509,7 +512,7 @@ export default function UsersPage() {
 
                 <label
                   htmlFor="invite-url"
-                  className="mb-2 mt-5 block text-sm font-medium"
+                  className="mb-1.5 mt-4 block text-xs font-semibold uppercase tracking-[0.1em] text-black/55"
                 >
                   Посилання для реєстрації
                 </label>
@@ -520,21 +523,21 @@ export default function UsersPage() {
                   rows={4}
                   value={inviteUrl}
                   onFocus={(event) => event.currentTarget.select()}
-                  className="w-full resize-y break-all rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm leading-6 outline-none"
+                  className="w-full resize-y break-all rounded-xl border border-black/12 bg-[var(--paper-l)]/70 p-3 text-sm leading-6 text-[var(--ink)] outline-none"
                 />
 
                 {inviteExpiresAt && (
-                  <p className="mt-2 text-xs text-neutral-500">
+                  <p className="mt-2 text-xs tabular-nums text-black/50">
                     Дійсне до:{" "}
                     {new Date(inviteExpiresAt).toLocaleString("uk-UA")}
                   </p>
                 )}
 
-                <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={closeInviteModal}
-                    className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm transition hover:bg-neutral-100"
+                    className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2.5 text-sm font-medium text-black/75 transition hover:bg-black/[0.04]"
                   >
                     Готово
                   </button>
@@ -542,7 +545,7 @@ export default function UsersPage() {
                   <button
                     type="button"
                     onClick={() => void copyInviteUrl()}
-                    className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700"
+                    className="cursor-pointer rounded-xl bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
                   >
                     {copied
                       ? "Скопійовано ✓"
@@ -558,7 +561,7 @@ export default function UsersPage() {
       {/* Модальне вікно скидання пароля */}
       {selectedUser && (
         <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-black/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !sending) {
               closeResetModal();
@@ -569,22 +572,22 @@ export default function UsersPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="reset-dialog-title"
-            className="my-auto w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-6 text-neutral-900 shadow-2xl"
+            className="my-auto w-full max-w-lg rounded-2xl border border-black/12 bg-white p-6 text-[var(--ink)] shadow-xl sm:p-7"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 border-b border-black/10 pb-4">
               <div>
                 <h2
                   id="reset-dialog-title"
-                  className="text-xl font-semibold"
+                  className="text-xl font-bold tracking-tight"
                 >
                   {resetUrl
                     ? "Посилання для скидання пароля"
                     : "Скинути пароль?"}
                 </h2>
 
-                <p className="mt-3 text-sm leading-6 text-neutral-600">
+                <p className="mt-2 text-sm leading-6 text-black/65">
                   Користувач:{" "}
-                  <strong className="break-all">
+                  <strong className="break-all text-[var(--ink)]">
                     {selectedUser.email}
                   </strong>
                 </p>
@@ -594,7 +597,7 @@ export default function UsersPage() {
                 type="button"
                 disabled={sending}
                 onClick={closeResetModal}
-                className="rounded-lg px-2 py-1 text-2xl leading-none text-neutral-400 hover:bg-neutral-100 hover:text-neutral-900 disabled:opacity-50"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-lg leading-none text-black/60 transition hover:bg-black/[0.04] hover:text-[var(--ink)] disabled:opacity-50"
                 aria-label="Закрити"
               >
                 ×
@@ -603,18 +606,18 @@ export default function UsersPage() {
 
             {!resetUrl ? (
               <>
-                <p className="mt-4 text-sm leading-6 text-neutral-500">
+                <p className="mt-4 text-sm leading-6 text-black/60">
                   Створити одноразове посилання для встановлення нового
                   пароля. Після створення його можна буде скопіювати та
                   передати користувачу вручну.
                 </p>
 
-                <div className="mt-6 flex justify-end gap-3">
+                <div className="mt-6 flex justify-end gap-2.5">
                   <button
                     type="button"
                     disabled={sending}
                     onClick={closeResetModal}
-                    className="rounded-lg border border-neutral-200 px-4 py-2 text-sm disabled:opacity-50"
+                    className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2.5 text-sm font-medium text-black/75 transition hover:bg-black/[0.04] disabled:opacity-50"
                   >
                     Скасувати
                   </button>
@@ -623,7 +626,7 @@ export default function UsersPage() {
                     type="button"
                     disabled={sending}
                     onClick={() => void sendResetLink()}
-                    className="rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white transition hover:bg-neutral-700 disabled:opacity-50"
+                    className="cursor-pointer rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:opacity-50"
                   >
                     {sending ? "Створення..." : "Створити посилання"}
                   </button>
@@ -631,19 +634,19 @@ export default function UsersPage() {
               </>
             ) : (
               <>
-                <div className="mt-5 rounded-xl border border-green-500/30 bg-green-500/5 p-4">
-                  <p className="text-sm font-medium text-green-800">
+                <div className="mt-5 rounded-xl border border-green-500/30 bg-green-500/[0.07] p-4">
+                  <p className="text-sm font-semibold text-green-800">
                     Посилання отримано
                   </p>
 
-                  <p className="mt-1 text-sm leading-5 text-neutral-600">
+                  <p className="mt-1 text-sm leading-5 text-black/65">
                     Скопіюй посилання та передай його користувачу.
                   </p>
                 </div>
 
                 <label
                   htmlFor="reset-url"
-                  className="mb-2 mt-5 block text-sm font-medium"
+                  className="mb-1.5 mt-4 block text-xs font-semibold uppercase tracking-[0.1em] text-black/55"
                 >
                   Посилання для скидання пароля
                 </label>
@@ -654,14 +657,14 @@ export default function UsersPage() {
                   rows={4}
                   value={resetUrl}
                   onFocus={(event) => event.currentTarget.select()}
-                  className="w-full resize-y break-all rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm leading-6 outline-none"
+                  className="w-full resize-y break-all rounded-xl border border-black/12 bg-[var(--paper-l)]/70 p-3 text-sm leading-6 text-[var(--ink)] outline-none"
                 />
 
-                <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={closeResetModal}
-                    className="rounded-lg border border-neutral-200 px-4 py-2.5 text-sm hover:bg-neutral-100"
+                    className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2.5 text-sm font-medium text-black/75 transition hover:bg-black/[0.04]"
                   >
                     Готово
                   </button>
@@ -669,7 +672,7 @@ export default function UsersPage() {
                   <button
                     type="button"
                     onClick={() => void copyResetUrl()}
-                    className="rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-700"
+                    className="cursor-pointer rounded-xl bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
                   >
                     {resetCopied
                       ? "Скопійовано ✓"

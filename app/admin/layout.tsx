@@ -87,7 +87,6 @@ export default async function AdminLayout({
       <main className="w-full">
         {children}
 
-        <LogoutButton />
       </main>
     </div>
   );

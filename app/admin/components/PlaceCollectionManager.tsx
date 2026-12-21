@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -183,21 +182,20 @@ export default function PlaceCollectionManager({
   };
 
   return (
-    <div className="collection-admin min-h-screen px-5 py-10 text-[#ede8dc] md:px-10">
-      <div className="mx-auto max-w-7xl space-y-9">
-
+    <div className="collection-admin min-h-screen bg-[var(--paper-l)] text-[var(--ink)]">
+      <div className="mx-auto max-w-[1440px] space-y-6 px-5 py-7 sm:px-8 lg:px-10">
         {/* HEADER */}
-        <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-4 border-b border-black/10 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C94B35]">
-              Administration / Collections
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
+              Адміністративна панель · Добірки
             </p>
 
-            <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl">
               {title}
             </h1>
 
-            <p className="mt-3 text-sm text-[#92959c]">
+            <p className="mt-2 text-sm text-black/60 sm:text-base">
               {description}
             </p>
           </div>
@@ -205,23 +203,23 @@ export default function PlaceCollectionManager({
           <button
             type="button"
             onClick={openModal}
-            className="flex items-center justify-center gap-3 bg-[#C94B35] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#dc5b43]"
+            className="inline-flex w-fit cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110"
           >
-            <span className="text-xl leading-none">+</span>
+            <span className="text-base leading-none">+</span>
             Add
           </button>
         </header>
 
         {/* STATISTICS */}
-        <div className="flex items-center justify-between border-y border-white/[0.08] py-5">
+        <div className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white px-5 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#777c85]">
-              {sectionNumber} / Collection
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] tabular-nums text-black/45">
+              {sectionNumber} / Добірка
             </p>
 
-            <p className="mt-2 text-2xl font-semibold">
+            <p className="mt-1 text-xl font-bold tabular-nums text-[var(--ink)] sm:text-2xl">
               {items.length}
-              <span className="ml-2 text-sm font-normal text-[#92959c]">
+              <span className="ml-2 text-xs font-normal text-black/55 sm:text-sm">
                 місць додано
               </span>
             </p>
@@ -231,7 +229,7 @@ export default function PlaceCollectionManager({
             type="button"
             onClick={loadItems}
             disabled={loading}
-            className="border border-white/10 px-4 py-2 text-sm text-[#c6c5c0] transition hover:bg-white/[0.05] disabled:opacity-40"
+            className="inline-flex w-fit cursor-pointer items-center justify-center rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-black/[0.03] disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
           >
             Оновити список
           </button>
@@ -239,31 +237,31 @@ export default function PlaceCollectionManager({
 
         {/* LIST */}
         {loading ? (
-          <div className="py-24 text-center text-sm text-[#92959c]">
+          <div className="rounded-2xl border border-black/10 bg-white py-20 text-center text-sm text-black/55 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             Завантаження списку...
           </div>
         ) : items.length === 0 ? (
-          <div className="border border-dashed border-white/15 bg-white/[0.02] py-24 text-center">
-            <div className="mb-4 text-5xl font-light text-[#C94B35]">
+          <div className="rounded-2xl border border-dashed border-black/15 bg-white py-20 text-center shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-2xl font-semibold text-[var(--accent)]">
               +
             </div>
 
-            <h2 className="text-xl font-semibold">
+            <h2 className="text-lg font-bold text-[var(--ink)]">
               Список поки порожній
             </h2>
 
-            <p className="mt-2 text-sm text-[#92959c]">
+            <p className="mt-1.5 text-sm text-black/55">
               Натисни Add, щоб вибрати місця з бази даних.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {items.map((item, index) => (
               <div
                 key={item.id}
-                className="group flex items-center gap-4 border border-white/[0.07] bg-[#202329] p-3 transition hover:border-white/[0.15] md:gap-6 md:p-4"
+                className="flex items-center gap-3.5 rounded-2xl border border-black/10 bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors hover:border-black/20 md:gap-5 md:p-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#C94B35]/10 text-sm font-semibold text-[#d96c57]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-xs font-bold tabular-nums text-[var(--ink)]">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
@@ -271,27 +269,27 @@ export default function PlaceCollectionManager({
                   <img
                     src={item.place.images[0]}
                     alt={item.place.title}
-                    className="h-16 w-24 shrink-0 object-cover md:h-20 md:w-32"
+                    className="h-14 w-20 shrink-0 rounded-xl border border-black/10 object-cover md:h-16 md:w-24"
                   />
                 ) : (
-                  <div className="flex h-16 w-24 shrink-0 items-center justify-center bg-[#292d34] text-2xl text-white/20 md:h-20 md:w-32">
+                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-xl text-black/30 md:h-16 md:w-24">
                     ⌖
                   </div>
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-base font-semibold text-[#ede8dc] md:text-lg">
+                  <h3 className="truncate text-sm font-semibold text-[var(--ink)] md:text-base">
                     {item.place.title}
                   </h3>
 
                   {item.place.subtitle && (
-                    <p className="mt-1 truncate text-sm text-[#92959c]">
+                    <p className="mt-0.5 truncate text-xs text-black/60 md:text-sm">
                       {item.place.subtitle}
                     </p>
                   )}
 
                   {item.place.address && (
-                    <p className="mt-1 truncate text-xs text-[#777c85]">
+                    <p className="mt-0.5 truncate text-xs text-black/45">
                       {item.place.address}
                     </p>
                   )}
@@ -302,7 +300,8 @@ export default function PlaceCollectionManager({
                   onClick={() => deleteItem(item)}
                   disabled={deletingId === item.id}
                   title="Видалити зі списку"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-red-500/15 text-xl text-red-400 transition hover:bg-red-500/10 disabled:opacity-40"
+                  aria-label="Видалити зі списку"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-red-500/25 bg-red-500/[0.05] text-lg leading-none font-medium text-red-700 transition-colors hover:border-red-500/40 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {deletingId === item.id ? "…" : "×"}
                 </button>
@@ -315,27 +314,27 @@ export default function PlaceCollectionManager({
       {/* PLACE SELECTOR MODAL */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px] sm:p-6"
           onClick={() => !saving && setModalOpen(false)}
         >
           <div
-            className="relative flex w-full max-w-6xl flex-col overflow-hidden border border-white/10 bg-[#202329] shadow-2xl"
+            className="relative flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/12 bg-[var(--paper-l)] text-[var(--ink)] shadow-xl"
             style={{ height: "min(850px, 90vh)" }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* MODAL HEADER */}
-            <div className="border-b border-white/[0.08] p-6 md:p-8">
+            <div className="border-b border-black/10 bg-white p-5 md:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C94B35]">
-                    Place selector
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+                    Вибір місць
                   </p>
 
-                  <h2 className="mt-2 text-2xl font-semibold md:text-3xl">
+                  <h2 className="mt-1 text-xl font-bold tracking-tight md:text-2xl">
                     Вибір місць
                   </h2>
 
-                  <p className="mt-2 text-sm text-[#92959c]">
+                  <p className="mt-1 text-sm text-black/60">
                     Вибери місця, які потрібно додати до добірки.
                   </p>
                 </div>
@@ -344,20 +343,21 @@ export default function PlaceCollectionManager({
                   type="button"
                   disabled={saving}
                   onClick={() => setModalOpen(false)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/10 text-xl text-[#92959c] transition hover:bg-white/[0.07] hover:text-white disabled:opacity-40"
+                  aria-label="Закрити"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-black/10 bg-[var(--paper-l)] text-lg leading-none text-black/60 transition hover:bg-black/[0.04] hover:text-[var(--ink)] disabled:opacity-40"
                 >
                   ×
                 </button>
               </div>
 
               {/* SEARCH */}
-              <div className="relative mt-6">
+              <div className="relative mt-4">
                 <svg
-                  className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#777c85]"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black/40"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="1.5"
+                  strokeWidth="1.8"
                 >
                   <circle cx="11" cy="11" r="7" />
                   <path d="m16 16 4 4" />
@@ -369,18 +369,18 @@ export default function PlaceCollectionManager({
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Пошук місця..."
-                  className="w-full border border-white/10 bg-[#191c21] py-4 pl-12 pr-4 text-[#ede8dc] outline-none transition placeholder:text-[#686d76] focus:border-[#C94B35]"
+                  className="w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70 py-2.5 pl-10 pr-4 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white"
                 />
               </div>
 
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-sm text-[#92959c]">
+              <div className="mt-3.5 flex items-center justify-between text-xs tabular-nums sm:text-sm">
+                <span className="text-black/55">
                   Доступно: {filteredPlaces.length}
                 </span>
 
-                <span className="text-sm text-[#ede8dc]">
+                <span className="font-medium text-[var(--ink)]">
                   Вибрано:{" "}
-                  <span className="font-semibold text-[#d96c57]">
+                  <span className="font-bold text-[var(--accent)]">
                     {selectedIds.length}
                   </span>
                 </span>
@@ -388,19 +388,19 @@ export default function PlaceCollectionManager({
             </div>
 
             {/* PLACES GRID */}
-            <div className="flex-1 overflow-y-auto bg-[#191c21] p-6 md:p-8">
+            <div className="flex-1 overflow-y-auto bg-[var(--paper-l)] p-5 md:p-6">
               {placesLoading ? (
-                <div className="flex h-full items-center justify-center text-sm text-[#92959c]">
+                <div className="flex h-full items-center justify-center text-sm text-black/55">
                   Завантаження місць...
                 </div>
               ) : filteredPlaces.length === 0 ? (
-                <div className="flex h-full items-center justify-center text-sm text-[#92959c]">
+                <div className="flex h-full items-center justify-center text-sm text-black/55">
                   {search
                     ? "Місць за таким запитом не знайдено"
                     : "Усі доступні місця вже додані"}
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                   {filteredPlaces.map((place) => {
                     const selected = selectedIds.includes(place.id);
 
@@ -410,42 +410,42 @@ export default function PlaceCollectionManager({
                         type="button"
                         onClick={() => togglePlace(place.id)}
                         aria-pressed={selected}
-                        className={`group relative aspect-square overflow-hidden border transition-all duration-200 ${
+                        className={`group relative aspect-square cursor-pointer overflow-hidden rounded-2xl border bg-white transition-all duration-150 ${
                           selected
-                            ? "border-[#C94B35] ring-2 ring-[#C94B35]/30"
-                            : "border-white/10 hover:border-white/30"
+                            ? "border-[var(--accent)] ring-2 ring-[var(--accent)]/25"
+                            : "border-black/10 hover:border-black/25"
                         }`}
                       >
                         {place.images?.[0] ? (
                           <img
                             src={place.images[0]}
                             alt={place.title}
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         ) : (
-                          <div className="absolute inset-0 flex items-center justify-center bg-[#252930]">
-                            <span className="text-4xl text-white/20">⌖</span>
+                          <div className="absolute inset-0 flex items-center justify-center bg-[var(--paper-r)]">
+                            <span className="text-3xl text-black/25">⌖</span>
                           </div>
                         )}
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/10" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/5" />
 
                         <div className="absolute inset-x-0 bottom-0 p-3 text-left">
-                          <p className="line-clamp-2 text-sm font-medium leading-snug text-white md:text-base">
+                          <p className="line-clamp-2 text-xs font-semibold leading-snug text-white sm:text-sm">
                             {place.title}
                           </p>
                         </div>
 
                         <div
-                          className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border transition ${
+                          className={`absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full border transition ${
                             selected
-                              ? "border-[#C94B35] bg-[#C94B35] text-white"
-                              : "border-white/50 bg-black/30 text-transparent"
+                              ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                              : "border-white/70 bg-black/35 text-transparent"
                           }`}
                         >
                           {selected && (
                             <svg
-                              className="h-4 w-4"
+                              className="h-3.5 w-3.5"
                               viewBox="0 0 24 24"
                               fill="none"
                               stroke="currentColor"
@@ -463,23 +463,23 @@ export default function PlaceCollectionManager({
             </div>
 
             {/* MODAL FOOTER */}
-            <div className="flex flex-col gap-4 border-t border-white/[0.08] bg-[#202329] p-5 md:flex-row md:items-center md:justify-between md:px-8">
+            <div className="flex flex-col gap-3 border-t border-black/10 bg-white p-4 md:flex-row md:items-center md:justify-between md:px-6">
               <div>
-                <p className="text-sm font-semibold">
+                <p className="text-sm font-semibold tabular-nums text-[var(--ink)]">
                   {selectedIds.length} місць вибрано
                 </p>
 
-                <p className="mt-1 text-xs text-[#777c85]">
+                <p className="mt-0.5 text-xs text-black/50">
                   Можна вибрати декілька місць одночасно.
                 </p>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex gap-2.5">
                 <button
                   type="button"
                   disabled={saving}
                   onClick={() => setModalOpen(false)}
-                  className="border border-white/10 px-5 py-3 text-sm text-[#c6c5c0] transition hover:bg-white/[0.06] disabled:opacity-40"
+                  className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2 text-sm font-medium text-black/75 transition-colors hover:bg-black/[0.04] disabled:opacity-40"
                 >
                   Скасувати
                 </button>
@@ -488,7 +488,7 @@ export default function PlaceCollectionManager({
                   type="button"
                   disabled={saving || selectedIds.length === 0}
                   onClick={addPlaces}
-                  className="bg-[#C94B35] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#dc5b43] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {saving ? "Додавання..." : "Додати вибрані"}
                 </button>
@@ -499,19 +499,9 @@ export default function PlaceCollectionManager({
       )}
 
       <style jsx global>{`
-        .collection-admin {
-          background:
-            radial-gradient(
-              ellipse at 50% 0%,
-              rgba(201, 75, 53, 0.055),
-              transparent 48%
-            ),
-            #17191d;
-        }
-
         .collection-admin * {
           scrollbar-width: thin;
-          scrollbar-color: #454950 transparent;
+          scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
         }
 
         .collection-admin *::-webkit-scrollbar {
@@ -520,8 +510,8 @@ export default function PlaceCollectionManager({
         }
 
         .collection-admin *::-webkit-scrollbar-thumb {
-          background: #454950;
-          border-radius: 10px;
+          background: rgba(0, 0, 0, 0.2);
+          border-radius: 9999px;
         }
 
         .collection-admin button {

@@ -271,7 +271,7 @@ export default function AdminHome() {
 
             {/* Архітектура */}
             <Link
-              href="/admin/arcitect"
+              href="/admin/architect"
               className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
             >
               <div className="flex items-start justify-between">

@@ -87,39 +87,44 @@ export default function UsersPage() {
   }
 
   return (
-    <main className="min-h-screen px-5 py-10 md:px-10">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-8">
-          <p className="text-sm text-neutral-500">
+    <main className="min-h-screen bg-[var(--paper-l)] text-[var(--ink)]">
+      <div className="mx-auto max-w-[1440px] px-5 py-7 sm:px-8 lg:px-10">
+        <header className="mb-7 border-b border-black/10 pb-6">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[var(--accent)]">
             Адміністративна панель
           </p>
 
-          <h1 className="mt-2 text-3xl font-semibold">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl lg:text-4xl">
             Користувачі
           </h1>
 
-          <p className="mt-2 text-sm text-neutral-500">
+          <p className="mt-2 text-sm text-black/60 sm:text-base">
             Список облікових записів та керування відновленням паролів.
           </p>
-        </div>
+        </header>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-sm text-green-700">
+          <div className="mb-5 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-800">
             {message}
           </div>
         )}
 
         {error && (
-          <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600">
+          <div
+            role="alert"
+            className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-800"
+          >
             {error}
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border">
-          <div className="flex items-center justify-between border-b p-5">
+        <section className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex flex-col gap-4 border-b border-black/10 bg-[var(--paper-l)]/50 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-medium">Усі користувачі</h2>
-              <p className="mt-1 text-sm text-neutral-500">
+              <h2 className="text-base font-bold text-[var(--ink)] sm:text-lg">
+                Усі користувачі
+              </h2>
+              <p className="mt-0.5 text-xs tabular-nums text-black/55 sm:text-sm">
                 Кількість: {users.length}
               </p>
             </div>
@@ -128,34 +133,36 @@ export default function UsersPage() {
               type="button"
               onClick={() => void loadUsers()}
               disabled={loading}
-              className="rounded-lg border px-4 py-2 text-sm transition hover:bg-neutral-100 disabled:opacity-50"
+              className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-black/[0.02] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Оновити
             </button>
           </div>
 
           {loading ? (
-            <p className="p-8 text-center text-sm text-neutral-500">
+            <p className="p-8 text-center text-sm text-black/55">
               Завантаження користувачів...
             </p>
           ) : users.length === 0 ? (
-            <p className="p-8 text-center text-sm text-neutral-500">
+            <p className="p-8 text-center text-sm text-black/55">
               Користувачів поки немає.
             </p>
           ) : (
-            <div className="divide-y">
+            <div className="divide-y divide-black/10">
               {users.map((user) => (
                 <div
                   key={user.email}
-                  className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between"
+                  className="flex flex-col gap-4 p-5 transition-colors hover:bg-[var(--paper-l)]/55 md:flex-row md:items-center md:justify-between"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-medium">{user.name}</h3>
-                    <p className="mt-1 break-all text-sm text-neutral-500">
+                    <h3 className="text-sm font-semibold text-[var(--ink)] sm:text-base">
+                      {user.name}
+                    </h3>
+                    <p className="mt-0.5 break-all text-sm text-black/60">
                       {user.email}
                     </p>
 
-                    <p className="mt-2 text-sm text-neutral-500">
+                    <p className="mt-1.5 text-xs tabular-nums text-black/50 sm:text-sm">
                       {user.firstLoginAt
                         ? `Остання інформація про перший вхід: ${new Date(
                             user.firstLoginAt
@@ -164,15 +171,15 @@ export default function UsersPage() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                      className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-medium ${
                         user.active
-                          ? "bg-green-500/10 text-green-700"
-                          : "bg-neutral-500/10 text-neutral-500"
+                          ? "border-green-500/30 bg-green-500/10 text-green-800"
+                          : "border-black/10 bg-black/[0.04] text-black/60"
                       }`}
                     >
-                      {user.active ? "Active" : "Unactive"}
+                      {user.active ? "Активний" : "Неактивний"}
                     </span>
 
                     <button
@@ -181,7 +188,7 @@ export default function UsersPage() {
                         setSelectedUser(user);
                         setError("");
                       }}
-                      className="rounded-lg border px-4 py-2 text-sm transition hover:bg-neutral-100"
+                      className="cursor-pointer rounded-xl border border-black/12 bg-white px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-black/25 hover:bg-[var(--paper-l)]"
                     >
                       Скинути пароль
                     </button>
@@ -190,12 +197,12 @@ export default function UsersPage() {
               ))}
             </div>
           )}
-        </div>
+        </section>
       </div>
 
       {selectedUser && (
         <div
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !sending) {
               setSelectedUser(null);
@@ -206,29 +213,29 @@ export default function UsersPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="reset-dialog-title"
-            className="w-full max-w-md rounded-2xl border bg-white p-6 text-neutral-900 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-black/12 bg-white p-6 text-[var(--ink)] shadow-xl"
           >
             <h2
               id="reset-dialog-title"
-              className="text-xl font-semibold"
+              className="text-xl font-bold tracking-tight"
             >
               Скинути пароль?
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-neutral-600">
+            <p className="mt-3 text-sm leading-6 text-black/65">
               Надіслати на адресу{" "}
-              <strong className="break-all">
+              <strong className="break-all text-[var(--ink)]">
                 {selectedUser.email}
               </strong>{" "}
               лист із одноразовим посиланням для встановлення нового пароля?
             </p>
 
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex justify-end gap-2.5">
               <button
                 type="button"
                 disabled={sending}
                 onClick={() => setSelectedUser(null)}
-                className="rounded-lg border px-4 py-2 text-sm disabled:opacity-50"
+                className="cursor-pointer rounded-xl border border-black/12 bg-[var(--paper-l)] px-4 py-2 text-sm font-medium text-black/75 transition hover:bg-black/[0.04] disabled:opacity-50"
               >
                 Скасувати
               </button>
@@ -237,7 +244,7 @@ export default function UsersPage() {
                 type="button"
                 disabled={sending}
                 onClick={() => void sendResetLink()}
-                className="rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white hover:bg-neutral-700 disabled:opacity-50"
+                className="cursor-pointer rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition hover:brightness-110 disabled:opacity-50"
               >
                 {sending ? "Надсилання..." : "Підтвердити"}
               </button>

@@ -42,88 +42,104 @@ export default function SelectTableClient({
 
   return (
     <div className="space-y-4">
-
       {/* TABLE */}
-      <div className="border rounded-xl overflow-hidden">
-        <table className="w-full text-left">
-          <thead className="bg-gray-100">
-            <tr>
-              <th className="p-3">Title</th>
-              <th className="p-3">Subtitle</th>
-              <th className="p-3">Type</th>
-              <th className="p-3 text-right">Action</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {places.map((p) => (
-              <tr
-                key={p.id}
-                onClick={() =>
-                  router.push(`/admin/edit/${p.id}`)
-                }
-                className="border-t hover:bg-gray-50 cursor-pointer transition"
-              >
-                <td className="p-3 font-medium">
-                  {p.title}
-                </td>
-
-                <td className="p-3 text-gray-500">
-                  {p.subtitle}
-                </td>
-
-                <td className="p-3">{p.type}</td>
-
-                <td className="p-3 text-right">
-                  <button
-                    onClick={(e) =>
-                      handleDelete(e, p.id)
-                    }
-                    className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
-                  >
-                    Delete
-                  </button>
-                </td>
+      <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left">
+            <thead className="border-b border-black/10 bg-[var(--paper-l)]/70 text-[11px] font-semibold uppercase tracking-[0.12em] text-black/50">
+              <tr>
+                <th className="px-5 py-3.5 font-semibold">Title</th>
+                <th className="px-5 py-3.5 font-semibold">Subtitle</th>
+                <th className="px-5 py-3.5 font-semibold">Type</th>
+                <th className="px-5 py-3.5 text-right font-semibold">
+                  Action
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+
+            <tbody>
+              {places.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="px-5 py-12 text-center text-sm text-black/55"
+                  >
+                    Місць поки немає.
+                  </td>
+                </tr>
+              ) : (
+                places.map((p) => (
+                  <tr
+                    key={p.id}
+                    onClick={() =>
+                      router.push(`/admin/edit/${p.id}`)
+                    }
+                    className="cursor-pointer border-t border-black/10 transition-colors hover:bg-[var(--paper-l)]/65"
+                  >
+                    <td className="px-5 py-4 text-sm font-semibold text-[var(--ink)]">
+                      {p.title}
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-black/60">
+                      {p.subtitle}
+                    </td>
+
+                    <td className="px-5 py-4 text-sm text-black/75">
+                      {p.type}
+                    </td>
+
+                    <td className="px-5 py-4 text-right">
+                      <button
+                        type="button"
+                        onClick={(e) => handleDelete(e, p.id)}
+                        className="cursor-pointer rounded-xl border border-red-500/25 bg-red-500/[0.05] px-3.5 py-1.5 text-xs font-medium text-red-700 transition-colors hover:border-red-500/40 hover:bg-red-500/10 sm:text-sm"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* PAGINATION */}
-      <div className="flex gap-2 justify-center mt-6">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2">
         <button
+          type="button"
           disabled={page <= 1}
           onClick={() => goToPage(page - 1)}
-          className="px-3 py-1 border rounded"
+          className="h-9 cursor-pointer rounded-xl border border-black/12 bg-white px-3.5 text-xs font-medium tabular-nums text-black/75 transition-colors hover:bg-[var(--paper-l)] disabled:cursor-not-allowed disabled:opacity-35 sm:text-sm"
         >
           Prev
         </button>
 
-        {Array.from({ length: totalPages }).map(
-          (_, i) => {
-            const p = i + 1;
+        {Array.from({ length: totalPages }).map((_, i) => {
+          const p = i + 1;
 
-            return (
-              <button
-                key={p}
-                onClick={() => goToPage(p)}
-                className={`px-3 py-1 border rounded ${
-                  p === page
-                    ? "bg-black text-white"
-                    : ""
-                }`}
-              >
-                {p}
-              </button>
-            );
-          }
-        )}
+          return (
+            <button
+              type="button"
+              key={p}
+              onClick={() => goToPage(p)}
+              className={`h-9 min-w-9 cursor-pointer rounded-xl border px-3 text-xs font-medium tabular-nums transition-colors sm:text-sm ${
+                p === page
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-black/12 bg-white text-black/75 hover:bg-[var(--paper-l)]"
+              }`}
+            >
+              {p}
+            </button>
+          );
+        })}
 
         <button
+          type="button"
           disabled={page >= totalPages}
           onClick={() => goToPage(page + 1)}
-          className="px-3 py-1 border rounded"
+          className="h-9 cursor-pointer rounded-xl border border-black/12 bg-white px-3.5 text-xs font-medium tabular-nums text-black/75 transition-colors hover:bg-[var(--paper-l)] disabled:cursor-not-allowed disabled:opacity-35 sm:text-sm"
         >
           Next
         </button>
