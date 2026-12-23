@@ -88,7 +88,40 @@ export default function Footer() {
         </div>
 
         {/* Розділювач */}
-        <div className="my-10 h-px w-full bg-[var(--accent)]" />
+        <div className="mt-5 h-px w-full bg-[var(--accent)]" />
+
+              {/* ================= HELP US ================= */}
+      <section className="bg-[#ffffff] py-10">
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <h2
+              className="text-3xl font-bold md:text-4xl"
+              style={{ color: "oklch(0.22 0.05 250)" }}
+            >
+              Допоможіть нам стати кращими
+            </h2>
+            <p
+              className="mt-3 max-w-xl text-[15px] leading-7"
+              style={{ color: "oklch(0.4 0.04 250)" }}
+            >
+              Знаєте цікаве місце, помітили помилку або маєте ідею? Напишіть нам, і
+              разом зробимо гід Черкасами кращим.
+            </p>
+          </div>
+
+          <Link
+            href="/site/AboutUs"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[oklch(0.55_0.19_25)] px-7 py-4 font-semibold text-white transition-transform duration-300 hover:scale-105"
+          >
+            Допомогти проєкту →
+          </Link>
+        </div>
+      </section>
+
+      
+        {/* Розділювач */}
+        <div className="mb-5 h-px w-full bg-[var(--accent)]" />
+
 
         {/* Нижня частина */}
         <div className="flex flex-col gap-3 text-xs text-[oklch(0.55_0.02_250)] md:flex-row md:items-center md:justify-between">

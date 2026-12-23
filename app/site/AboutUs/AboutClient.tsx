@@ -164,7 +164,7 @@ export default function AboutClient() {
   return (
     <main className="min-h-screen overflow-hidden text-[var(--ink)]">
       {/* ABOUT + DEVELOPERS */}
-      <section id="about" className="px-10 mx-2 pt-20">
+      <section id="about" className="px-10 mx-2 mt-10 pt-20">
         <div className="mx-auto grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           {/* ABOUT */}
           <motion.div

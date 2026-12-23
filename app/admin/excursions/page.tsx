@@ -64,7 +64,7 @@ const WALKING_ROUTER =
   "https://routing.openstreetmap.de/routed-foot/route/v1/driving/";
 
 const inputClass =
-  "w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70  py-2.5 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white";
+  "w-full rounded-xl border border-black/12 bg-[var(--paper-l)]/70  py-2.5 pl-3 text-sm text-[var(--ink)] outline-none transition-colors placeholder:text-black/40 focus:border-[var(--accent)] focus:bg-white";
 
 const labelClass =
   "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-black/55";
@@ -787,17 +787,30 @@ export default function AdminExcursionPage({
 
             <div>
               <label className={labelClass}>Статус</label>
+              <div className="relative w-full">
+                <select
+                  className={`${inputClass} appearance-none pr-9`}
+                  value={excursion.status}
+                  onChange={(e) => updateField("status", e.target.value)}
+                >
+                  <option value="draft">Чернетка</option>
+                  <option value="published">Опублікована</option>
+                </select>
 
-              <select
-                className={inputClass} 
-                value={excursion.status}
-                onChange={(e) =>
-                  updateField("status", e.target.value)
-                }
-              >
-                <option value="draft">Чернетка</option>
-                <option value="published">Опублікована</option>
-              </select>
+                {/* Стрілочка: змінюй right-2.5 на right-2 або right-3, щоб підігнати позицію */}
+                <svg
+                  className="pointer-events-none absolute top-1/2 right-2.5 h-4 w-4 -translate-y-1/2 text-[var(--ink)]/70"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 8l4 4 4-4" />
+                </svg>
+              </div>
             </div>
 
             <div>

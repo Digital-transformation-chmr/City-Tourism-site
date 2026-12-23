@@ -379,9 +379,13 @@ export default function UsersPage() {
 
                     <p className="mt-1.5 text-xs tabular-nums text-black/50 sm:text-sm">
                       {user.firstLoginAt
-                        ? `Перший вхід: ${new Date(
-                            user.firstLoginAt
-                          ).toLocaleDateString("uk-UA")}`
+                        ? `Останній вхід: ${new Date(user.firstLoginAt).toLocaleString("uk-UA", {
+                            day: "2-digit",
+                            month: "2-digit",
+                            year: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}`
                         : "Ще не входив у систему"}
                     </p>
                   </div>

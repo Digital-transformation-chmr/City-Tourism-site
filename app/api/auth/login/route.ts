@@ -58,6 +58,19 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const now = new Date();
+
+    // Записуємо дату першого входу, якщо вона ще не задана
+    await prisma.admin.updateMany({
+      where: {
+        id: admin.id,
+        firstLoginAt: null,
+      },
+      data: {
+        firstLoginAt: now,
+      },
+    });
+
     // Створюємо випадковий session token
     const token = crypto.randomBytes(32).toString("hex");
 
@@ -68,7 +81,7 @@ export async function POST(request: NextRequest) {
       .digest("hex");
 
     const expiresAt = new Date(
-      Date.now() + SESSION_DURATION
+      now.getTime() + SESSION_DURATION
     );
 
     await prisma.adminSession.create({
@@ -86,6 +99,7 @@ export async function POST(request: NextRequest) {
         name: admin.name,
         email: admin.email,
         role: admin.role,
+        firstLoginAt: (admin.firstLoginAt ?? now).toISOString(),
       },
     });
 

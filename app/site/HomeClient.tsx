@@ -262,33 +262,7 @@ export default function HomeClient() {
       {/* ================= NEWS ================= */}
       {news.length > 0 && <NewsGrid items={news} />}
 
-      {/* ================= HELP US ================= */}
-      <section className="bg-[#f7f4ed] px-8 py-20 md:px-12">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <h2
-              className="text-3xl font-bold md:text-4xl"
-              style={{ color: "oklch(0.22 0.05 250)" }}
-            >
-              Допоможіть нам стати кращими
-            </h2>
-            <p
-              className="mt-3 max-w-xl text-[15px] leading-7"
-              style={{ color: "oklch(0.4 0.04 250)" }}
-            >
-              Знаєте цікаве місце, помітили помилку або маєте ідею? Напишіть нам, і
-              разом зробимо гід Черкасами кращим.
-            </p>
-          </div>
 
-          <Link
-            href="/site/AboutUs"
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[oklch(0.55_0.19_25)] px-7 py-4 font-semibold text-white transition-transform duration-300 hover:scale-105"
-          >
-            Допомогти проєкту →
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }

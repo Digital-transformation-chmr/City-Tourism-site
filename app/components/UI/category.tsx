@@ -319,7 +319,7 @@ export function CategoriesSection({ number = "04" }: { number?: string }) {
       {/* Градієнт тільки зверху: плавний вхід зі світлого блоку */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#f7f4ed] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#ffffff] to-transparent"
       />
 
       <motion.div

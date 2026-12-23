@@ -8,6 +8,7 @@ export default function AdminLoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loggedInAt, setLoggedInAt] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -47,7 +48,15 @@ export default function AdminLoginPage() {
         return;
       }
 
-      router.push("/admin");
+      const loginTimestamp: string =
+        data.admin?.firstLoginAt ??
+        data.loginAt ??
+        new Date().toISOString();
+
+      setLoggedInAt(loginTimestamp);
+
+      const targetUrl = `/admin?loginAt=${encodeURIComponent(loginTimestamp)}`;
+      router.push(targetUrl);
       router.refresh();
     } catch {
       setError("Не вдалося виконати вхід");
@@ -68,6 +77,13 @@ export default function AdminLoginPage() {
             <h1 className="mt-2 text-3xl font-semibold">
               Вхід
             </h1>
+
+            {loggedInAt && (
+              <p className="mt-2 text-xs text-green-700">
+                Вхід виконано:{" "}
+                {new Date(loggedInAt).toLocaleString("uk-UA")}
+              </p>
+            )}
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
