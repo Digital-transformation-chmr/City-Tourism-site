@@ -38,11 +38,10 @@ const letters = [
 ];
 
 const PER_LETTER = 2;
-const PARALLAX = 6;
-const DIM_MAX = 0.25;
+const PARALLAX = 5;
 const MAGNET = true;
-const MAGNET_DELAY = 220;
-const MAX_SNAP_DISTANCE = 0.3;
+const MAGNET_DELAY = 240;
+const MAX_SNAP_DISTANCE = 0.25;
 const NAV_OFFSET = "5rem";
 
 const colors = {
@@ -107,7 +106,7 @@ function RouteLetter({
       className="relative z-10 shrink-0"
       style={{
         height:
-          "clamp(270px, min(68vw, calc((100vh - 5rem) * 0.8)), 760px)",
+          "clamp(260px, min(65vw, calc((100vh - 5rem) * 0.78)), 740px)",
         aspectRatio: "5 / 7",
       }}
       aria-hidden="true"
@@ -116,7 +115,7 @@ function RouteLetter({
         src={image}
         alt=""
         fill
-        sizes="(max-width: 640px) 52vw, (max-width: 1024px) 28vw, 540px"
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 28vw, 540px"
         className="object-contain"
         priority={priority}
       />
@@ -214,9 +213,7 @@ function ExcursionCard({
 export default function ExcursionsClient() {
   const trackRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
-
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const dimRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [active, setActive] = useState(0);
   const [excursions, setExcursions] = useState<Excursion[]>([]);
@@ -288,52 +285,60 @@ export default function ExcursionsClient() {
 
     let raf = 0;
     let lastActive = -1;
-    let cachedRect: DOMRect | null = null;
-    let stickyOffsetTop = 0;
+    let trackStartTop = 0;
+    let travel = 0;
     let stickyHeight = 0;
+    let stickyOffsetTop = 0;
+    let isTouchDevice = false;
 
     const updateMetrics = () => {
       stickyHeight = sticky.offsetHeight;
+      stickyOffsetTop =
+        parseFloat(getComputedStyle(sticky).top) || 0;
 
       const isMobile = window.matchMedia(
         "(max-width: 639px)"
       ).matches;
 
-      const slideDistance = stickyHeight * (isMobile ? 2 : 1);
+      isTouchDevice =
+        "ontouchstart" in window ||
+        navigator.maxTouchPoints > 0;
 
-      track.style.height = `${
-        stickyHeight + (total - 1) * slideDistance
-      }px`;
+      const slideDistance = stickyHeight * (isMobile ? 1.35 : 1);
+      const totalHeight =
+        stickyHeight + Math.max(total - 1, 0) * slideDistance;
 
-      cachedRect = track.getBoundingClientRect();
+      track.style.height = `${totalHeight}px`;
 
-      stickyOffsetTop =
-        parseFloat(getComputedStyle(sticky).top) || 0;
+      const rect = track.getBoundingClientRect();
+      trackStartTop = rect.top + window.scrollY;
+      travel = Math.max(0, totalHeight - stickyHeight);
     };
 
     updateMetrics();
 
-    const readTarget = () => {
-      if (!cachedRect) return 0;
-
-      const travel = cachedRect.height - stickyHeight;
-
+    const getPos = () => {
+      if (travel <= 0 || total <= 1) return 0;
       const scrolled =
-        stickyOffsetTop - track.getBoundingClientRect().top;
-
-      const p =
-        travel > 0
-          ? Math.min(1, Math.max(0, scrolled / travel))
-          : 0;
-
-      return p * Math.max(total - 1, 0);
+        window.scrollY + stickyOffsetTop - trackStartTop;
+      const p = Math.min(1, Math.max(0, scrolled / travel));
+      return p * (total - 1);
     };
 
     const render = (pos: number) => {
+      const minVisible = Math.floor(pos) - 1;
+      const maxVisible = Math.ceil(pos) + 1;
+
       for (let i = 0; i < total; i++) {
         const el = slideRefs.current[i];
-
         if (!el) continue;
+
+        if (i < minVisible || i > maxVisible) {
+          if (el.style.visibility !== "hidden") {
+            el.style.visibility = "hidden";
+          }
+          continue;
+        }
 
         const enter =
           i === 0
@@ -341,31 +346,28 @@ export default function ExcursionsClient() {
             : Math.min(1, Math.max(0, pos - (i - 1)));
 
         const covered = Math.min(1, Math.max(0, pos - i));
-
         const y = (1 - enter) * 100 - covered * PARALLAX;
 
-        el.style.transform = `translate3d(0, ${y}%, 0)`;
+        const isActiveSlide = enter > 0 && covered < 1;
+        const nextVisibility = isActiveSlide
+          ? "visible"
+          : "hidden";
 
-        const dim = dimRefs.current[i];
-
-        if (dim) {
-          dim.style.opacity = String(covered * DIM_MAX);
+        if (el.style.visibility !== nextVisibility) {
+          el.style.visibility = nextVisibility;
         }
 
-        const shouldHide = enter <= 0 || covered >= 1;
-
-        const currentVisibility = el.style.visibility;
-
-        const newVisibility = shouldHide
-          ? "hidden"
-          : "visible";
-
-        if (currentVisibility !== newVisibility) {
-          el.style.visibility = newVisibility;
+        if (isActiveSlide) {
+          el.style.transform = `translate3d(0, ${y.toFixed(
+            2
+          )}%, 0)`;
         }
       }
 
-      const nextActive = Math.round(pos);
+      const nextActive = Math.min(
+        total - 1,
+        Math.max(0, Math.round(pos))
+      );
 
       if (nextActive !== lastActive) {
         lastActive = nextActive;
@@ -375,7 +377,7 @@ export default function ExcursionsClient() {
 
     const tick = () => {
       raf = 0;
-      render(readTarget());
+      render(getPos());
     };
 
     const schedule = () => {
@@ -388,26 +390,28 @@ export default function ExcursionsClient() {
     let touching = false;
 
     const snap = () => {
-      if (!MAGNET || total < 2 || touching || !cachedRect) {
+      if (
+        !MAGNET ||
+        isTouchDevice ||
+        total < 2 ||
+        touching ||
+        travel <= 0
+      ) {
         return;
       }
 
-      const travel = cachedRect.height - stickyHeight;
-
       const scrolled =
-        stickyOffsetTop - track.getBoundingClientRect().top;
+        window.scrollY + stickyOffsetTop - trackStartTop;
 
-      if (travel <= 0 || scrolled <= 0 || scrolled >= travel) {
+      if (scrolled <= 0 || scrolled >= travel) {
         return;
       }
 
       const idx = Math.round(
         (scrolled / travel) * (total - 1)
       );
-
-      const delta =
-        (idx / (total - 1)) * travel - scrolled;
-
+      const targetScrolled = (idx / (total - 1)) * travel;
+      const delta = targetScrolled - scrolled;
       const slideDistance = travel / (total - 1);
 
       if (
@@ -447,29 +451,25 @@ export default function ExcursionsClient() {
       scheduleSnap();
     };
 
-    tick();
+    render(getPos());
 
     const handleResize = () => {
       updateMetrics();
-      schedule();
+      render(getPos());
     };
 
     window.addEventListener("scroll", onScroll, {
       passive: true,
     });
-
     window.addEventListener("resize", handleResize, {
       passive: true,
     });
-
     window.addEventListener("touchstart", onTouchStart, {
       passive: true,
     });
-
     window.addEventListener("touchend", onTouchEnd, {
       passive: true,
     });
-
     window.addEventListener("touchcancel", onTouchEnd, {
       passive: true,
     });
@@ -480,7 +480,6 @@ export default function ExcursionsClient() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
-
       window.clearTimeout(snapTimer);
 
       if (raf) {
@@ -612,6 +611,8 @@ export default function ExcursionsClient() {
             height: viewportH,
           }}
         >
+          <WindingRoute />
+
           {rows.map((items, rowIndex) => {
             const letter = letters[rowIndex % letters.length];
             const letterLeft = rowIndex % 2 === 0;
@@ -626,7 +627,6 @@ export default function ExcursionsClient() {
                 style={{
                   zIndex: rowIndex + 1,
                   backgroundColor: colors.slideBg,
-                  willChange: "transform",
                   ...(rowIndex === 0
                     ? {}
                     : {
@@ -637,30 +637,13 @@ export default function ExcursionsClient() {
                 {rowIndex > 0 && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-full h-14"
+                    className="pointer-events-none absolute inset-x-0 bottom-full h-12"
                     style={{
                       background:
-                        "linear-gradient(to top, #252D3C38, transparent)",
+                        "linear-gradient(to top, #252D3C2E, transparent)",
                     }}
                   />
                 )}
-
-                {rowIndex < total - 1 && (
-                  <div
-                    aria-hidden="true"
-                    ref={(el) => {
-                      dimRefs.current[rowIndex] = el;
-                    }}
-                    className="pointer-events-none absolute inset-0 z-20"
-                    style={{
-                      opacity: 0,
-                      backgroundColor: "#252D3C",
-                      willChange: "opacity",
-                    }}
-                  />
-                )}
-
-                <WindingRoute />
 
                 <div
                   className={`relative z-10 flex w-full min-w-0 items-center gap-3 sm:gap-6 md:gap-16 lg:gap-24 ${
