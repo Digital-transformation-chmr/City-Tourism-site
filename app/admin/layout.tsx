@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import crypto from "crypto";
 import { redirect } from "next/navigation";
+import AdminHeader from "../components/UI/adminHeader";
 
 import prisma from "@/app/lib/prisma";
 
@@ -62,28 +63,8 @@ export default async function AdminLayout({
 
   return (
     <div className="min-h-screen">
+      <AdminHeader/>
       <AdminBar />
-
-      {/* DEBUG: інформація про поточну сесію */}
-      <div className="fixed bottom-4 left-4 z-[9999] max-w-md rounded-xl border bg-black px-4 py-3 text-sm text-white shadow-xl">
-        <div>
-          <span className="opacity-50">Адмін:</span>{" "}
-          {session.admin.name}
-        </div>
-
-        <div className="mt-1">
-          <span className="opacity-50">Token:</span>{" "}
-          <span className="break-all">
-            {session.token}
-          </span>
-        </div>
-
-        <div className="mt-1">
-          <span className="opacity-50">Session ID:</span>{" "}
-          {session.admin.id}
-        </div>
-      </div>
-
       <main className="w-full">
         {children}
 

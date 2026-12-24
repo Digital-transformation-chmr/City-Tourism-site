@@ -9,6 +9,9 @@ import {
   Globe,
   Utensils,
   Sandwich,
+  Coffee,
+  Pizza,
+  Wine,
   Tag,
 } from "lucide-react";
 import Link from "next/link";
@@ -34,7 +37,7 @@ export interface Place {
   tags: string[];
 }
 
-type CategoryKey = "Ресторани" | "Кафе";
+type CategoryKey = "Ресторани" | "Кафе" | "Кав'ярні" | "Піцерії" | "Бари";
 
 const CATEGORIES: {
   key: CategoryKey;
@@ -44,6 +47,9 @@ const CATEGORIES: {
 }[] = [
   { key: "Ресторани", icon: Utensils, chapter: "Розділ I", match: "Ресторан" },
   { key: "Кафе", icon: Sandwich, chapter: "Розділ II", match: "Кафе" },
+  { key: "Кав'ярні", icon: Coffee, chapter: "Розділ III", match: "Кав'ярня" },
+  { key: "Піцерії", icon: Pizza, chapter: "Розділ IV", match: "Піцерія" },
+  { key: "Бари", icon: Wine, chapter: "Розділ V", match: "Бар" },
 ];
 
 // глибина трикутного вирізу знизу закладки (px)
@@ -55,6 +61,86 @@ const PROTRUDE = 800;
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+function resetScrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+interface BookmarkTabProps {
+  cat: (typeof CATEGORIES)[number];
+  index: number;
+  active: boolean;
+  onSelect: () => void;
+  tabRef: (el: HTMLButtonElement | null) => void;
+  isAnimatingRef: React.MutableRefObject<boolean>;
+}
+
+function BookmarkTab({
+  cat,
+  index,
+  active,
+  onSelect,
+  tabRef,
+  isAnimatingRef,
+}: BookmarkTabProps) {
+  const Icon = cat.icon;
+  const dragY = useMotionValue(0);
+  const scaleX = useTransform(dragY, [0, 150], [1, 0.75]);
+
+  return (
+    <motion.button
+      ref={tabRef}
+      type="button"
+      drag="y"
+      dragConstraints={{ top: 0, bottom: 0 }}
+      dragElastic={{ top: 0, bottom: 0.1 }}
+      dragMomentum={false}
+      style={{
+        y: dragY,
+        scaleX,
+        clipPath: `polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - ${NOTCH}px), 0 100%)`,
+        background: active ? "var(--accent)" : "var(--muted)",
+        boxShadow: "0 4px 8px rgba(0,0,0,0.18)",
+        marginTop: -PROTRUDE,
+        paddingTop: PROTRUDE + 10,
+        willChange: "transform",
+        originX: 0.5,
+        originY: 0,
+      }}
+      onDragEnd={(_event, info) => {
+        if (info.offset.y > 40 && !active && !isAnimatingRef.current) {
+          onSelect();
+        }
+      }}
+      animate={{
+        rotate: active ? [0, -0.1, 0.1, 0] : [0, -0.2, 0.2, 0],
+      }}
+      transition={{
+        duration: active ? 8 : 10,
+        repeat: Infinity,
+        repeatType: "mirror",
+        ease: "easeInOut",
+        delay: index * 0.5,
+      }}
+      whileTap={{
+        scaleY: 1.03,
+      }}
+      onClick={() => {
+        if (!active && !isAnimatingRef.current) {
+          onSelect();
+        }
+      }}
+      title={cat.key}
+      aria-label={cat.key}
+      aria-current={active ? "page" : undefined}
+      className="relative flex w-8 cursor-pointer items-start justify-center border-none pb-4 transition-[filter] select-none touch-none hover:brightness-110 sm:w-11"
+    >
+      <Icon size={17} color="var(--paper-l)" />
+    </motion.button>
+  );
+}
+
 export default function WhereToEatClient() {
   useEffect(() => {
     const prevBodyOverflow = document.body.style.overflow;
@@ -63,19 +149,18 @@ export default function WhereToEatClient() {
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
 
+    resetScrollToTop();
+    const rafId = requestAnimationFrame(() => {
+      resetScrollToTop();
+      requestAnimationFrame(resetScrollToTop);
+    });
+
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevBodyOverflow;
       document.documentElement.style.overflow = prevHtmlOverflow;
     };
   }, []);
-
-  const dragYFirst = useMotionValue(0);
-  const dragYSecond = useMotionValue(0);
-  const scaleXFirst = useTransform(dragYFirst, [0, 150], [1, 0.75]);
-  const scaleXSecond = useTransform(dragYSecond, [0, 150], [1, 0.75]);
-
-  const dragYValues = [dragYFirst, dragYSecond];
-  const scaleXValues = [scaleXFirst, scaleXSecond];
 
   const [places, setPlaces] = useState<Place[]>([]);
   const [search, setSearch] = useState("");
@@ -182,73 +267,20 @@ export default function WhereToEatClient() {
         </div>
 
         {/* Category bookmarks */}
-        <div className="relative order-2 z-[120] ml-auto flex flex-shrink-0 items-start gap-2 self-start sm:order-3 sm:ml-0">
-          {CATEGORIES.map((cat, i) => {
-            const active = cat.key === activeCategory;
-            const Icon = cat.icon;
-
-            const dragY = dragYValues[i];
-            const scaleX = scaleXValues[i];
-
-            return (
-              <motion.button
-                key={cat.key}
-                ref={(el) => {
-                  tabRefs.current[i] = el;
-                }}
-                type="button"
-                drag="y"
-                dragConstraints={{ top: 0, bottom: 0 }}
-                dragElastic={{ top: 0, bottom: 0.1 }}
-                dragMomentum={false}
-                style={{
-                  y: dragY,
-                  scaleX,
-                  clipPath: `polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - ${NOTCH}px), 0 100%)`,
-                  background: active ? "var(--accent)" : "var(--muted)",
-                  boxShadow: "0 4px 8px rgba(0,0,0,0.18)",
-                  marginTop: -PROTRUDE,
-                  paddingTop: PROTRUDE + 10,
-                  willChange: "transform",
-                  originX: 0.5,
-                  originY: 0,
-                }}
-                onDragEnd={(_event, info) => {
-                  if (
-                    info.offset.y > 40 &&
-                    !active &&
-                    !isAnimating.current
-                  ) {
-                    switchCategory(cat.key);
-                  }
-                }}
-                animate={{
-                  rotate: active ? [0, -0.1, 0.1, 0] : [0, -0.2, 0.2, 0],
-                }}
-                transition={{
-                  duration: active ? 8 : 10,
-                  repeat: Infinity,
-                  repeatType: "mirror",
-                  ease: "easeInOut",
-                  delay: i * 0.5,
-                }}
-                whileTap={{
-                  scaleY: 1.03,
-                }}
-                onClick={() => {
-                  if (!active && !isAnimating.current) {
-                    switchCategory(cat.key);
-                  }
-                }}
-                title={cat.key}
-                aria-label={cat.key}
-                aria-current={active ? "page" : undefined}
-                className="relative flex w-10 cursor-pointer items-start justify-center border-none pb-4 transition-[filter] select-none touch-none hover:brightness-110 sm:w-11"
-              >
-                <Icon size={17} color="var(--paper-l)" />
-              </motion.button>
-            );
-          })}
+        <div className="relative order-2 z-[120] ml-auto flex flex-shrink-0 items-start gap-1.5 self-start sm:order-3 sm:ml-0 sm:gap-2">
+          {CATEGORIES.map((cat, i) => (
+            <BookmarkTab
+              key={cat.key}
+              cat={cat}
+              index={i}
+              active={cat.key === activeCategory}
+              tabRef={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              isAnimatingRef={isAnimating}
+              onSelect={() => switchCategory(cat.key)}
+            />
+          ))}
         </div>
       </div>
 
@@ -590,6 +622,7 @@ export default function WhereToEatClient() {
                       <div className="mt-6 flex items-center gap-3 md:mt-8">
                         <Link
                           href={`/site/InteractiveMap?id=${selected.id}`}
+                          onClick={resetScrollToTop}
                           className="inline-block w-full sm:w-auto"
                         >
                           <button

@@ -78,6 +78,29 @@ export default function AdminHome() {
         <section className="mb-12">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
+            {/* Редагувати */}
+            <Link
+              href="/admin/select"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-700">
+                  <Pencil size={22} />
+                </div>
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
+                />
+              </div>
+
+              <h2 className="mt-6 text-xl font-semibold">Редагувати</h2>
+
+              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
+                Змінити інформацію про існуюче місце
+              </p>
+            </Link>
+            
             {/* Екскурсії */}
             <Link
               href="/admin/tableexc"
@@ -101,14 +124,43 @@ export default function AdminHome() {
               </p>
             </Link>
 
-            {/* Редагувати */}
+
+
+            {/* Транспорт */}
             <Link
-              href="/admin/select"
+              href="/admin/transport"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/70 hover:shadow-lg"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700">
+                  <Bus size={24} />
+                </div>
+
+                <ArrowUpRight
+                  size={20}
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-amber-700"
+                />
+              </div>
+
+              <h2 className="mt-6 text-xl font-semibold">
+                Транспорт
+              </h2>
+
+              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
+                Керування автобусними та тролейбусними маршрутами на інтерактивній карті
+              </p>
+            </Link>
+
+            
+
+            {/* Архітектура */}
+            <Link
+              href="/admin/architect"
               className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-700">
-                  <Pencil size={22} />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-500/10 text-slate-700">
+                  <Landmark size={24} />
                 </div>
 
                 <ArrowUpRight
@@ -117,35 +169,45 @@ export default function AdminHome() {
                 />
               </div>
 
-              <h2 className="mt-6 text-xl font-semibold">Редагувати</h2>
+              <h2 className="mt-6 text-xl font-semibold">
+                Архітектура
+              </h2>
 
               <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
-                Змінити інформацію про існуюче місце
+                Керування архітектурними пам'ятками та будівлями на головній сторінці
               </p>
             </Link>
 
-            {/* Видалити */}
+           
+
+
+
+            {/* Популярні місця */}
             <Link
-              href="/admin/select?mode=delete"
-              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-red-400/70 hover:shadow-lg"
+              href="/admin/where-to-go"
+              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-500/10 text-red-700">
-                  <Trash2 size={22} />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-700">
+                  <Compass size={24} />
                 </div>
 
                 <ArrowUpRight
                   size={20}
-                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-red-700"
+                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
                 />
               </div>
 
-              <h2 className="mt-6 text-xl font-semibold">Видалити</h2>
+              <h2 className="mt-6 text-xl font-semibold">
+                Популярні місця
+              </h2>
 
               <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
-                Видалити туристичне місце із системи
+                Керування місцями, які відображаються в блоці «Куди піти»
               </p>
             </Link>
+
+
 
             {/* Feedback */}
             <Link
@@ -171,7 +233,6 @@ export default function AdminHome() {
                 Переглянути звернення користувачів
               </p>
             </Link>
-
             {/* Користувачі */}
             <Link
               href="/admin/users"
@@ -220,79 +281,6 @@ export default function AdminHome() {
               </p>
             </Link>
 
-            {/* Транспорт */}
-            <Link
-              href="/admin/transport"
-              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-500/70 hover:shadow-lg"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700">
-                  <Bus size={24} />
-                </div>
-
-                <ArrowUpRight
-                  size={20}
-                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-amber-700"
-                />
-              </div>
-
-              <h2 className="mt-6 text-xl font-semibold">
-                Транспорт
-              </h2>
-
-              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
-                Керування автобусними та тролейбусними маршрутами на інтерактивній карті
-              </p>
-            </Link>
-            {/* Популярні місця */}
-            <Link
-              href="/admin/where-to-go"
-              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/10 text-orange-700">
-                  <Compass size={24} />
-                </div>
-
-                <ArrowUpRight
-                  size={20}
-                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
-                />
-              </div>
-
-              <h2 className="mt-6 text-xl font-semibold">
-                Популярні місця
-              </h2>
-
-              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
-                Керування місцями, які відображаються в блоці «Куди піти»
-              </p>
-            </Link>
-
-            {/* Архітектура */}
-            <Link
-              href="/admin/architect"
-              className="group relative overflow-hidden rounded-2xl border border-[var(--rule)] bg-[var(--paper-r)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-slate-500/10 text-slate-700">
-                  <Landmark size={24} />
-                </div>
-
-                <ArrowUpRight
-                  size={20}
-                  className="text-[var(--ink)]/30 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--ink)]"
-                />
-              </div>
-
-              <h2 className="mt-6 text-xl font-semibold">
-                Архітектура
-              </h2>
-
-              <p className="mt-2 text-sm leading-6 text-[var(--ink)]/55">
-                Керування архітектурними пам'ятками та будівлями на головній сторінці
-              </p>
-            </Link>
 
           </div>
         </section>
