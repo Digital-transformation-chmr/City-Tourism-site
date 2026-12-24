@@ -176,7 +176,7 @@ app/site/
 
 ```bash
 git clone https://github.com/Digital-transformation-chmr/City-Tourism-site.git
-cd City-Tourism-site-main
+cd City-Tourism-site
 npm install
 ```
 

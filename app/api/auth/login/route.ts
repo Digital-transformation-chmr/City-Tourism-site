@@ -4,9 +4,58 @@ import crypto from "crypto";
 import prisma from "@/app/lib/prisma";
 
 const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000;
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCK_DURATION_MS = 15 * 60 * 1000; // 15 хвилин
+
+interface IpAttemptRecord {
+  failures: number;
+  blockedUntil: number | null;
+}
+
+// Зберігається в пам'яті серверного процесу (скидається при рестарті сервера)
+const ipAttempts = new Map<string, IpAttemptRecord>();
+
+function getClientIp(request: NextRequest): string {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    const firstIp = forwardedFor.split(",")[0]?.trim();
+    if (firstIp) return firstIp;
+  }
+
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
+  return "unknown";
+}
+
+function getBlockedRemainingMinutes(blockedUntil: number): number {
+  const remainingMs = Math.max(0, blockedUntil - Date.now());
+  return Math.max(1, Math.ceil(remainingMs / 60_000));
+}
 
 export async function POST(request: NextRequest) {
   try {
+    const clientIp = getClientIp(request);
+    const nowMs = Date.now();
+    const currentRecord = ipAttempts.get(clientIp);
+
+    if (currentRecord?.blockedUntil && currentRecord.blockedUntil > nowMs) {
+      const minutesLeft = getBlockedRemainingMinutes(currentRecord.blockedUntil);
+      return NextResponse.json(
+        {
+          error: `Забагато невдалих спроб входу. Доступ заблоковано ще на ${minutesLeft} хв.`,
+          blocked: true,
+          retryAfterMinutes: minutesLeft,
+        },
+        { status: 429 }
+      );
+    }
+
+    // Якщо час блокування минув — очищаємо старий запис
+    if (currentRecord?.blockedUntil && currentRecord.blockedUntil <= nowMs) {
+      ipAttempts.delete(clientIp);
+    }
+
     const body = await request.json();
 
     const email =
@@ -39,24 +88,50 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    if (!admin || !admin.active) {
+    const passwordValid =
+      admin && admin.active
+        ? await bcrypt.compare(password, admin.keyHash)
+        : false;
+
+    if (!admin || !admin.active || !passwordValid) {
+      const prevFailures = ipAttempts.get(clientIp)?.failures ?? 0;
+      const nextFailures = prevFailures + 1;
+
+      if (nextFailures >= MAX_FAILED_ATTEMPTS) {
+        const blockedUntil = Date.now() + LOCK_DURATION_MS;
+        ipAttempts.set(clientIp, {
+          failures: nextFailures,
+          blockedUntil,
+        });
+
+        const minutesLeft = getBlockedRemainingMinutes(blockedUntil);
+        return NextResponse.json(
+          {
+            error: `Перевищено ліміт невдалих спроб (${MAX_FAILED_ATTEMPTS}). Вхід з цієї IP-адреси заблоковано на ${minutesLeft} хв.`,
+            blocked: true,
+            retryAfterMinutes: minutesLeft,
+          },
+          { status: 429 }
+        );
+      }
+
+      ipAttempts.set(clientIp, {
+        failures: nextFailures,
+        blockedUntil: null,
+      });
+
+      const attemptsLeft = MAX_FAILED_ATTEMPTS - nextFailures;
       return NextResponse.json(
-        { error: "Неправильний email або пароль" },
+        {
+          error: `Неправильний email або пароль (залишилось спроб: ${attemptsLeft})`,
+          attemptsLeft,
+        },
         { status: 401 }
       );
     }
 
-    const passwordValid = await bcrypt.compare(
-      password,
-      admin.keyHash
-    );
-
-    if (!passwordValid) {
-      return NextResponse.json(
-        { error: "Неправильний email або пароль" },
-        { status: 401 }
-      );
-    }
+    // Успішний вхід — скидаємо лічильник невдалих спроб для цього IP
+    ipAttempts.delete(clientIp);
 
     const now = new Date();
 

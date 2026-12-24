@@ -11,10 +11,15 @@ export default function AdminLoginPage() {
   const [loggedInAt, setLoggedInAt] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
+  const [isBlocked, setIsBlocked] = useState(false);
   const [error, setError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isBlocked) {
+      return;
+    }
 
     if (!email.trim()) {
       setError("Введіть email");
@@ -43,10 +48,21 @@ export default function AdminLoginPage() {
 
       const data = await response.json();
 
+      if (response.status === 429) {
+        setIsBlocked(true);
+        setError(
+          data.error ||
+            "Забагато невдалих спроб входу з цієї IP-адреси. Спробуйте пізніше."
+        );
+        return;
+      }
+
       if (!response.ok) {
         setError(data.error || "Неправильний email або пароль");
         return;
       }
+
+      setIsBlocked(false);
 
       const loginTimestamp: string =
         data.admin?.firstLoginAt ??
@@ -65,18 +81,16 @@ export default function AdminLoginPage() {
     }
   }
 
+  const isFormDisabled = loading || isBlocked;
+
   return (
     <main className="flex min-h-screen items-center justify-center px-6">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border p-8 bg-white">
+        <div className="rounded-2xl border bg-white p-8">
           <div className="mb-8">
-            <p className="text-sm opacity-60">
-              Адміністративна панель
-            </p>
+            <p className="text-sm opacity-60">Адміністративна панель</p>
 
-            <h1 className="mt-2 text-3xl font-semibold">
-              Вхід
-            </h1>
+            <h1 className="mt-2 text-3xl font-semibold">Вхід</h1>
 
             {loggedInAt && (
               <p className="mt-2 text-xs text-green-700">
@@ -87,7 +101,6 @@ export default function AdminLoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email */}
             <div>
               <label
                 htmlFor="email"
@@ -103,12 +116,11 @@ export default function AdminLoginPage() {
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="admin@example.com"
                 autoComplete="email"
-                disabled={loading}
-                className="w-full rounded-xl border bg-transparent px-4 py-3 outline-none transition focus:ring-2"
+                disabled={isFormDisabled}
+                className="w-full rounded-xl border bg-transparent px-4 py-3 outline-none transition focus:ring-2 disabled:opacity-60"
               />
             </div>
 
-            {/* Password */}
             <div>
               <label
                 htmlFor="password"
@@ -124,25 +136,27 @@ export default function AdminLoginPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder="Введіть пароль"
                 autoComplete="current-password"
-                disabled={loading}
-                className="w-full rounded-xl border bg-transparent px-4 py-3 outline-none transition focus:ring-2"
+                disabled={isFormDisabled}
+                className="w-full rounded-xl border bg-transparent px-4 py-3 outline-none transition focus:ring-2 disabled:opacity-60"
               />
             </div>
 
-            {/* Error */}
             {error && (
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
-            {/* Submit */}
             <button
               type="submit"
-              disabled={loading}
+              disabled={isFormDisabled}
               className="w-full rounded-xl bg-black px-5 py-3 text-white transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {loading ? "Вхід..." : "Увійти"}
+              {isBlocked
+                ? "Доступ тимчасово заблоковано"
+                : loading
+                  ? "Вхід..."
+                  : "Увійти"}
             </button>
           </form>
         </div>
