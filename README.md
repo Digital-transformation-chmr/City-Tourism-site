@@ -175,7 +175,7 @@ app/site/
 ### Крок 1. Клонування репозиторію та встановлення залежностей
 
 ```bash
-git clone <URL_ВАШОГО_РЕПОЗИТОРІЮ>
+git clone https://github.com/Digital-transformation-chmr/City-Tourism-site.git
 cd City-Tourism-site-main
 npm install
 ```
